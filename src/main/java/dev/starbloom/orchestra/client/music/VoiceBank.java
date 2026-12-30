@@ -294,6 +294,10 @@ public final class VoiceBank {
     }
 
     /** 拿在手上的乐器：声源跟着实体走。 */
+    static void follow(String key, InstrumentKind kind, BlockPos pos, int entity, Vec3 at) {
+        source(key, kind, pos, at).follow = entity;
+    }
+
     static void noteOnHeld(String key, InstrumentKind kind, int entity, Vec3 at, int pitch, int velocity) {
         Source s = source(key, kind, BlockPos.ZERO, at);
         s.follow = entity;

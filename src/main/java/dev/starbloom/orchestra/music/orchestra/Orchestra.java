@@ -45,10 +45,22 @@ public final class Orchestra {
     public static final RegistryObject<BlockEntityType<PodiumBlockEntity>> PODIUM_ENTITY =
         BLOCK_ENTITIES.register("podium", () -> BlockEntityType.Builder.of(PodiumBlockEntity::new, PODIUM.get()).build(null));
 
+    public static final RegistryObject<TuningForkItem> FORK = OrchestraRegistries.ITEMS.register(
+        "jam_tuning_fork", () -> new TuningForkItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<MusicBoxBlock> BOX = OrchestraRegistries.BLOCKS.register("jam_music_box",
+        () -> new MusicBoxBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
+            .strength(1.8f).sound(SoundType.WOOD).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+            .lightLevel(s -> s.getValue(MusicBoxBlock.PLAYING) ? 7 : 0)));
+    public static final RegistryObject<Item> BOX_ITEM = OrchestraRegistries.ITEMS.register("jam_music_box",
+        () -> new BlockItem(BOX.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<MusicBoxEntity>> BOX_ENTITY =
+        BLOCK_ENTITIES.register("jam_music_box", () -> BlockEntityType.Builder.of(MusicBoxEntity::new, BOX.get()).build(null));
+
     private Orchestra() {}
 
     public static void register(IEventBus bus) {
         BLOCK_ENTITIES.register(bus);
+        JamSessions.register();
         // 指挥状态下左键不攻击生物、不挖方块：客户端已经不发，这里防别的客户端或延迟
         MinecraftForge.EVENT_BUS.addListener((AttackEntityEvent e) -> {
             if (PodiumBlock.conducting(e.getEntity())) e.setCanceled(true);

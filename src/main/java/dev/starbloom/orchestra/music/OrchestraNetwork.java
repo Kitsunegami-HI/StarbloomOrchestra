@@ -2,6 +2,7 @@ package dev.starbloom.orchestra.music;
 
 import dev.starbloom.orchestra.StarbloomOrchestra;
 import dev.starbloom.orchestra.music.orchestra.EnsemblePayloads;
+import dev.starbloom.orchestra.music.orchestra.JamPackets;
 import dev.starbloom.orchestra.music.orchestra.Orchestra;
 import java.util.Optional;
 import java.util.function.BiConsumer;
@@ -45,6 +46,8 @@ public final class OrchestraNetwork {
         s2c(MusicPayloads.Playback.class, MusicPayloads.Playback::encode, MusicPayloads.Playback::decode);
         s2c(MusicPayloads.RollData.class, MusicPayloads.RollData::encode, MusicPayloads.RollData::decode);
         s2c(EnsemblePayloads.EnsembleState.class, EnsemblePayloads.EnsembleState::encode, EnsemblePayloads.EnsembleState::decode);
+        c2s(JamPackets.Request.class, JamPackets.Request::encode, JamPackets.Request::decode, JamPackets::handle);
+        s2c(JamPackets.State.class, JamPackets.State::encode, JamPackets.State::decode);
     }
 
     private static <T> void c2s(Class<T> type, BiConsumer<T, FriendlyByteBuf> encoder, Function<FriendlyByteBuf, T> decoder,

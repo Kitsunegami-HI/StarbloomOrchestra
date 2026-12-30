@@ -61,6 +61,8 @@ public class HandheldScreen extends Screen implements MidiKeyboard.Target {
     protected void init() {
         x0 = (width - W) / 2;
         y0 = height - H - 6;
+        addRenderableWidget(net.minecraft.client.gui.components.Button.builder(JamClient.tr("tab"), b -> JamClient.open(null))
+            .bounds(x0 + W - 68, y0 - 17, 50, 16).build());
         MidiKeyboard.setTarget(this);
     }
 
@@ -264,6 +266,7 @@ public class HandheldScreen extends Screen implements MidiKeyboard.Target {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         renderBackground(g);
+        JamClient.hud(g);
         Parchment.draw(g, x0, y0, W, H, 20);
         g.drawString(font, title, x0 + 20, y0 + 16, Parchment.INK_TITLE, false);
         Component status = pads ? tr("held_status_pads", velocity) : tr("held_status", KeyLayout.noteName(base), velocity,
