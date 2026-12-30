@@ -156,3 +156,7 @@
   贴图页本来就全不透明（第 1 节），其余模型不用写。
 - 单元测试 `ItemModelDisplayTest` 核对每个有名字的物品都有 `models/item/<id>.json`、`items/` 不在了、手持乐器的 `overrides`、
   每个模型的转动原版读得了或者正确地交给了加载器（`elementRotationsParseIn1211`）。
+
+## 合奏音叉和音乐盒
+
+`tools/instrument_models/jam.py` 采用 APOC 的逐面材质和共用图集方法，每格 16 像素。音叉 12 元素，银叉齿、调音砝码、黑木手柄和黄铜尾锤。掀盖音乐盒两态各 91 元素，胡桃木箱身、盖内星辰花、背面金线、滚筒与独立簧片共用 64×64 图集。播放时摇柄、滚针、锁扣与星心改变，亮度 7。用 `python tools/instrument_models/run.py jam --preview build/jam-preview` 校核模型，完整生成走 `tools/instrument_art.py`。

@@ -104,8 +104,14 @@ public final class Benches {
     /** 右键坐在琴凳上的生物：拿着手持乐器时交给它，空手时把它的乐器拿回来。两边都取消，免得生物自己的交互（交易、对话）也跑一遍。 */
     private static void interact(PlayerInteractEvent.EntityInteract event) {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
-        if (!(event.getTarget() instanceof Mob mob) || !(mob.getVehicle() instanceof BenchSeat seat)) return;
+        if (!(event.getTarget() instanceof Mob mob)) return;
         Player player = event.getEntity();
+        // 副手音叉配合潜行时也能给站着的乐手换琴，普通右键仍保留交易和对话。
+        boolean portable = player.isShiftKeyDown() && player.getOffhandItem().is(dev.starbloom.orchestra.music.orchestra.Orchestra.FORK.get())
+            && !mob.isPassenger() && player.mayBuild() && !player.isSpectator() && player.distanceToSqr(mob) <= 36
+            && event.getLevel().mayInteract(player, mob.blockPosition())
+            && (!(mob instanceof net.minecraft.world.entity.TamableAnimal pet) || !pet.isTame() || pet.isOwnedBy(player));
+        if (!portable && !(mob.getVehicle() instanceof BenchSeat)) return;
         ItemStack held = player.getMainHandItem();
         boolean give = held.getItem() instanceof HandheldInstrumentItem;
         boolean take = held.isEmpty() && mob.getMainHandItem().getItem() instanceof HandheldInstrumentItem;
@@ -113,7 +119,7 @@ public final class Benches {
         if (!event.getLevel().isClientSide()) {
             if (give) give(mob, held, player);
             else takeBack(mob, player);
-            StarbloomBenchBlock.refresh(event.getLevel(), seat.bench());
+            if (mob.getVehicle() instanceof BenchSeat seat) StarbloomBenchBlock.refresh(event.getLevel(), seat.bench());
         }
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide()));

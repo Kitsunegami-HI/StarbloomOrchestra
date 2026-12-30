@@ -86,6 +86,14 @@ public final class PonderLayouts {
         p.place(STAND, facing(Instruments.MUSIC_STAND.get(), Direction.NORTH));
     });
 
+    public static final BlockPos JAM_BOX = new BlockPos(2, 1, 1);
+    public static final BlockPos JAM_KEYS = new BlockPos(2, 1, 3);
+    public static final Layout JAM = new Layout("jam_session", 5, new Vec3i(5, 3, 5), p -> {
+        floor(p, 5);
+        p.place(JAM_BOX, Orchestra.BOX.get().defaultBlockState());
+        p.place(JAM_KEYS, facing(Instruments.ELECTRONIC_KEYBOARD.get(), Direction.NORTH));
+    });
+
     public static final BlockPos BAND_STAND = new BlockPos(1, 1, 3);
     public static final BlockPos BAND_SEAT = BAND_STAND.north();
     public static final BlockPos BAND_BOARD = new BlockPos(3, 1, 2);
@@ -191,7 +199,7 @@ public final class PonderLayouts {
         p.place(PODIUM_STAND_BENCH, facing(Benches.BENCH.get(), Direction.NORTH));
     });
 
-    public static final List<Layout> ALL = List.of(BENCHES, MUSIC_STAND, MODERN_BAND, POSTS_STRINGS, POSTS_MALLETS, TIMPANI, PIPE_ORGAN, PODIUM_LAYOUT);
+    public static final List<Layout> ALL = List.of(BENCHES, MUSIC_STAND, MODERN_BAND, JAM, POSTS_STRINGS, POSTS_MALLETS, TIMPANI, PIPE_ORGAN, PODIUM_LAYOUT);
 
     /** 方便测试和脚本用：一格的方块状态按朝向放（不补其余几格）。 */
     public static BlockState state(Block block, Direction facing) {

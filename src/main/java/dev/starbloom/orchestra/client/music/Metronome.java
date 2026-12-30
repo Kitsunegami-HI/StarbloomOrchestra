@@ -95,7 +95,7 @@ final class Metronome {
         lastTick = Double.NaN;
     }
 
-    private static void click(boolean accent) {
+    static void click(boolean accent) {
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_HAT.value(), accent ? 1.8f : 1.35f, accent ? 0.9f : 0.6f));
     }
 }

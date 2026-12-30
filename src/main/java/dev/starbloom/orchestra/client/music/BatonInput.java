@@ -453,6 +453,10 @@ public final class BatonInput {
         @SubscribeEvent
         static void overlays(RegisterGuiOverlaysEvent event) {
             event.registerAbove(VanillaGuiOverlay.CHAT_PANEL.id(), HUD.getPath(), BatonInput::hud);
+            event.registerAbove(VanillaGuiOverlay.CHAT_PANEL.id(), "jam_hud", (gui, g, dt, w, h) -> {
+                var mc = Minecraft.getInstance();
+                if (!mc.options.hideGui && mc.screen == null) JamClient.hud(g);
+            });
         }
     }
 

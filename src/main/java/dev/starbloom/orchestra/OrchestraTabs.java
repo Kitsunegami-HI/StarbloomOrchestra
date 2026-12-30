@@ -35,7 +35,7 @@ public final class OrchestraTabs {
             "nocturne_bench", "nocturne_duet_bench", "autumn_bench", "autumn_duet_bench", "tide_bench", "tide_duet_bench",
             "electric_guitar", "electric_bass", "acoustic_guitar", "electronic_keyboard", "drum_kit", "pedalboard",
             "blank_music_roll", "hexen_violin", "hexen_viola", "hexen_flute", "hexen_oboe", "hexen_bassoon", "hexen_trumpet",
-            "shinobue", "shakuhachi", "kagura_suzu", "hexen_baton");
+            "shinobue", "shakuhachi", "kagura_suzu", "hexen_baton", "jam_tuning_fork", "jam_music_box");
 
     public static final RegistryObject<CreativeModeTab> INSTRUMENTS = TABS.register("instruments", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + StarbloomOrchestra.ID))

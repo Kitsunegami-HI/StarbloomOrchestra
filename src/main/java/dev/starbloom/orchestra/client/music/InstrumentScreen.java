@@ -104,6 +104,8 @@ public class InstrumentScreen extends Screen implements MidiKeyboard.Target {
         // 先把当前力度那一层的采样解码好（钢琴一层 30 个），第一下不慢半拍
         if (!organ) SampleMaps.prewarm(kind(), velocity);
         int tx = right - (organ ? 156 : 104);
+        addRenderableWidget(Button.builder(JamClient.tr("tab"), b -> JamClient.open(pos))
+            .bounds(tx - 48, y0 + 20, 46, 16).build());
         addRenderableWidget(Button.builder(tr("tab_play"), b -> page(PLAY)).bounds(tx, y0 + 20, 50, 16).build()).active = page != PLAY;
         if (organ) {
             addRenderableWidget(Button.builder(tr("tab_stops"), b -> page(STOPS)).bounds(tx + 52, y0 + 20, 50, 16).build()).active = page != STOPS;
@@ -574,6 +576,7 @@ public class InstrumentScreen extends Screen implements MidiKeyboard.Target {
         // Screen.render 先画原版背景（压暗）再画控件；羊皮纸和文字要夹在两者之间，所以拆开来调用
         renderBackground(g);
         Parchment.draw(g, x0, y0, W, H);
+        JamClient.hud(g);
         Component name = Component.translatable(nameKey());
         g.drawString(font, name, x0 + PAD, y0 + 24, Parchment.INK_TITLE, false);
         // 音源：合成（模组本体）或音乐厅录音（资源包）
