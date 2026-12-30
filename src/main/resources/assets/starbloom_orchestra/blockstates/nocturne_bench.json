@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "facing=north,plays=none": {
+      "model": "starbloom_orchestra:block/nocturne_bench"
+    },
+    "facing=north,plays=violin": {
+      "model": "starbloom_orchestra:block/nocturne_bench"
+    },
+    "facing=north,plays=flute": {
+      "model": "starbloom_orchestra:block/nocturne_bench"
+    },
+    "facing=north,plays=trumpet": {
+      "model": "starbloom_orchestra:block/nocturne_bench"
+    },
+    "facing=north,plays=viola": {
+      "model": "starbloom_orchestra:block/nocturne_bench"
+    },
+    "facing=north,plays=oboe": {
+      "model": "starbloom_orchestra:block/nocturne_bench"
+    },
+    "facing=north,plays=bassoon": {
+      "model": "starbloom_orchestra:block/nocturne_bench"
+    },
+    "facing=north,plays=shinobue": {
+      "model": "starbloom_orchestra:block/nocturne_bench"
+    },
+    "facing=north,plays=kagura_suzu": {
+      "model": "starbloom_orchestra:block/nocturne_bench"
+    },
+    "facing=north,plays=shakuhachi": {
+      "model": "starbloom_orchestra:block/nocturne_bench"
+    },
+    "facing=east,plays=none": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 90
+    },
+    "facing=east,plays=violin": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 90
+    },
+    "facing=east,plays=flute": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 90
+    },
+    "facing=east,plays=trumpet": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 90
+    },
+    "facing=east,plays=viola": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 90
+    },
+    "facing=east,plays=oboe": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 90
+    },
+    "facing=east,plays=bassoon": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 90
+    },
+    "facing=east,plays=shinobue": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 90
+    },
+    "facing=east,plays=kagura_suzu": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 90
+    },
+    "facing=east,plays=shakuhachi": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 90
+    },
+    "facing=south,plays=none": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 180
+    },
+    "facing=south,plays=violin": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 180
+    },
+    "facing=south,plays=flute": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 180
+    },
+    "facing=south,plays=trumpet": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 180
+    },
+    "facing=south,plays=viola": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 180
+    },
+    "facing=south,plays=oboe": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 180
+    },
+    "facing=south,plays=bassoon": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 180
+    },
+    "facing=south,plays=shinobue": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 180
+    },
+    "facing=south,plays=kagura_suzu": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 180
+    },
+    "facing=south,plays=shakuhachi": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 180
+    },
+    "facing=west,plays=none": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 270
+    },
+    "facing=west,plays=violin": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 270
+    },
+    "facing=west,plays=flute": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 270
+    },
+    "facing=west,plays=trumpet": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 270
+    },
+    "facing=west,plays=viola": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 270
+    },
+    "facing=west,plays=oboe": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 270
+    },
+    "facing=west,plays=bassoon": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 270
+    },
+    "facing=west,plays=shinobue": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 270
+    },
+    "facing=west,plays=kagura_suzu": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 270
+    },
+    "facing=west,plays=shakuhachi": {
+      "model": "starbloom_orchestra:block/nocturne_bench",
+      "y": 270
+    }
+  }
+}

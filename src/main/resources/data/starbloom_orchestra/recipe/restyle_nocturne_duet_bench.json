@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": [
+    "starbloom_orchestra:starbloom_duet_bench",
+    "starbloom_orchestra:autumn_duet_bench",
+    "starbloom_orchestra:tide_duet_bench"
+  ],
+  "result": {
+    "id": "starbloom_orchestra:nocturne_duet_bench",
+    "count": 1
+  }
+}

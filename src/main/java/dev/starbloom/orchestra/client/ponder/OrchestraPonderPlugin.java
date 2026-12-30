@@ -38,10 +38,14 @@ public final class OrchestraPonderPlugin implements PonderPlugin {
     @SuppressWarnings("unchecked")
     public void registerScenes(PonderSceneRegistrationHelper<Identifier> registration) {
         PonderSceneRegistrationHelper<Item> helper = registration.withKeyFunction(BuiltInRegistries.ITEM::getKey);
-        helper.forComponents(items(Benches.BENCH_ITEM, Benches.DUET_ITEM, Instruments.GRAND_PIANO_ITEM, Instruments.HARPSICHORD_ITEM,
+        helper.forComponents(items(Benches.BENCH_ITEM, Benches.DUET_ITEM,
+                Benches.NOCTURNE, Benches.NOCTURNE_DUET, Benches.AUTUMN, Benches.AUTUMN_DUET, Benches.TIDE, Benches.TIDE_DUET,
+                Instruments.GRAND_PIANO_ITEM,
+                Instruments.NOCTURNE_ITEM, Instruments.AUTUMN_ITEM, Instruments.TIDE_ITEM, Instruments.HARPSICHORD_ITEM,
                 Instruments.CELESTA_ITEM, Instruments.CONCERT_HARP_ITEM))
             .addStoryBoard("benches", OrchestraScenes::benches, MUSICIANS);
-        helper.forComponents(items(Instruments.MUSIC_STAND_ITEM, Benches.BENCH_ITEM, Instruments.VIOLIN, Instruments.VIOLA,
+        helper.forComponents(items(Instruments.MUSIC_STAND_ITEM, Benches.BENCH_ITEM, Benches.NOCTURNE, Benches.AUTUMN, Benches.TIDE,
+                Instruments.VIOLIN, Instruments.VIOLA,
                 Instruments.FLUTE, Instruments.OBOE, Instruments.BASSOON, Instruments.TRUMPET, Instruments.SHINOBUE, Instruments.KAGURA_SUZU, Instruments.SHAKUHACHI))
             .addStoryBoard("music_stand", OrchestraScenes::musicStand, MUSICIANS);
         helper.forComponents(items(Instruments.CELLO_ITEM, Instruments.DOUBLE_BASS_ITEM))
@@ -49,7 +53,8 @@ public final class OrchestraPonderPlugin implements PonderPlugin {
         helper.forComponents(items(Instruments.GLOCKENSPIEL_ITEM, Instruments.TUBULAR_BELLS_ITEM, Instruments.SNARE_DRUM_ITEM,
                 Instruments.SUSPENDED_CYMBAL_ITEM, Instruments.TRIANGLE_ITEM, Instruments.BASS_DRUM_ITEM))
             .addStoryBoard("posts_mallets", OrchestraScenes::postsMallets, MUSICIANS);
-        helper.forComponents(items(Instruments.TIMPANI_ITEM, Benches.DUET_ITEM, Benches.BENCH_ITEM))
+        helper.forComponents(items(Instruments.TIMPANI_ITEM, Benches.DUET_ITEM, Benches.BENCH_ITEM,
+                Benches.NOCTURNE, Benches.NOCTURNE_DUET, Benches.AUTUMN, Benches.AUTUMN_DUET, Benches.TIDE, Benches.TIDE_DUET))
             .addStoryBoard("timpani", OrchestraScenes::timpani, MUSICIANS);
         helper.forComponents(items(Instruments.ORGAN_CONSOLE_ITEM, Instruments.ORGAN_WIND_CHEST_ITEM, Instruments.ORGAN_TIN_PIPE_ITEM,
                 Instruments.ORGAN_WOOD_PIPE_ITEM, Instruments.ORGAN_TRUMPET_PIPE_ITEM))
@@ -83,7 +88,10 @@ public final class OrchestraPonderPlugin implements PonderPlugin {
             .title("Orchestra and conducting")
             .description("Podium, baton and the instruments that join the orchestra")
             .register();
-        for (Item item : items(Benches.BENCH_ITEM, Benches.DUET_ITEM, Instruments.MUSIC_STAND_ITEM, Instruments.GRAND_PIANO_ITEM,
+        for (Item item : items(Benches.BENCH_ITEM, Benches.DUET_ITEM,
+                Benches.NOCTURNE, Benches.NOCTURNE_DUET, Benches.AUTUMN, Benches.AUTUMN_DUET, Benches.TIDE, Benches.TIDE_DUET,
+                Instruments.MUSIC_STAND_ITEM, Instruments.GRAND_PIANO_ITEM,
+                Instruments.NOCTURNE_ITEM, Instruments.AUTUMN_ITEM, Instruments.TIDE_ITEM,
                 Instruments.HARPSICHORD_ITEM, Instruments.CELESTA_ITEM, Instruments.CONCERT_HARP_ITEM, Instruments.CELLO_ITEM,
                 Instruments.DOUBLE_BASS_ITEM, Instruments.GLOCKENSPIEL_ITEM, Instruments.TUBULAR_BELLS_ITEM, Instruments.TIMPANI_ITEM,
                 Instruments.BASS_DRUM_ITEM, Instruments.SNARE_DRUM_ITEM, Instruments.SUSPENDED_CYMBAL_ITEM, Instruments.TRIANGLE_ITEM)) {

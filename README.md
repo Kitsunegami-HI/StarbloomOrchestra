@@ -22,6 +22,17 @@ at benches and posts and conduct the orchestra with a baton.
 
 游戏里鼠标停在乐器、琴凳、指挥台上按住 **W**，看「思索」场景讲琴凳归哪件乐器、乐手站在哪、管风琴怎么搭（[docs/PONDER.md](docs/PONDER.md)）。
 
+**钢琴和琴凳换外观**　按原配方制作星辰花三角钢琴或琴凳，放入切石机就能一换一改成其他款式，也能换回原款。两张同款单人琴凳可以合成一张同款双人琴凳。切石机只在相同宽度的琴凳之间换款。
+
+| 款式 | 三角钢琴 | 单人和双人琴凳 |
+|---|---|---|
+| 星辰花 | 白色大理石纹漆，猫耳谱架 | 酒红丝绒，胡桃木腿 |
+| 夜曲 | 黑漆金星，卷叶谱架，黄铜脚轮 | 深蓝拉扣，黑漆金脚 |
+| 秋枫 | 樱木漆面，枫叶镶嵌，低开琴盖 | 酒红软垫，车削木腿 |
+| 月潮 | 青瓷色漆面，银色弯月，扇形谱架 | 浅青波纹，分叉支架和银色底座 |
+
+四款钢琴都占 2×2 格，音色和演奏方式一样。琴凳可以混搭，双人凳仍由一位演奏者坐在两格正中。拆下来的琴或凳保留原款式，槽里的纸带单独掉出。
+
 玩法和每件乐器的做法见 [docs/ORCHESTRA.md](docs/ORCHESTRA.md)（乐团、工位、指挥）、
 [docs/HEXENWALD_INSTRUMENTS.md](docs/HEXENWALD_INSTRUMENTS.md)（第一批乐器、打孔纸带、MIDI）、[docs/PIPE_ORGAN.md](docs/PIPE_ORGAN.md)（管风琴）、
 [docs/JAPANESE_INSTRUMENTS.md](docs/JAPANESE_INSTRUMENTS.md)（篠笛、尺八、神乐铃）。

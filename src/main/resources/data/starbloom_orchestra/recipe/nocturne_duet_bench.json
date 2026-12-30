@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "starbloom_orchestra:nocturne_bench",
+    "starbloom_orchestra:nocturne_bench"
+  ],
+  "result": {
+    "id": "starbloom_orchestra:nocturne_duet_bench",
+    "count": 1
+  }
+}

@@ -101,6 +101,20 @@
 
 `tools/instrument_art.py` 只剩方块状态、掉落、配方、物品定义和几张平面贴图；删掉旧的几何代码前后，全部 219 个生成文件逐字节一致（只少了不再用的 `piano_keys.png`、`starbloom_inlay.png`）。
 
+### 7.1 三角钢琴与配套琴凳
+
+原款由 `keyboards.py` 生成。三款新钢琴在 `pianos.py`，单人、双人琴凳在 `piano_benches.py`。钢琴共用键床、音板和弯边，琴盖先平放绘制镶嵌，再绕铰链转开，撑杆的两端按弯边和开角求出。键面高 13，黑键凸起 0.28。琴凳的前沿 z=3、顶面 y=10，单人款中心 x=8，双人款 x=16。
+
+| 款式 | 注册名前缀 | 琴盖开角 | 钢琴元素数 | 单人凳元素数 | 双人凳元素数 |
+|---|---|---:|---:|---:|---:|
+| 夜曲 | `nocturne` | 28.5° | 169 | 28 | 31 |
+| 秋枫 | `autumn` | 16° | 192 | 68 | 71 |
+| 月潮 | `tide` | 23° | 155 | 18 | 19 |
+
+预览用 `uv run --no-project --with pillow --with numpy python tools/instrument_models/run.py pianos piano_benches --preview build/piano`。
+用本分支的 `tools/instrument_art.py` 生成全套模型、贴图、状态、掉落和配方。注册名后缀为 `_grand_piano`、`_bench`、`_duet_bench`。
+复用原三种方块类及 `InstrumentBlockEntity`，不新增乐器种类。多格模型只挂在主块上，附属块沿用主块的破坏粒子。
+
 ## 8. 重做前的问题（2026-11-14 普查，已改）
 
 - 钢片琴、钟琴、乐谱架、三种音管、风箱的物品没有显示变换：手里、地上、物品栏都按原尺寸画（拿着一整块）。
