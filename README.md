@@ -19,7 +19,7 @@ at benches and posts and conduct the orchestra with a baton. This is the 1.21.1 
 Ponder 库和它要求的 Flywheel 都打包在 jar 里。
 
 - **音乐厅音源**（可选）：模组本体只带自己合成的乐器音；想要录音，把 `starbloom_orchestra-concert_hall-<版本>.zip` 放进
-  `resourcepacks` 并在「选项 → 资源包」里启用。录音的来源和协议见 [CREDITS.md](CREDITS.md)。这条分支打出的资源包是 1.21.1 的格式。
+  `resourcepacks` 并在「选项 → 资源包」里启用。资源包覆盖 25 件乐器，包括电吉他、电贝斯、木吉他、电子琴和架子鼓。录音的来源和协议见 [CREDITS.md](CREDITS.md)。这条分支打出的资源包是 1.21.1 的格式。
 - **车万女仆**（可选）：装了[车万女仆](https://github.com/TartaricAcid/TouhouLittleMaid)时，女仆坐上琴凳、站上工位会摆演奏姿势。
   这条分支对的是 1.21.1 版的女仆模组 1.5.3（[docs/ORCHESTRA.md](docs/ORCHESTRA.md) 第 16.3 节）；YSM 模型的女仆不摆姿势。
 - **Logos 附属「炼金釜」**：附属从 0.12.0 起依赖本模组，附属里的精灵、神狐、灵猫也能当乐手。这些乐器以前就在附属里，
