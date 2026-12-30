@@ -17,6 +17,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -24,7 +25,6 @@ import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -440,11 +440,15 @@ public final class MusicianPoses {
     static final class ModEvents {
         private ModEvents() {}
 
+        /**
+         * 不用 {@code event.getRenderer}：1.20.1 的 Forge 在里面把渲染器强制转成 LivingEntityRenderer，遇到不是生物的实体
+         * （区域效果云的 NoopRenderer、掉落物……）就抛 ClassCastException，客户端加载时崩溃。发这个事件时渲染器表已经换成新的一份，直接看表。
+         */
         @SubscribeEvent
         @SuppressWarnings({"unchecked", "rawtypes"})
         static void layers(EntityRenderersEvent.AddLayers event) {
-            for (EntityType<?> type : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValues()) {
-                if (event.getRenderer((EntityType) type) instanceof HumanoidMobRenderer renderer) renderer.addLayer(new MobLayer(renderer));
+            for (EntityRenderer<?> each : event.getContext().getEntityRenderDispatcher().renderers.values()) {
+                if (each instanceof HumanoidMobRenderer renderer) renderer.addLayer(new MobLayer(renderer));
             }
         }
     }
