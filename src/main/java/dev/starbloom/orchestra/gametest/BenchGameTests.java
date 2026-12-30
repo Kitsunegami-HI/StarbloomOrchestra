@@ -5,6 +5,7 @@ import dev.starbloom.orchestra.music.BenchSeat;
 import dev.starbloom.orchestra.music.Benches;
 import dev.starbloom.orchestra.music.InstrumentBlock;
 import dev.starbloom.orchestra.music.InstrumentKind;
+import dev.starbloom.orchestra.music.InstrumentPosts;
 import dev.starbloom.orchestra.music.Instruments;
 import dev.starbloom.orchestra.music.MusicRoll;
 import dev.starbloom.orchestra.music.MusicStandBlock;
@@ -61,6 +62,8 @@ public final class BenchGameTests {
 
     public static void register(IEventBus bus) {
         Map<String, Consumer<GameTestHelper>> tests = new LinkedHashMap<>();
+        tests.put("band_stand_and_board", BenchGameTests::bandStand);
+        tests.put("band_stage_instruments", BenchGameTests::stage);
         tests.put("bench_links_to_instruments", BenchGameTests::links);
         tests.put("bench_seats_led_mobs", BenchGameTests::seats);
         tests.put("bench_joins_the_orchestra", BenchGameTests::joins);
@@ -108,6 +111,93 @@ public final class BenchGameTests {
         elf.setNoAi(true);
         h.getLevel().addFreshEntity(elf);
         return elf;
+    }
+
+    private static void bandStand(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos stand = h.absolutePos(new BlockPos(3, 1, 3));
+        BlockPos front = stand.north();
+        level.setBlockAndUpdate(front.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        BlockState state = place(level, stand, Instruments.MUSIC_STAND.get().defaultBlockState()
+            .setValue(MusicStandBlock.HOLDS, MusicStandBlock.Holds.ELECTRIC_GUITAR));
+        var be = InstrumentBlock.entityAt(level, stand);
+        be.setInstrument(new ItemStack(Instruments.ELECTRIC_GUITAR.get()));
+        Mob musician = musician(h, new BlockPos(5, 1, 2));
+        Player owner = h.makeMockPlayer(GameType.SURVIVAL);
+        owner.setPos(Vec3.atCenterOf(front.north()));
+        musician.setLeashedTo(owner, true);
+        level.setBlockAndUpdate(front, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        h.assertTrue(InstrumentPosts.leadTo(level, stand, owner) && musician.isLeashed() && !musician.isPassenger(),
+            "blocked station keeps the lead");
+        level.destroyBlock(front, false);
+        h.assertTrue(InstrumentPosts.leadTo(level, stand, owner) && musician.isPassenger()
+            && !musician.getVehicle().shouldRiderSit(), "stands at loaded stand");
+        h.assertTrue(owner.getInventory().countItem(Items.LEAD) == 1
+            && level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(stand).inflate(6))
+                .stream().noneMatch(e -> e.getItem().is(Items.LEAD)), "one lead returned, no duplicate drop");
+        h.assertTrue(InstrumentPosts.leave(level, stand), "leaves stand");
+        place(level, front, Benches.BENCH.get().defaultBlockState().setValue(InstrumentBlock.FACING, Direction.SOUTH));
+        h.assertTrue(InstrumentPosts.take(level, stand, musician) && musician.getVehicle() instanceof BenchSeat,
+            "prefers matching bench");
+        h.assertTrue(stand.equals(StarbloomBenchBlock.linked(level, front)) && musician.getVehicle().shouldRiderSit(), "plays seated");
+        musician.stopRiding();
+        level.destroyBlock(front, false);
+        place(level, front, Benches.PEDALBOARD.get().defaultBlockState().setValue(InstrumentBlock.FACING, Direction.SOUTH));
+        h.assertTrue(InstrumentPosts.take(level, stand, musician) && !musician.getVehicle().shouldRiderSit(), "stands on pedals");
+        h.assertTrue(InstrumentPosts.occupant(level, stand) == null && StarbloomBenchBlock.occupant(level, front) == musician,
+            "only one station");
+        h.assertTrue(be.takeInstrument().is(Instruments.ELECTRIC_GUITAR.get()) && be.instrument().isEmpty(), "one guitar on stand");
+        level.setBlockAndUpdate(stand, state.setValue(MusicStandBlock.HOLDS, MusicStandBlock.Holds.NONE));
+        musician.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Instruments.ELECTRIC_BASS.get()));
+        StarbloomBenchBlock.refresh(level, front);
+        h.assertTrue(front.equals(MusicStandBlock.seatedPlayer(level, stand, level.getBlockState(stand))), "empty stand controls pedals");
+        level.destroyBlock(stand, false);
+        var board = InstrumentBlock.entityAt(level, front);
+        h.assertTrue(board.playable() && board.kind() == InstrumentKind.ELECTRIC_BASS, "standalone pedalboard");
+        var dust = new ItemStack(Items.REDSTONE);
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        h.assertTrue(level.getBlockState(front).useItemOn(ItemStack.EMPTY, level, player, InteractionHand.MAIN_HAND, hit(front))
+            == net.minecraft.world.InteractionResult.TRY_WITH_EMPTY_HAND, "empty hand reaches the pedalboard interface");
+        for (int button = 1; button <= 3; button++) {
+            var point = Vec3.atCenterOf(front).add((2 - button) * 0.27, -0.38, 0.3);
+            var press = new BlockHitResult(point, Direction.UP, front, false);
+            for (int expected : new int[]{button, 0}) {
+                level.getBlockState(front).useItemOn(dust, level, player, InteractionHand.MAIN_HAND, press);
+                h.assertTrue(level.getBlockState(front).getValue(dev.starbloom.orchestra.music.PedalboardBlock.EFFECT) == expected,
+                    "effect selection and bypass " + button);
+            }
+        }
+        h.assertTrue(dust.getCount() == 1 && board == level.getBlockEntity(front), "switches retain pedalboard and dust");
+        musician.stopRiding();
+        h.assertTrue(!board.playable(), "empty pedalboard rests");
+        h.succeed();
+    }
+
+    private static void stage(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos main = h.absolutePos(new BlockPos(3, 1, 3));
+        Mob mob = musician(h, new BlockPos(5, 1, 5));
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++)
+            level.setBlockAndUpdate(main.offset(x, -1, z), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        for (var block : List.of(Instruments.DRUM_KIT.get(), Instruments.ELECTRONIC_KEYBOARD.get())) {
+            boolean kit = block.kind() == InstrumentKind.DRUM_KIT;
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                var state = place(level, main, block.defaultBlockState().setValue(InstrumentBlock.FACING, facing));
+                var cells = block.cells(state, main);
+                h.assertTrue(cells.size() == (kit ? 6 : 2), "footprint");
+                for (var cell : cells) {
+                    h.assertTrue(InstrumentBlock.entityAt(level, cell) == level.getBlockEntity(main), "one controller");
+                }
+                h.assertTrue(InstrumentPosts.take(level, main, mob) && mob.getVehicle().shouldRiderSit() == kit, "stage posture");
+                mob.stopRiding();
+                level.destroyBlock(cells.getLast(), true);
+                for (var cell : cells) h.assertTrue(level.getBlockState(cell).isAir(), "whole instrument removed");
+            }
+            int drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(main).inflate(4))
+                .stream().filter(e -> e.getItem().is(block.asItem())).mapToInt(e -> e.getItem().getCount()).sum();
+            h.assertTrue(drops == 4, "one drop per placement");
+        }
+        h.succeed();
     }
 
     private static void links(GameTestHelper h) {

@@ -114,8 +114,12 @@ public abstract class InstrumentBlock extends Block implements EntityBlock {
             return InteractionResult.SUCCESS;
         }
         if (!Instruments.isRoll(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        return insertRoll(stack, level, mainPos(state, pos), player);
+    }
+
+    protected static InteractionResult insertRoll(ItemStack stack, Level level, BlockPos main, Player player) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (!(level.getBlockEntity(mainPos(state, pos)) instanceof InstrumentBlockEntity be)) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(main) instanceof InstrumentBlockEntity be)) return InteractionResult.PASS;
         ItemStack old = be.roll();
         be.setRoll(stack.copyWithCount(1));
         if (!player.getAbilities().instabuild) stack.shrink(1);

@@ -127,7 +127,9 @@ class SampleMapTest {
             coversEverything(kind, map, "pack");
             filesExist(RECORDED, kind, map, "pack");
         }
-        assertTrue(found >= 20, "the pack records the piano, harp, mallets, harpsichord, strings, winds, brass, percussion, shinobue and kagura suzu (" + found + ")");
+        assertTrue(found >= 25, "the pack records the piano, harp, mallets, harpsichord, strings, winds, brass, percussion, shinobue kagura suzu and the band (" + found + ")");
+        assertNotNull(load(RECORDED, InstrumentKind.DRUM_KIT), "the kit has toms and the existing percussion");
+        assertEquals(48, load(RECORDED, InstrumentKind.ELECTRONIC_KEYBOARD).zones().size(), "16 notes in three layers");
         assertNotNull(load(RECORDED, InstrumentKind.SHINOBUE), "the pack records the shinobue");
         assertNotNull(load(RECORDED, InstrumentKind.KAGURA_SUZU), "the pack records the kagura suzu");
         assertTrue(load(RECORDED, InstrumentKind.HARPSICHORD).zones().stream().allMatch(z -> z.releaseSound() != null),
@@ -142,6 +144,20 @@ class SampleMapTest {
         }
         assertEquals(84, meta.get("min_format").getAsInt(), "resource pack format of Minecraft 26.1");
         assertTrue(Files.exists(PACK.resolve("NOTICE.txt")), "the pack carries the Salamander attribution");
+    }
+
+    @Test void theBandStringsHaveDistinctRecordedDynamicsOnEveryKey() throws Exception {
+        for (var kind : List.of(InstrumentKind.ELECTRIC_GUITAR, InstrumentKind.ELECTRIC_BASS, InstrumentKind.ACOUSTIC_GUITAR)) {
+            var map = load(RECORDED, kind);
+            assertNotNull(map, kind.id());
+            assertTrue(map.recorded());
+            int layers = kind == InstrumentKind.ELECTRIC_GUITAR ? 3 : 4;
+            for (int p = kind.low(); p <= kind.high(); p++) {
+                var files = new java.util.HashSet<String>();
+                for (int v = 1; v <= 127; v++) files.add(map.pick(p, v).file());
+                assertEquals(layers, files.size(), kind + " " + p);
+            }
+        }
     }
 
     @Test void instrumentFlags() {

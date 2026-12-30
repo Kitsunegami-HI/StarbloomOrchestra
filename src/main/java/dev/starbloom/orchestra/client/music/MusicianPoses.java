@@ -62,6 +62,9 @@ public final class MusicianPoses {
     public record Musician(Mode mode, InstrumentKind kind, float move, @Nullable Vector3f left, @Nullable Vector3f right, Vector3f feet,
                            boolean standing, float seat, float edge) {}
 
+    static final ContextKey<HeldRig.Pluck> PLUCK = new ContextKey<>(StarbloomOrchestra.id("pluck"));
+    private record Pedals(float kick, float hat) {}
+    private static final ContextKey<Pedals> PEDALS = new ContextKey<>(StarbloomOrchestra.id("drum_pedals"));
     static final ContextKey<Musician> MUSICIAN = new ContextKey<>(StarbloomOrchestra.id("musician"));
     /** 一位键盘手、竖琴手两只手此刻在键盘上的位置（0 最低音、1 最高音，平滑地移过去）和按下的程度。 */
     static final class Hands {
@@ -84,11 +87,12 @@ public final class MusicianPoses {
         BlockState benchState = level.getBlockState(bench);
         if (!(benchState.getBlock() instanceof StarbloomBenchBlock)) return null;
         BlockPos linked = StarbloomBenchBlock.linked(level, bench, benchState);
+        boolean standing = !seat.shouldRiderSit();
         if (linked == null) {
             if (!(entity.getMainHandItem().getItem() instanceof HandheldInstrumentItem item)) return null;
             boolean playing = VoiceBank.recentlyPlayed(bench) || MusicClient.recentlyPlayed(entity.getId())
                 || VoiceBank.holding(MusicClient.heldKey(entity.getId()));
-            return new Musician(Mode.HANDHELD, item.kind(), playing ? 1 : 0, null, null, feet(benchState, false), false, SEAT,
+            return new Musician(Mode.HANDHELD, item.kind(), playing ? 1 : 0, null, null, feet(benchState, false), standing, standing ? 0 : SEAT,
                 (float) (StarbloomBenchBlock.FEET.z - StarbloomBenchBlock.FRONT_EDGE));
         }
         BlockState mainState = level.getBlockState(linked);
@@ -96,6 +100,8 @@ public final class MusicianPoses {
         InstrumentKind kind = block.kind(mainState);
         if (kind == null) return null;
         Vector3f feet = feet(benchState, true);
+        if (kind.guitar()) return new Musician(Mode.HANDHELD, kind, VoiceBank.recentlyPlayed(linked) ? 1 : 0,
+            null, null, feet, standing, standing ? 0 : SEAT, 3);
         if (kind == InstrumentKind.TIMPANI) return StationPoses.timpani(level, bench, feet);
         Hands hands = hands(entity.getId(), kind, VoiceBank.notesAt(linked), SPLIT);
         Direction facing = benchState.getValue(StarbloomBenchBlock.FACING);
@@ -156,6 +162,7 @@ public final class MusicianPoses {
         return switch (kind) {
             case HARPSICHORD -> 12.2f;
             case CELESTA -> 11.2f;
+            case ELECTRONIC_KEYBOARD -> 14.5f;
             case PIPE_ORGAN -> 14.8f;
             default -> 13f;
         };
@@ -179,7 +186,7 @@ public final class MusicianPoses {
     }
 
     /** 键盘：手搭在琴键靠外的一段上（离琴凳前沿 1.2 像素），左右按音高，弹下时往下按。手伸得到的范围以内。 */
-    private static Vector3f[] keys(InstrumentKind kind, Hands h, float[] span, Vector3f feet) {
+    static Vector3f[] keys(InstrumentKind kind, Hands h, float[] span, Vector3f feet) {
         float y = keyTop(kind) + 1.0f;
         float xl = Math.max(feet.x - 12, Math.min(feet.x + 12, span[0] + h.low * (span[1] - span[0])));
         float xr = Math.max(feet.x - 12, Math.min(feet.x + 12, span[0] + h.high * (span[1] - span[0])));
@@ -234,6 +241,18 @@ public final class MusicianPoses {
     static HandheldPoses.@Nullable Held prepare(LivingEntity entity, HumanoidRenderState state) {
         Musician m = of(entity);
         state.setRenderData(MUSICIAN, m);
+        state.setRenderData(PLUCK, m != null && m.kind().guitar() ? HeldRig.pluck(entity) : null);
+        Pedals pedals = null;
+        if (m != null && m.kind() == InstrumentKind.DRUM_KIT && entity.getVehicle() instanceof dev.starbloom.orchestra.music.InstrumentSeat seat) {
+            float kick = 0, hat = 0;
+            for (int[] n : VoiceBank.notesAt(seat.instrument())) {
+                float push = Math.max(0, 1 - n[1] / 145f);
+                if (n[0] == 35 || n[0] == 36) kick = Math.max(kick, push);
+                if (n[0] == 44) hat = Math.max(hat, push);
+            }
+            pedals = new Pedals(kick, hat);
+        }
+        state.setRenderData(PEDALS, pedals);
         if (m == null) return null;
         state.rightHandItemState.clear();
         state.leftHandItemState.clear();
@@ -254,7 +273,7 @@ public final class MusicianPoses {
         if (m == null) return;
         boolean leftHanded = state.mainArm == HumanoidArm.LEFT;
         if (m.mode() == Mode.HANDHELD) {
-            HeldRig.Place place = HeldRig.place(m.kind(), model, false, true, leftHanded, state.ageInTicks, m.move());
+            HeldRig.Place place = HeldRig.place(m.kind(), model, false, true, leftHanded, state.ageInTicks, m.move(), state.getRenderData(MusicianPoses.PLUCK));
             HandheldPoses.reach(leftHanded ? model.leftArm : model.rightArm, place.mainHand(), 0, 0, leftHanded ? 1 : -1);
             HandheldPoses.reach(leftHanded ? model.rightArm : model.leftArm, place.offHand(), 0, 0, leftHanded ? -1 : 1);
         } else if (m.mode() == Mode.BOWED) {
@@ -282,6 +301,11 @@ public final class MusicianPoses {
                 model.leftLeg.xRot = -0.8f;
                 model.rightLeg.yRot = 0.12f;
                 model.leftLeg.yRot = -0.12f;
+                Pedals pedals = state.getRenderData(PEDALS);
+                if (pedals != null) {
+                    model.rightLeg.xRot += 0.18f * pedals.kick();
+                    model.leftLeg.xRot += 0.18f * pedals.hat();
+                }
             }
             model.rightLeg.zRot = 0;
             model.leftLeg.zRot = 0;
@@ -290,7 +314,7 @@ public final class MusicianPoses {
             HandheldPoses.reach(model.rightArm, benchToModel(m.right(), m.feet()), 0, 0, -1);
             // 原版的腿没有膝盖：坐在乐器前时往前下方斜伸（原版骑乘那样平伸会插进琴身）；竖琴的底座离琴凳前沿只有 3 像素，
             // 腿再往下垂一些，脚落在底座后面的踏板那里（斜伸 0.8 会从琴身里穿过去）
-            float legs = m.mode() == Mode.HARP ? -0.5f : -0.8f;
+            float legs = m.standing() ? 0 : m.mode() == Mode.HARP ? -0.5f : -0.8f;
             model.rightLeg.xRot = legs;
             model.leftLeg.xRot = legs;
             model.rightLeg.yRot = 0.12f;
@@ -351,7 +375,7 @@ public final class MusicianPoses {
                 return;
             }
             HeldRig.Place place = held.kind().seated() ? HeldRig.seated(held.kind(), model, state.ageInTicks, held.move())
-                : HeldRig.place(held.kind(), model, state.isCrouching, false, state.mainArm == HumanoidArm.LEFT, state.ageInTicks, held.move());
+                : HeldRig.place(held.kind(), model, state.isCrouching, false, state.mainArm == HumanoidArm.LEFT, state.ageInTicks, held.move(), state.getRenderData(MusicianPoses.PLUCK));
             if (held.instrument() != null && place.instrument() != null) {
                 HandheldPoses.drawOn(pose, collector, light, state.outlineColor, model, place.instrument(), held.instrument());
             }

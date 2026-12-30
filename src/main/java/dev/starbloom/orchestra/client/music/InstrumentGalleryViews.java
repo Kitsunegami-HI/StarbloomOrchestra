@@ -194,6 +194,7 @@ public class InstrumentGalleryViews implements UIScenario {
         shot(s, "percussion_row", -1.0, 3.0, -10.4, 180f, 18f);
         shot(s, "percussion_close", -4.5, 2.2, -13.8, 200f, 24f);
         shot(s, "percussion_triangle", 4.8, 2.0, -13.6, 160f, 22f);
+        shot(s, "guitar_stands", 14.5, 2.0, -12.3, 180f, 23f);
         shot(s, "wagakki_stands", 8.0, 2.0, -13.4, 180f, 20f);
         shot(s, "back", 0, 7, -22, 0f, 22f);
         shot(s, "back_keyboards", -9, 2.8, -4.5, 0f, 22f);

@@ -202,8 +202,10 @@ public class InstrumentScreen extends Screen implements MidiKeyboard.Target {
     private void initPlayPage() {
         int y = y0 + 166;
         int x = x0 + PAD;
-        addRenderableWidget(Button.builder(Component.literal("◀"), b -> shiftOctave(-1)).bounds(x, y, 20, 16).build());
-        addRenderableWidget(Button.builder(Component.literal("▶"), b -> shiftOctave(1)).bounds(x + 22, y, 20, 16).build());
+        if (kind() != InstrumentKind.DRUM_KIT) {
+            addRenderableWidget(Button.builder(Component.literal("◀"), b -> shiftOctave(-1)).bounds(x, y, 20, 16).build());
+            addRenderableWidget(Button.builder(Component.literal("▶"), b -> shiftOctave(1)).bounds(x + 22, y, 20, 16).build());
+        }
         recordButton = addRenderableWidget(Button.builder(recordLabel(), b -> toggleRecording()).bounds(x + 48, y, 92, 16).build());
         if (kind() == InstrumentKind.CONCERT_HARP) {
             addRenderableWidget(Button.builder(diatonic ? tr("mode_diatonic") : tr("mode_chromatic"), b -> {
@@ -392,7 +394,15 @@ public class InstrumentScreen extends Screen implements MidiKeyboard.Target {
     }
 
     /** 这个键码此刻对应的音高；没有映射时 -1。 */
+    // 上排是镲和高通鼓，下排是底鼓、军鼓和低通鼓。与鼠标打击板用同一份键位。
+    private static final String KIT_KEYS = "QWERTYUIOP[ASDFGHJKL;'";
+    private static final int[] KIT_NOTES = {42, 44, 46, 49, 57, 51, 59, 53, 52, 55, 50, 36, 35, 37, 38, 39, 40, 41, 43, 45, 47, 48};
+
     private int pitchFor(int key) {
+        if (kind() == InstrumentKind.DRUM_KIT) {
+            int i = KIT_KEYS.indexOf(key);
+            return i < 0 ? -1 : KIT_NOTES[i];
+        }
         if (diatonic) {
             int i = KeyLayout.whiteIndex(key);
             return i < 0 ? -1 : KeyLayout.whitePitch(base, i, sharp);
@@ -406,8 +416,8 @@ public class InstrumentScreen extends Screen implements MidiKeyboard.Target {
         if (page != PLAY || event.isEscape()) return super.keyPressed(event);
         int key = event.key();
         switch (key) {
-            case KEY_LEFT -> shiftOctave(-1);
-            case KEY_RIGHT -> shiftOctave(1);
+            case KEY_LEFT -> { if (kind() != InstrumentKind.DRUM_KIT) shiftOctave(-1); }
+            case KEY_RIGHT -> { if (kind() != InstrumentKind.DRUM_KIT) shiftOctave(1); }
             case KEY_UP -> velocity = Math.min(127, velocity + 16);
             case KEY_DOWN -> velocity = Math.max(16, velocity - 16);
             case KEY_SPACE -> {
@@ -491,6 +501,14 @@ public class InstrumentScreen extends Screen implements MidiKeyboard.Target {
     private List<KeyRect> keyboard() {
         List<KeyRect> keys = new ArrayList<>();
         int left = x0 + PAD, top = y0 + 64, area = W - PAD * 2, height = 92;
+        if (kind() == InstrumentKind.DRUM_KIT) {
+            int width = area / 11;
+            for (int i = 0; i < KIT_NOTES.length; i++) {
+                keys.add(new KeyRect(KIT_NOTES[i], left + i % 11 * width, top + i / 11 * 46, width - 2, 43,
+                    false, String.valueOf(KIT_KEYS.charAt(i))));
+            }
+            return keys;
+        }
         if (diatonic) {
             int n = KeyLayout.DIATONIC.length();
             int kw = area / n;
@@ -583,7 +601,7 @@ public class InstrumentScreen extends Screen implements MidiKeyboard.Target {
                 // 管风琴不分力度、没有延音踏板：显示开着几个音栓
                 status = tr("status_organ", KeyLayout.noteName(base), be == null ? 0 : Integer.bitCount(be.effectiveStops()));
             } else {
-                status = tr("status", KeyLayout.noteName(base), velocity, pedal ? "●" : "○");
+                status = kind() == InstrumentKind.DRUM_KIT ? tr("held_status_pads", velocity) : tr("status", KeyLayout.noteName(base), velocity, pedal ? "●" : "○");
             }
         }
         g.text(font, status, x0 + PAD, y0 + 44, Parchment.INK, false);
@@ -600,7 +618,10 @@ public class InstrumentScreen extends Screen implements MidiKeyboard.Target {
             int labelColor = k.black ? 0xFFE8DCC0 : Parchment.INK_HINT;
             int lx = k.x + (k.w - font.width(k.label)) / 2;
             g.text(font, Component.literal(k.label), lx, k.y + k.h - 11, labelColor, false);
-            if (!k.black && Math.floorMod(k.pitch, 12) == 0) {
+            if (kind() == InstrumentKind.DRUM_KIT) {
+                Component label = tr("kit." + k.pitch);
+                g.text(font, label, k.x + (k.w - font.width(label)) / 2, k.y + 9, Parchment.INK, false);
+            } else if (!k.black && Math.floorMod(k.pitch, 12) == 0) {
                 g.text(font, Component.literal(KeyLayout.noteName(k.pitch)), k.x + 1, k.y + 2, 0xFFB09A78, false);
             }
         }
@@ -610,7 +631,8 @@ public class InstrumentScreen extends Screen implements MidiKeyboard.Target {
             for (int i = 0; i < 7; i++) sb.append(i + 1).append(':').append(names[i]).append(sharp[i] ? "♯ " : "♮ ");
             g.text(font, Component.literal(sb.toString()), x0 + PAD, y0 + 158 - 2, Parchment.INK_HINT, false);
         }
-        Component hint = kind() == InstrumentKind.PIPE_ORGAN ? tr("hint_organ") : diatonic ? tr("hint_diatonic") : tr("hint");
+        Component hint = kind() == InstrumentKind.DRUM_KIT ? tr("kit_hint")
+            : kind() == InstrumentKind.PIPE_ORGAN ? tr("hint_organ") : diatonic ? tr("hint_diatonic") : tr("hint");
         g.text(font, hint, x0 + PAD, y0 + H - PAD - 10, Parchment.INK_HINT, false);
     }
 

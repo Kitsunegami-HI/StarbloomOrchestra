@@ -66,9 +66,18 @@ public final class Benches {
     public static final DeferredBlock<StarbloomBenchBlock> TIDE = single("tide_bench", MapColor.COLOR_CYAN);
     public static final DeferredBlock<StarbloomDuetBenchBlock> TIDE_DUET = duet("tide_duet_bench", MapColor.COLOR_CYAN);
 
+    public static final DeferredBlock<PedalboardBlock> PEDALBOARD = OrchestraRegistries.BLOCKS.registerBlock(
+        "pedalboard", PedalboardBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK)
+            .strength(1.0f).sound(SoundType.METAL).noOcclusion());
+    public static final DeferredItem<?> PEDALBOARD_ITEM = OrchestraRegistries.ITEMS.registerSimpleBlockItem("pedalboard", PEDALBOARD);
+
     public static final DeferredHolder<EntityType<?>, EntityType<BenchSeat>> SEAT = ENTITY_TYPES.register("bench_seat",
         () -> EntityType.Builder.<BenchSeat>of(BenchSeat::new, MobCategory.MISC).sized(0.25f, 0.25f).noSummon().clientTrackingRange(10)
             .updateInterval(20).build(ResourceKey.create(Registries.ENTITY_TYPE, StarbloomOrchestra.id("bench_seat"))));
+    /** 沿用琴凳同步和存盘，独立实体类型让 GeckoLib 按站姿标签匹配。 */
+    public static final DeferredHolder<EntityType<?>, EntityType<BenchSeat>> PEDAL_POST = ENTITY_TYPES.register("pedal_post",
+        () -> EntityType.Builder.<BenchSeat>of(BenchSeat::new, MobCategory.MISC).sized(0.25f, 0.25f).noSummon().clientTrackingRange(10)
+            .updateInterval(20).build(ResourceKey.create(Registries.ENTITY_TYPE, StarbloomOrchestra.id("pedal_post"))));
     /** 生物主手原来拿着的东西：交给它乐器时替它收着，拿回乐器时还给它，死了照样掉出来。 */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<ItemStack>> STOWED = ATTACHMENTS.register("stowed_main_hand",
         () -> AttachmentType.builder(() -> ItemStack.EMPTY).serialize(ItemStack.OPTIONAL_CODEC.fieldOf("item"), s -> !s.isEmpty()).build());

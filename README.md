@@ -1,12 +1,12 @@
 # 星辰花乐团 Starbloom Orchestra
 
 Minecraft 26.1.2 / NeoForge 的乐器模组：可以演奏的三角钢琴、竖琴、管风琴、大键琴、钢片琴、钟琴、管钟、大提琴、低音提琴、
-定音鼓、大鼓、小军鼓、吊镲、三角铁，手持的小提琴、中提琴、长笛、双簧管、巴松管、小号，和乐器篠笛、尺八、神乐铃；用电脑键盘、MIDI 键盘、打孔纸带或
+定音鼓、大鼓、小军鼓、吊镲、三角铁，手持的小提琴、中提琴、长笛、双簧管、巴松管、小号，和乐器篠笛、尺八、神乐铃，以及电吉他、电贝斯、木吉他、电子琴和架子鼓；用电脑键盘、MIDI 键盘、打孔纸带或
 导入的 MIDI 文件演奏。玩家、生物和车万女仆可以坐上琴凳、站上工位，拿指挥棒指挥整个乐团。
 
 Playable instruments for Minecraft 26.1.2 (NeoForge): grand piano, harp, pipe organ, harpsichord, celesta, glockenspiel,
 tubular bells, cello, double bass, timpani, orchestral percussion, handheld strings, winds and trumpet, and the Japanese
-shinobue, shakuhachi and kagura suzu. Play them with the
+shinobue, shakuhachi and kagura suzu. The modern band adds electric and acoustic guitars, electric bass, a stage keyboard, a drum kit and a pedalboard. Play them with the
 computer keyboard, a MIDI keyboard, punched music rolls or imported MIDI files; seat players, mobs and Touhou Little Maid maids
 at benches and posts and conduct the orchestra with a baton.
 
@@ -15,7 +15,7 @@ at benches and posts and conduct the orchestra with a baton.
 把 `starbloom_orchestra-<版本>.jar` 放进 `mods`。不需要别的前置模组（「思索」用的 Ponder 库打包在 jar 里）。
 
 - **音乐厅音源**（可选）：模组本体只带自己合成的乐器音；想要录音，把 `starbloom_orchestra-concert_hall-<版本>.zip` 放进
-  `resourcepacks` 并在「选项 → 资源包」里启用。录音的来源和协议见 [CREDITS.md](CREDITS.md)。
+  `resourcepacks` 并在「选项 → 资源包」里启用。资源包覆盖 25 件乐器，包括电吉他、电贝斯、木吉他、电子琴和架子鼓。录音的来源和协议见 [CREDITS.md](CREDITS.md)。
 - **车万女仆**（可选）：装了[车万女仆](https://github.com/TartaricAcid/TouhouLittleMaid)时，女仆坐上琴凳、站上工位会摆演奏姿势。
 - **Logos 附属「炼金釜」**：附属从 0.12.0 起依赖本模组，附属里的精灵、神狐、灵猫也能当乐手。这些乐器以前就在附属里，
   老存档读档时自动换成本模组的（放下的乐器、纸带、指挥棒都在）；乐器的客户端设置要在 `starbloom_orchestra-client.toml` 里重新设一次。
@@ -36,6 +36,18 @@ at benches and posts and conduct the orchestra with a baton.
 玩法和每件乐器的做法见 [docs/ORCHESTRA.md](docs/ORCHESTRA.md)（乐团、工位、指挥）、
 [docs/HEXENWALD_INSTRUMENTS.md](docs/HEXENWALD_INSTRUMENTS.md)（第一批乐器、打孔纸带、MIDI）、[docs/PIPE_ORGAN.md](docs/PIPE_ORGAN.md)（管风琴）、
 [docs/JAPANESE_INSTRUMENTS.md](docs/JAPANESE_INSTRUMENTS.md)（篠笛、尺八、神乐铃）。
+
+## 现代乐队
+
+| 乐器 | 摆放和演奏 |
+|---|---|
+| 电吉他、电贝斯、木吉他 | 手持右键空气直接弹。右键谱架放上琴，可放纸带。谱架前留一格有地面的空地，空手右键架子即可站奏。在谱面前放一张正对谱架的琴凳可坐奏。 |
+| 效果器踏板 | 对准演奏方向放下，右键站上去，主手持琴即可加入合奏。可以独立使用，也能正对谱架。用红石粉右键某个开关，从演奏者左到右依次为音量颤动、渐强、音高颤动。再点同一开关恢复原声，不消耗红石粉。 |
+| 电子琴 | 宽两格，空手右键站奏，也能在琴键一侧摆正对的单人或双人琴凳。支持延音踏板。 |
+| 架子鼓 | 宽三格、深两格，点前排中间那格放置。空手右键套鼓坐到自带鼓凳，点打击垫或按上面标的键。MIDI 第 10 通道支持 22 个鼓键。 |
+
+电子琴与架子鼓都能独立使用纸带、红石和指挥台。用拴绳牵着生物右键工位即可安排乐手。玩家潜行离开。指向物品按住 **W** 看摆放示范。
+详见 [现代乐队](docs/ORCHESTRA.md#modern-band)。
 
 ## 构建与测试
 

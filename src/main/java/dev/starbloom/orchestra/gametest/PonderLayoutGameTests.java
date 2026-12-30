@@ -4,6 +4,7 @@ import static dev.starbloom.orchestra.ponder.PonderLayouts.*;
 
 import dev.starbloom.orchestra.StarbloomOrchestra;
 import dev.starbloom.orchestra.music.Benches;
+import dev.starbloom.orchestra.music.InstrumentBlock;
 import dev.starbloom.orchestra.music.InstrumentKind;
 import dev.starbloom.orchestra.music.InstrumentPosts;
 import dev.starbloom.orchestra.music.MusicStandBlock;
@@ -160,6 +161,15 @@ public final class PonderLayoutGameTests {
                 h.assertTrue(p.abs(STAND_BENCH).equals(MusicStandBlock.seatedPlayer(level, p.abs(STAND), stand)), "the stand serves the seated violinist");
                 BlockState holding = stand.setValue(MusicStandBlock.HOLDS, MusicStandBlock.Holds.VIOLIN);
                 h.assertTrue(MusicStandBlock.seatedPlayer(level, p.abs(STAND), holding) == null, "a stand holding a violin is the violin itself");
+            }
+            case "modern_band" -> {
+                BlockPos stand = p.abs(BAND_STAND);
+                level.setBlockAndUpdate(stand, level.getBlockState(stand)
+                    .setValue(MusicStandBlock.HOLDS, MusicStandBlock.Holds.ELECTRIC_GUITAR));
+                h.assertTrue(stand.equals(StarbloomBenchBlock.linked(level, p.abs(BAND_SEAT))), "guitar links to seat");
+                h.assertTrue(StarbloomBenchBlock.linked(level, p.abs(BAND_BOARD)) == null, "independent pedalboard");
+                h.assertTrue(InstrumentBlock.entityAt(level, p.abs(BAND_KEYS.east())).kind() == InstrumentKind.ELECTRONIC_KEYBOARD, "keyboard");
+                h.assertTrue(InstrumentBlock.entityAt(level, p.abs(BAND_KIT.south())).kind() == InstrumentKind.DRUM_KIT, "drum throne");
             }
             case "posts_strings" -> {
                 behind(h, p, STRINGS_CELLO, InstrumentKind.CELLO);

@@ -48,6 +48,11 @@ public final class OrchestraPonderPlugin implements PonderPlugin {
                 Instruments.VIOLIN, Instruments.VIOLA,
                 Instruments.FLUTE, Instruments.OBOE, Instruments.BASSOON, Instruments.TRUMPET, Instruments.SHINOBUE, Instruments.KAGURA_SUZU, Instruments.SHAKUHACHI))
             .addStoryBoard("music_stand", OrchestraScenes::musicStand, MUSICIANS);
+        helper.forComponents(items(Instruments.ELECTRIC_GUITAR, Instruments.ACOUSTIC_GUITAR, Instruments.ELECTRIC_BASS,
+                Benches.PEDALBOARD_ITEM, Instruments.ELECTRONIC_KEYBOARD, Instruments.DRUM_KIT, Instruments.MUSIC_STAND_ITEM,
+                Benches.BENCH_ITEM, Benches.DUET_ITEM, Benches.NOCTURNE, Benches.NOCTURNE_DUET, Benches.AUTUMN, Benches.AUTUMN_DUET,
+                Benches.TIDE, Benches.TIDE_DUET))
+            .addStoryBoard("modern_band", OrchestraScenes::modernBand, MUSICIANS);
         helper.forComponents(items(Instruments.CELLO_ITEM, Instruments.DOUBLE_BASS_ITEM))
             .addStoryBoard("posts_strings", OrchestraScenes::postsStrings, MUSICIANS);
         helper.forComponents(items(Instruments.GLOCKENSPIEL_ITEM, Instruments.TUBULAR_BELLS_ITEM, Instruments.SNARE_DRUM_ITEM,
@@ -88,7 +93,8 @@ public final class OrchestraPonderPlugin implements PonderPlugin {
             .title("Orchestra and conducting")
             .description("Podium, baton and the instruments that join the orchestra")
             .register();
-        for (Item item : items(Benches.BENCH_ITEM, Benches.DUET_ITEM,
+        for (Item item : items(Instruments.ELECTRIC_GUITAR, Instruments.ACOUSTIC_GUITAR, Instruments.ELECTRIC_BASS,
+                Benches.PEDALBOARD_ITEM, Instruments.ELECTRONIC_KEYBOARD, Instruments.DRUM_KIT, Benches.BENCH_ITEM, Benches.DUET_ITEM,
                 Benches.NOCTURNE, Benches.NOCTURNE_DUET, Benches.AUTUMN, Benches.AUTUMN_DUET, Benches.TIDE, Benches.TIDE_DUET,
                 Instruments.MUSIC_STAND_ITEM, Instruments.GRAND_PIANO_ITEM,
                 Instruments.NOCTURNE_ITEM, Instruments.AUTUMN_ITEM, Instruments.TIDE_ITEM,

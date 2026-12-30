@@ -38,13 +38,31 @@ VS Chamber Orchestra: Community Edition (VSCO 2 CE)
 
 ----------------------------------------------------------------------------------------------------
 Versilian Community Sample Library (VCSL)  (concert_harp/, glockenspiel/, tubular_bells/, harpsichord/,
-  bass_drum/, snare_drum/, suspended_cymbal/, triangle/)
+  bass_drum/, snare_drum/, suspended_cymbal/, triangle/, drum_kit/, electronic_keyboard/)
+  Drum kit uses two stick-struck toms retuned for six keys and shares the other percussion zones.
+  Electronic keyboard uses three velocity layers of the TX81Z FM Piano patch.
+  架子鼓用两面通鼓的鼓棒敲击录音调成六个键，其余键复用打击乐音区。电子琴使用 TX81Z FM Piano 的三层力度。
   Versilian Studios and contributors
   https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
   License / 协议: CC0 1.0 Universal (public domain dedication) https://creativecommons.org/publicdomain/zero/1.0/
   Credit is not required by the license; it is given here with thanks.
   协议不要求署名，这里致谢。
 
+Karoryfer Samples
+  Black And Green Guitars (electric_guitar/) — Brian Wood, Gretsch Anniversary, green/ord
+  https://github.com/sfzinstruments/karoryfer.black-and-green-guitars (commit b3b3249d37dc977a1a297bd2dc053e6d9b6b805c)
+  Black And Blue Basses (electric_bass/) — Darkblack, fingerstyle, darkblack/reg
+  https://github.com/sfzinstruments/karoryfer.black-and-blue-basses (commit 6e7d674cdb41be7a54dbccb15472401ad01099b9)
+  Shinyguitar (acoustic_guitar/) — D. Smolken, archtop guitar, microphone signal only
+  https://github.com/sfzinstruments/karoryfer.shinyguitar (commit 57243cca85277dbcc120ce17c6178032f93c80f3)
+  Electric guitar uses three velocity layers. Bass and acoustic guitar use four each.
+  电吉他选用三层拨弦，电贝斯选用四层指弹，木吉他只取拱面吉他的四层麦克风录音。
+  Smoothed brief peaks on strong bass and acoustic plucks before matching levels.
+  电贝斯和木吉他的强奏在匹配响度前对短暂的尖峰做了平滑衰减。
+  License for all three / 三套采样的协议: CC0 1.0 Universal (public domain dedication)
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+----------------------------------------------------------------------------------------------------
 Otowabi Shinobue 1.0  (shinobue/)  and  Otowabi Kagurasuzu 1.1  (kagura_suzu/)
   fumikomidori, https://otowabi.com/
   https://github.com/fumikomidori/OtowabiShinobue (commit 26a149648d668cc8af8ef2a93fd470b25160e5e4)

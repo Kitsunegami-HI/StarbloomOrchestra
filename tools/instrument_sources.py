@@ -10,9 +10,10 @@
 - 竖琴、钟琴、管钟、大键琴：Versilian Community Sample Library（VCSL，CC0）
 - 小提琴、长笛、小号：VS Chamber Orchestra: Community Edition（VSCO 2 CE，CC0）
 - 大鼓、小军鼓、吊镲、三角铁（无音高打击乐，按 GM 第 10 通道的鼓键一键一套录音）：VCSL
+- 电吉他、电贝斯、木吉他：Karoryfer 的 Black And Green Guitars、Black And Blue Basses 和 Shinyguitar（CC0）
 - 篠笛：Otowabi Shinobue（fumikomidori，MIT），Kontakt 的 NCW 格式，用 tools/ncw.py 解码
 - 神乐铃：Otowabi Kagurasuzu（fumikomidori，MIT），一振（83）五层、连摇（84，循环）三层
-两个库都没有钢片琴，资源包里就没有钢片琴（用本体合成的）；管风琴在客户端按音栓现场合成，也不在资源包里。
+钢片琴与尺八沿用本体合成音，管风琴在客户端按音栓现场合成。
 
 每个采样的处理：
   解码 → 混成单声道 → soxr 重采样到 44.1 kHz → 去直流 → 按谐波测音高（定八度、量出音分偏差）→
@@ -46,7 +47,7 @@ from pathlib import Path
 from typing import Callable
 
 import numpy as np
-from scipy import signal
+from scipy import ndimage, signal
 
 ROOT = Path(__file__).resolve().parent.parent
 PACK = ROOT / "resourcepacks/concert_hall"
@@ -97,6 +98,15 @@ REPOS = {
     "vcsl": Repo("sgossner/VCSL", "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
                  "Versilian Community Sample Library", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/",
                  "Versilian Studios and contributors"),
+    "green": Repo("sfzinstruments/karoryfer.black-and-green-guitars", "b3b3249d37dc977a1a297bd2dc053e6d9b6b805c",
+                  "Black And Green Guitars", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/",
+                  "Karoryfer Samples (Brian Wood)"),
+    "darkblack": Repo("sfzinstruments/karoryfer.black-and-blue-basses", "6e7d674cdb41be7a54dbccb15472401ad01099b9",
+                      "Black And Blue Basses", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/",
+                      "Karoryfer Samples"),
+    "shiny": Repo("sfzinstruments/karoryfer.shinyguitar", "57243cca85277dbcc120ce17c6178032f93c80f3",
+                  "Shinyguitar", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/",
+                  "Karoryfer Samples (D. Smolken)"),
     "shinobue": Repo("fumikomidori/OtowabiShinobue", "26a149648d668cc8af8ef2a93fd470b25160e5e4",
                      "Otowabi Shinobue 1.0", "MIT", "https://opensource.org/license/mit", "fumikomidori (https://otowabi.com/)"),
     "kagurasuzu": Repo("fumikomidori/OtowabiKagurasuzu", "db1d22e5a15654fa4306c0d25a9040978d7f7926",
@@ -364,7 +374,48 @@ def timpani_sources(cache: Cache) -> list[Src]:
     return out
 
 
+def plucked_sources(pattern: str, notes: range | list[int], dynamics: tuple[str, ...],
+                    octave: int = 0) -> Callable[[Cache], list[Src]]:
+    """按实际音高取 Karoryfer 独立拨弦。两个电声库的文件名比实音高一个八度。"""
+    def sources(cache: Cache) -> list[Src]:
+        result = []
+        for key in notes:
+            name = "c db d eb e f gb g ab a bb b".split()[key % 12] + str(key // 12 - 1 + octave)
+            for layer, dynamic in enumerate(dynamics):
+                # 贝斯强奏 G♯1 的前三遍泛音容易使测音程序误判八度，第四遍的基音更清楚。
+                rr = 4 if key == 32 and dynamic == "f" else 1
+                result.append(Src(pattern.format(name, dynamic, rr), key, layer))
+        return result
+    return sources
+
+
+def fm_keys(cache: Cache) -> list[Src]:
+    """TX81Z 的 FM 电钢音色。实测 C4 为 MIDI 60，四个半音取一组，保留三层力度。"""
+    notes = notes_in(cache, "vcsl", "Electrophones/TX81Z/FM Piano",
+                     r"FMPiano_([A-G]#?\d)_vl([123])\.wav$", {"1": 0, "2": 1, "3": 2})
+    return [s for s in notes if 36 <= s.label <= 96]
+
+
 SPECS: dict[str, Spec] = {
+    "electric_guitar": Spec(
+        "electric_guitar", "green", 40, 88, [(1, 42), (43, 85), (86, 127)],
+        plucked_sources("Samples/green/ord/twang_{}_{}_rr{}.wav", range(40, 87, 2), ("p", "mf", "f"), octave=1),
+        release=lambda m: 0.14, level=-1.0, curve=1.35, shape=0.22, range=40,
+        note="Gretsch Anniversary，普通拨弦，三层力度"),
+    # 按低音区的 K、A 计权及 120 Hz 高通对照本体，指弹的高次谐波较强。
+    "electric_bass": Spec(
+        "electric_bass", "darkblack", 28, 67, [(1, 32), (33, 64), (65, 96), (97, 127)],
+        plucked_sources("Samples/darkblack/reg/darkblack_{}_{}_rr{}.wav", range(28, 65, 2), ("p", "mp", "mf", "f"), octave=1),
+        release=lambda m: 0.13, level=-0.2, curve=1.35, range=40,
+        note="Darkblack，五弦空心电贝斯指弹，四层力度"),
+    "acoustic_guitar": Spec(
+        "acoustic_guitar", "shiny", 40, 84, [(1, 32), (33, 64), (65, 96), (97, 127)],
+        plucked_sources("Samples/acoustic/{}_vl{}_rr{}_1.wav", [40, *range(42, 85, 3)], ("1", "2", "3", "4")),
+        release=lambda m: 0.22, level=-1.5, curve=1.35,
+        note="Shinyguitar 拱面吉他，只取麦克风轨，四层力度"),
+    "electronic_keyboard": Spec("electronic_keyboard", "vcsl", 36, 96, [(1, 56), (57, 96), (97, 127)], fm_keys,
+                                max_seconds=lambda m: 5.0, release=lambda m: 0.25, level=-1, range=40,
+                                note="TX81Z FM Piano，三层力度"),
     "grand_piano": Spec(
         "grand_piano", "salamander", 21, 108, [(1, 36), (37, 56), (57, 80), (81, 104), (105, 127)], piano_sources,
         max_seconds=lambda m: 10.0 if m < 48 else 7.0 if m < 72 else 5.0 if m < 84 else 3.5,
@@ -745,6 +796,10 @@ class Sample:
 
 def process(spec: Spec, cache: Cache, src: Src, log) -> Sample:
     x = decode(cache.file(spec.repo, src.path))
+    if spec.kind == "drum_kit":
+        # 两面实录通鼓各调三档；离线重采样，不在游戏里移调。
+        ratio = (112, 100, 89)[TOMS.index(src.label) % 3]
+        x = signal.resample_poly(x, ratio, 100)
     start = find_onset(x)
     expected = src.label + spec.shift
     f_exp = hz(expected)
@@ -801,6 +856,15 @@ def process(spec: Spec, cache: Cache, src: Src, log) -> Sample:
         y = y[:end].copy()
         y = fade_out(y, int(min(0.8 * SR, 0.3 * len(y))))
         loud = loudness_db(y, 0, min(len(y), int(0.8 * SR)), 0.4)
+        if spec.kind in ("electric_bass", "acoustic_guitar") and src.layer == len(spec.layers) - 1:
+            # 强拨时瞬间的弦噪会把整段增益压低，换到最强层反而变轻。只在突峰附近平滑收小音量，
+            # 让主体保持自然衰减。最大值窗比平滑窗宽，峰顶始终在窗内。
+            ceiling = 0.891 * 10 ** ((loud - REF - spec.level - 0.5) / 20)
+            if np.abs(y).max() > ceiling:
+                window = int(0.004 * SR)
+                peaks = ndimage.maximum_filter1d(np.abs(y), 2 * window + 1)
+                y *= ndimage.uniform_filter1d(ceiling / np.maximum(peaks, ceiling), 2 * window + 1)
+                loud = loudness_db(y, 0, min(len(y), int(0.8 * SR)), 0.4)
     fade_in = int((0.008 if spec.sustain or expected in spec.loops else 0.001) * SR)
     y[:fade_in] *= np.linspace(0, 1, fade_in)
     return Sample(src, y, key, measured, loud, float(np.abs(y).max()), loop)
@@ -1027,6 +1091,10 @@ def write_map(spec: Spec, used: list[Sample]) -> None:
             z["releaseSound"] = s.release_file
             z["releaseGain"] = s.release_gain
         zs.append(z)
+    if spec.kind == "drum_kit":
+        for drum in ("bass_drum", "snare_drum", "suspended_cymbal"):
+            table = json.loads((ASSETS / "instruments" / f"{drum}.json").read_text(encoding="utf-8"))
+            zs.extend(table["zones"])
     repo = REPOS[spec.repo]
     source = f"{repo.title} ({repo.license}) {repo.slug}@{repo.commit[:12]}" if repo.slug else repo.title
     write_map_json(ASSETS / "instruments" / f"{spec.kind}.json", source, spec.range, "recorded", zs)
@@ -1297,6 +1365,12 @@ DRUM_SPECS: dict[str, Spec] = {
         release=lambda m: 1.5 if m == 83 else 0.3, loops=(84,),
         note="83 一振 = suzu_one_01–05 五层，84 连摇 = suzu_long_01–03 三层（循环）"),
 }
+# 套鼓的通鼓单独制作，其余鼓和镲直接引用包内同一个鼓键的录音区。
+TOMS = (41, 43, 45, 47, 48, 50)
+DRUM_SPECS["drum_kit"] = drum_kit("drum_kit", {
+    k: (PERC + ("Tom 2" if k < 47 else "Tom 1") + "/Stick",
+        rf"Tom[HL]_HitS_v(?P<dyn>[234])_rr{1 if k in (41, 45, 48) else 2}_Mid\.wav$", {"2": 0, "3": 1, "4": 2})
+    for k in TOMS}, {k: 1.6 for k in TOMS}, level=-3, rng=56, note="六个通鼓键各三层力度，其余复用包内鼓、镲")
 SPECS.update(DRUM_SPECS)
 
 def ikoa_shakuhachi_sources(cache: Cache) -> list[Src]:

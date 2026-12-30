@@ -296,6 +296,9 @@ public class InstrumentBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, InstrumentBlockEntity be) {
+        if (state.getBlock() instanceof MusicStandBlock && level.getGameTime() % 5 == 0) {
+            MusicStandBlock.updateDisplay(level, pos, state);
+        }
         if (be.playing != null && be.pausedAt < 0) {
             if (be.positionMs() > be.playingDuration + TAIL_MS) {
                 be.stopPlayback();

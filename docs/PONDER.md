@@ -11,7 +11,8 @@ NeoForge 只加载版本最高的那一份。官方发布的版本在 26.1 上�
 | 场景 | 按住 W 打开它的物品 | 讲什么 |
 |---|---|---|
 | `benches` 琴凳归哪件乐器 | 琴凳、双人琴凳、三角钢琴、大键琴、钢片琴、竖琴 | 琴键前、面朝琴键的琴凳归这件乐器，旁边或后面的不算；怎么坐、怎么请生物坐、让它起来；三角钢琴前的双人琴凳；竖琴的琴凳在琴后 |
-| `music_stand` 乐谱架与手持乐器 | 乐谱架、琴凳、六件手持乐器 | 没关联的琴凳演奏手里的乐器；把乐器交给坐着的生物；对着琴凳的空乐谱架打开乐手的乐器、接纸带；架上放着乐器时架子就是乐器 |
+| `music_stand` 乐谱架与手持乐器 | 乐谱架、琴凳、原有手持乐器 | 没关联的琴凳演奏手里的乐器；把乐器交给坐着的生物；对着琴凳的空乐谱架打开乐手的乐器、接纸带；架上放着乐器时架子就是乐器 |
+| `modern_band` 现代乐队的站位 | 三把琴、效果器踏板、电子琴、架子鼓、谱架和琴凳 | 谱架站奏、琴凳坐奏、独立踏板、红石粉选效果、电子琴站位、套鼓鼓凳，共六个关键帧 |
 | `posts_strings` 大提琴与低音提琴 | 大提琴、低音提琴 | 人在琴后（大提琴坐琴后的凳子，低音提琴站着）；空手右键上去、拴绳牵生物上去、潜行让它离开 |
 | `posts_mallets` 钟琴、管钟与鼓 | 钟琴、管钟、小军鼓、吊镲、三角铁、大鼓 | 站在放置时你所在的那一面敲；大鼓侧放、人在侧面 |
 | `timpani` 定音鼓与双人琴凳 | 定音鼓、双人琴凳、琴凳 | 每面鼓是乐团里的一件乐器；鼓后的双人琴凳一人打两面，单人琴凳打一面 |
@@ -28,7 +29,7 @@ NeoForge 只加载版本最高的那一份。官方发布的版本在 26.1 上�
 | `gametest/PonderLayoutGameTests` | 世界测试 `ponder_layouts`：把每份布置在世界里像玩家那样放一遍，核对场景里讲的事是真的（琴凳关联了钢琴、放错的不关联、双人琴凳对着两面鼓、管风琴认出了 9 个风箱和每一格音管、乐手的位置……）；带 `-PponderExport` 时把放好的这一块存成 `assets/starbloom_orchestra/ponder/<场景>.nbt` |
 | `client/ponder/OrchestraScenes` | 场景脚本：方块怎么出现、文字、描边、鼠标提示。坐标都用 `PonderLayouts` 里的常量 |
 | `client/ponder/OrchestraPonderPlugin`、`OrchestraPonder` | 注册场景和标签；主类在客户端、装着 Ponder 时调 `OrchestraPonder.init()` |
-| `client/ponder/PonderViews` | 客户端检查 `ponder_scenes_ui`（DEV_ONLY）：Ponder 自己生成的文本键（`provideLang`）在 en_us、zh_cn 里都有、英文和场景代码一字不差、没有多出来的旧键；再按英文、中文各把七个场景打开一遍，在每个关键帧截图 |
+| `client/ponder/PonderViews` | 客户端检查 `ponder_scenes_ui`（DEV_ONLY）：Ponder 自己生成的文本键（`provideLang`）在 en_us、zh_cn 里都有、英文和场景代码一字不差、没有多出来的旧键；再按英文、中文各把八个场景打开一遍，在每个关键帧截图 |
 | `gametest/CommandTreeGameTests` | 世界测试 `command_tree_syncs`：服务端的命令树能发给玩家（第 4 节） |
 | `tools/ponder_build.py` | 从上游固定的提交编译 Ponder 和 catnip，发布到 `libs/ponder-maven`（第 4 节） |
 

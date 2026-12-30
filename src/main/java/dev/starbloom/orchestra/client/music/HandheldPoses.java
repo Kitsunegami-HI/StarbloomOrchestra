@@ -71,6 +71,12 @@ public final class HandheldPoses {
         true, true, (IArmPoseTransformer) (m, s, a) -> pose(InstrumentKind.SHINOBUE, m, s));
     public static final EnumProxy<HumanoidModel.ArmPose> KAGURA_SUZU = new EnumProxy<>(HumanoidModel.ArmPose.class,
         true, true, (IArmPoseTransformer) (m, s, a) -> pose(InstrumentKind.KAGURA_SUZU, m, s));
+    public static final EnumProxy<HumanoidModel.ArmPose> ELECTRIC_GUITAR = new EnumProxy<>(HumanoidModel.ArmPose.class,
+        true, true, (IArmPoseTransformer) (m, s, a) -> pose(InstrumentKind.ELECTRIC_GUITAR, m, s));
+    public static final EnumProxy<HumanoidModel.ArmPose> ELECTRIC_BASS = new EnumProxy<>(HumanoidModel.ArmPose.class,
+        true, true, (IArmPoseTransformer) (m, s, a) -> pose(InstrumentKind.ELECTRIC_BASS, m, s));
+    public static final EnumProxy<HumanoidModel.ArmPose> ACOUSTIC_GUITAR = new EnumProxy<>(HumanoidModel.ArmPose.class,
+        true, true, (IArmPoseTransformer) (m, s, a) -> pose(InstrumentKind.ACOUSTIC_GUITAR, m, s));
     public static final EnumProxy<HumanoidModel.ArmPose> SHAKUHACHI = new EnumProxy<>(HumanoidModel.ArmPose.class,
         true, true, (IArmPoseTransformer) (m, s, a) -> pose(InstrumentKind.SHAKUHACHI, m, s));
     public static final EnumProxy<HumanoidModel.ArmPose> CELLO = new EnumProxy<>(HumanoidModel.ArmPose.class,
@@ -87,6 +93,9 @@ public final class HandheldPoses {
             case BASSOON -> BASSOON.getValue();
             case SHINOBUE -> SHINOBUE.getValue();
             case KAGURA_SUZU -> KAGURA_SUZU.getValue();
+            case ELECTRIC_GUITAR -> ELECTRIC_GUITAR.getValue();
+            case ELECTRIC_BASS -> ELECTRIC_BASS.getValue();
+            case ACOUSTIC_GUITAR -> ACOUSTIC_GUITAR.getValue();
             case SHAKUHACHI -> SHAKUHACHI.getValue();
             case CELLO -> CELLO.getValue();
             case DOUBLE_BASS -> DOUBLE_BASS.getValue();
@@ -117,13 +126,14 @@ public final class HandheldPoses {
         };
         event.registerItem(ext, Instruments.VIOLIN.get(), Instruments.FLUTE.get(), Instruments.TRUMPET.get(),
             Instruments.VIOLA.get(), Instruments.OBOE.get(), Instruments.BASSOON.get(), Instruments.SHINOBUE.get(), Instruments.KAGURA_SUZU.get(),
-            Instruments.SHAKUHACHI.get());
+            Instruments.SHAKUHACHI.get(), Instruments.ELECTRIC_GUITAR.get(), Instruments.ELECTRIC_BASS.get(), Instruments.ACOUSTIC_GUITAR.get());
     }
 
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Instruments.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(Instruments.STANDING_POST.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(dev.starbloom.orchestra.music.Benches.PEDAL_POST.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(dev.starbloom.orchestra.music.Benches.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
     }
 
@@ -153,12 +163,14 @@ public final class HandheldPoses {
             return MusicianPoses.prepare(entity, state);
         }
         state.setRenderData(MusicianPoses.MUSICIAN, null);
+        state.setRenderData(MusicianPoses.PLUCK, null);
         if (entity.getVehicle() instanceof InstrumentSeat seat && seat.kind() != null) return seated(entity, state, seat);
         if (!entity.isUsingItem() || !(entity.getUseItem().getItem() instanceof HandheldInstrumentItem item)) return null;
         // 乐器由下面的层画在下巴、嘴边；两只手原本拿的（包括乐器本身）都不画
         state.rightHandItemState.clear();
         state.leftHandItemState.clear();
         boolean playing = MusicClient.recentlyPlayed(entity.getId()) || VoiceBank.holding(MusicClient.heldKey(entity.getId()));
+        if (item.kind().guitar()) state.setRenderData(MusicianPoses.PLUCK, HeldRig.pluck(entity));
         return heldFor(item.kind(), entity, playing ? 1 : 0);
     }
 
@@ -205,6 +217,9 @@ public final class HandheldPoses {
                 case SHINOBUE -> Instruments.SHINOBUE.get();
                 case KAGURA_SUZU -> Instruments.KAGURA_SUZU.get();
                 case SHAKUHACHI -> Instruments.SHAKUHACHI.get();
+                case ELECTRIC_GUITAR -> Instruments.ELECTRIC_GUITAR.get();
+                case ELECTRIC_BASS -> Instruments.ELECTRIC_BASS.get();
+                case ACOUSTIC_GUITAR -> Instruments.ACOUSTIC_GUITAR.get();
                 default -> Instruments.TRUMPET.get();
             });
             stack.set(DataComponents.ITEM_MODEL, StarbloomOrchestra.id("held/" + k.id()));
@@ -229,7 +244,7 @@ public final class HandheldPoses {
         Held held = state.getRenderData(HELD);
         float move = held == null ? 0f : held.move();
         boolean leftHanded = state.mainArm == HumanoidArm.LEFT;
-        HeldRig.Place place = HeldRig.place(kind, model, state.isCrouching, true, leftHanded, state.ageInTicks, move);
+        HeldRig.Place place = HeldRig.place(kind, model, state.isCrouching, true, leftHanded, state.ageInTicks, move, state.getRenderData(MusicianPoses.PLUCK));
         // 蹲下时原版在这之后把肩下移 3.2、手臂再往前抬 0.4，这里先扣掉
         float drop = state.isCrouching ? 3.2f : 0, lift = state.isCrouching ? 0.4f : 0;
         reach(leftHanded ? model.leftArm : model.rightArm, place.mainHand(), drop, lift, leftHanded ? 1 : -1);
@@ -289,7 +304,7 @@ public final class HandheldPoses {
                 return;
             }
             HeldRig.Place place = held.kind().seated() ? HeldRig.seated(held.kind(), model, state.ageInTicks, held.move())
-                : HeldRig.place(held.kind(), model, state.isCrouching, false, state.mainArm == HumanoidArm.LEFT, state.ageInTicks, held.move());
+                : HeldRig.place(held.kind(), model, state.isCrouching, false, state.mainArm == HumanoidArm.LEFT, state.ageInTicks, held.move(), state.getRenderData(MusicianPoses.PLUCK));
             if (held.instrument() != null && place.instrument() != null) draw(pose, collector, light, state, model, place.instrument(), held.instrument());
             if (held.bow() != null && place.bow() != null) draw(pose, collector, light, state, model, place.bow(), held.bow());
         }
