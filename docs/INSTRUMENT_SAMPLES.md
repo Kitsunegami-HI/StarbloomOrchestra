@@ -1,17 +1,37 @@
 # 乐器采样
 
 魔女之森的乐器（钢琴、竖琴、钟琴、钢片琴、管钟、大键琴、小提琴、中提琴、大提琴、低音提琴、长笛、双簧管、巴松管、小号、定音鼓、
-大鼓、小军鼓、吊镲、三角铁）和和乐器（篠笛、神乐铃、尺八，[和乐器](JAPANESE_INSTRUMENTS.md)）有两层音源：
+大鼓、小军鼓、吊镲、三角铁）和和乐器（篠笛、神乐铃、尺八，[和乐器](JAPANESE_INSTRUMENTS.md)）以及现代乐队的五件乐器，按两层组织音源。
 
-- **模组本体：合成音源。** `tools/instrument_samples.py` 为每件采样乐器合成一套采样（全部 22 件共 4.1 MB），
+- **模组本体：合成音源。** `tools/instrument_samples.py` 为每件采样乐器合成一套采样（全部 27 件共约 5.6 MB），
   写在 `src/main/resources/assets/starbloom_orchestra/` 的 `sounds/instrument/<乐器>/` 和采样表 `instruments/<乐器>.json`
   （`"quality": "synth"`）。不装资源包也能弹。
 - **「音乐厅音源」资源包：录音。** `tools/instrument_sources.py` 把公开采样库的录音做成同样格式的采样和采样表
   （`"quality": "recorded"`），放在仓库的 `resourcepacks/concert_hall/`，单独发布（`./gradlew concertHallPack`
-  打成 `build/libs/<mod_id>-concert_hall-<版本>.zip`，约 25 MB）。装上并启用后，除钢片琴外的 20 件乐器都换成录音；不装不影响。
+  打成 `build/libs/<mod_id>-concert_hall-<版本>.zip`，约 27 MB）。装上并启用后，有 22 件乐器换成录音；不装不影响。
 
-模组 jar 因此不随乐器变多而变大：录音全在资源包里，本体每件乐器只多 0.1–0.6 MB 的合成音。
-管风琴不在这里，它在客户端按音栓现场合成（[管风琴](PIPE_ORGAN.md)）；钢片琴两个库都没有，只有合成的一层。
+录音全在资源包里，本体每件乐器只多 0.1–0.6 MB 的合成音。
+管风琴不在这里，它在客户端按音栓现场合成（[管风琴](PIPE_ORGAN.md)）；钢片琴、尺八、电吉他、电贝斯、木吉他沿用合成音。
+
+## 现代乐队
+
+本体共 90 个新采样区。三种拨弦用带非谐性的分音、两种偏振和拨弦点滤波，电琴另加拾音器位置滤波和软限幅，木琴身用共鸣峰。电子琴用衰减的调频指数，套鼓的底鼓和通鼓按膜振动合成。单音生成过程不读取 MIDI。
+
+| 乐器 | 音域 / 鼓键 | 合成区数 | 音乐厅音源 |
+|---|---|---:|---|
+| 电吉他 | E2–E6 | 17 | 使用本体合成音 |
+| 电贝斯 | E1–G4 | 14 | 使用本体合成音 |
+| 木吉他 | E2–C6 | 16 | 使用本体合成音 |
+| 电子琴 | C2–C7 | 21 | VCSL TX81Z FM Piano，16 个音各三层力度 |
+| 架子鼓 | 22 个 GM 鼓键 | 22 | VCSL Tom 1 / Tom 2 的鼓棒敲击分三档调音，另引用包内已有的底鼓、军鼓和镲片，合计 66 区 |
+
+重做这批音源时按本文件的环境准备 FFmpeg，录音转换需带 soxr。指定 `--only drum_kit` 重做音乐厅音源时，需要包里已有 `bass_drum`、`snare_drum`、`suspended_cymbal` 三张表，完整生成时按顺序处理。
+
+```text
+python tools/instrument_samples.py --ffmpeg <ffmpeg> --only electric_guitar electric_bass acoustic_guitar electronic_keyboard drum_kit
+python tools/instrument_sources.py --cache <cache> --ffmpeg <ffmpeg> --only electronic_keyboard drum_kit
+python tools/instrument_audit.py --ffmpeg <ffmpeg> --only electric_guitar electric_bass acoustic_guitar electronic_keyboard drum_kit
+```
 
 ## 1. 两层怎么叠
 
@@ -32,7 +52,7 @@
 |---|---|---|---|
 | [Salamander Grand Piano V3](https://github.com/sfzinstruments/SalamanderGrandPiano)（Alexander Holm；SFZ / FLAC 版 kinwie；重新调律 Markus Fiedler），提交 `3382bf94` | 钢琴 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | **署名**、附协议链接、说明做了修改。资源包根目录有 `NOTICE.txt`，源码里有 `CREDITS.md`。sfzinstruments 另请求注明「取自这个 SFZ 版本」，也写了 |
 | [VS Chamber Orchestra: Community Edition](https://github.com/sgossner/VSCO-2-CE)（Versilian Studios），提交 `44030090` | 小提琴、中提琴、大提琴、低音提琴、长笛、双簧管、巴松管、小号、定音鼓 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 无（公有领域）；仍在 NOTICE 和 CREDITS 里致谢 |
-| [Versilian Community Sample Library](https://github.com/sgossner/VCSL)（Versilian Studios 及贡献者），提交 `c1ea7bcc` | 竖琴、钟琴、管钟、大键琴 | CC0 1.0 | 同上 |
+| [Versilian Community Sample Library](https://github.com/sgossner/VCSL)（Versilian Studios 及贡献者），提交 `c1ea7bcc` | 竖琴、钟琴、管钟、大键琴、打击乐、电子琴、架子鼓 | CC0 1.0 | 同上 |
 | [Otowabi Shinobue](https://github.com/fumikomidori/OtowabiShinobue)（fumikomidori），提交 `26a14964` | 篠笛 | MIT | 附上版权声明与许可声明（`NOTICE.txt` 里有全文）。采样是 Kontakt 的 NCW 格式，`tools/ncw.py` 解码 |
 | [Otowabi Kagurasuzu](https://github.com/fumikomidori/OtowabiKagurasuzu)（fumikomidori），提交 `db1d22e5` | 神乐铃 | MIT | 同上 |
 

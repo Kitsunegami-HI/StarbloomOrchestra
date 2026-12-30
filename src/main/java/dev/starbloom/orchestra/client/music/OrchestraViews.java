@@ -385,11 +385,13 @@ public abstract class OrchestraViews implements UIScenario {
         reloading = mc.reloadResourcePacks();
     }
 
-    private static boolean allRecorded() {
+    private static boolean packLayersMatch() {
+        Path tables = packSource().resolve("assets/starbloom_orchestra/instruments");
         for (InstrumentKind kind : InstrumentKind.values()) {
-            if (kind.synthesized() || kind == InstrumentKind.CELESTA) continue;
+            if (kind.synthesized()) continue;
             var map = SampleMaps.get(kind);
-            if (map == null || !map.recorded()) return false;
+            // 未收录的乐器应继续使用本体合成音；逐件检查，避免误把新乐器静音。
+            if (map == null || map.recorded() != Files.isRegularFile(tables.resolve(kind.id() + ".json"))) return false;
         }
         return true;
     }
@@ -417,7 +419,12 @@ public abstract class OrchestraViews implements UIScenario {
                     select(true);
                 })
                 .waitUntil("the pack is loaded", ctx -> reloading.isDone() && Minecraft.getInstance().getOverlay() == null)
-                .check("with the pack the sampled instruments play recordings", ctx -> allRecorded())
+                .check("the pack replaces exactly the instruments it supplies", ctx -> packLayersMatch())
+                .check("recorded stage instruments and synthesized guitars", ctx ->
+                    SampleMaps.get(InstrumentKind.DRUM_KIT).recorded() && SampleMaps.get(InstrumentKind.ELECTRONIC_KEYBOARD).recorded()
+                        && !SampleMaps.get(InstrumentKind.ELECTRIC_BASS).recorded()
+                        && !SampleMaps.get(InstrumentKind.ELECTRIC_GUITAR).recorded()
+                        && !SampleMaps.get(InstrumentKind.ACOUSTIC_GUITAR).recorded())
                 .check("the celesta stays synthesized", ctx -> !SampleMaps.get(InstrumentKind.CELESTA).recorded())
                 .server("hold the violin", ctx -> {
                     ctx.player().getInventory().setItem(0, new ItemStack(Instruments.VIOLIN.get()));

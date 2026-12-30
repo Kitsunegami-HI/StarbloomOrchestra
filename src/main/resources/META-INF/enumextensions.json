@@ -11,6 +11,33 @@
     },
     {
       "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "STARBLOOM_ORCHESTRA_ELECTRIC_GUITAR",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "dev/starbloom/orchestra/client/music/HandheldPoses",
+        "field": "ELECTRIC_GUITAR"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "STARBLOOM_ORCHESTRA_ELECTRIC_BASS",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "dev/starbloom/orchestra/client/music/HandheldPoses",
+        "field": "ELECTRIC_BASS"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "STARBLOOM_ORCHESTRA_ACOUSTIC_GUITAR",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "dev/starbloom/orchestra/client/music/HandheldPoses",
+        "field": "ACOUSTIC_GUITAR"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
       "name": "STARBLOOM_ORCHESTRA_FLUTE",
       "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
       "parameters": {

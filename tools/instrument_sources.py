@@ -364,7 +364,17 @@ def timpani_sources(cache: Cache) -> list[Src]:
     return out
 
 
+def fm_keys(cache: Cache) -> list[Src]:
+    """TX81Z 的 FM 电钢音色。实测 C4 为 MIDI 60，四个半音取一组，保留三层力度。"""
+    notes = notes_in(cache, "vcsl", "Electrophones/TX81Z/FM Piano",
+                     r"FMPiano_([A-G]#?\d)_vl([123])\.wav$", {"1": 0, "2": 1, "3": 2})
+    return [s for s in notes if 36 <= s.label <= 96]
+
+
 SPECS: dict[str, Spec] = {
+    "electronic_keyboard": Spec("electronic_keyboard", "vcsl", 36, 96, [(1, 56), (57, 96), (97, 127)], fm_keys,
+                                max_seconds=lambda m: 5.0, release=lambda m: 0.25, level=-1, range=40,
+                                note="TX81Z FM Piano，三层力度"),
     "grand_piano": Spec(
         "grand_piano", "salamander", 21, 108, [(1, 36), (37, 56), (57, 80), (81, 104), (105, 127)], piano_sources,
         max_seconds=lambda m: 10.0 if m < 48 else 7.0 if m < 72 else 5.0 if m < 84 else 3.5,
@@ -745,6 +755,10 @@ class Sample:
 
 def process(spec: Spec, cache: Cache, src: Src, log) -> Sample:
     x = decode(cache.file(spec.repo, src.path))
+    if spec.kind == "drum_kit":
+        # 两面实录通鼓各调三档；离线重采样，不在游戏里移调。
+        ratio = (112, 100, 89)[TOMS.index(src.label) % 3]
+        x = signal.resample_poly(x, ratio, 100)
     start = find_onset(x)
     expected = src.label + spec.shift
     f_exp = hz(expected)
@@ -1027,6 +1041,10 @@ def write_map(spec: Spec, used: list[Sample]) -> None:
             z["releaseSound"] = s.release_file
             z["releaseGain"] = s.release_gain
         zs.append(z)
+    if spec.kind == "drum_kit":
+        for drum in ("bass_drum", "snare_drum", "suspended_cymbal"):
+            table = json.loads((ASSETS / "instruments" / f"{drum}.json").read_text(encoding="utf-8"))
+            zs.extend(table["zones"])
     repo = REPOS[spec.repo]
     source = f"{repo.title} ({repo.license}) {repo.slug}@{repo.commit[:12]}" if repo.slug else repo.title
     write_map_json(ASSETS / "instruments" / f"{spec.kind}.json", source, spec.range, "recorded", zs)
@@ -1297,6 +1315,12 @@ DRUM_SPECS: dict[str, Spec] = {
         release=lambda m: 1.5 if m == 83 else 0.3, loops=(84,),
         note="83 一振 = suzu_one_01–05 五层，84 连摇 = suzu_long_01–03 三层（循环）"),
 }
+# 套鼓的通鼓单独制作，其余鼓和镲直接引用包内同一个鼓键的录音区。
+TOMS = (41, 43, 45, 47, 48, 50)
+DRUM_SPECS["drum_kit"] = drum_kit("drum_kit", {
+    k: (PERC + ("Tom 2" if k < 47 else "Tom 1") + "/Stick",
+        rf"Tom[HL]_HitS_v(?P<dyn>[234])_rr{1 if k in (41, 45, 48) else 2}_Mid\.wav$", {"2": 0, "3": 1, "4": 2})
+    for k in TOMS}, {k: 1.6 for k in TOMS}, level=-3, rng=56, note="六个通鼓键各三层力度，其余复用包内鼓、镲")
 SPECS.update(DRUM_SPECS)
 
 def ikoa_shakuhachi_sources(cache: Cache) -> list[Src]:

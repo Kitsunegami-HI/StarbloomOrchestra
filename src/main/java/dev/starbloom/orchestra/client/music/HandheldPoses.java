@@ -65,6 +65,12 @@ public final class HandheldPoses {
         true, armPose(InstrumentKind.SHINOBUE));
     public static final EnumProxy<HumanoidModel.ArmPose> KAGURA_SUZU = new EnumProxy<>(HumanoidModel.ArmPose.class,
         true, armPose(InstrumentKind.KAGURA_SUZU));
+    public static final EnumProxy<HumanoidModel.ArmPose> ELECTRIC_GUITAR = new EnumProxy<>(HumanoidModel.ArmPose.class,
+        true, armPose(InstrumentKind.ELECTRIC_GUITAR));
+    public static final EnumProxy<HumanoidModel.ArmPose> ELECTRIC_BASS = new EnumProxy<>(HumanoidModel.ArmPose.class,
+        true, armPose(InstrumentKind.ELECTRIC_BASS));
+    public static final EnumProxy<HumanoidModel.ArmPose> ACOUSTIC_GUITAR = new EnumProxy<>(HumanoidModel.ArmPose.class,
+        true, armPose(InstrumentKind.ACOUSTIC_GUITAR));
     public static final EnumProxy<HumanoidModel.ArmPose> SHAKUHACHI = new EnumProxy<>(HumanoidModel.ArmPose.class,
         true, armPose(InstrumentKind.SHAKUHACHI));
     public static final EnumProxy<HumanoidModel.ArmPose> CELLO = new EnumProxy<>(HumanoidModel.ArmPose.class,
@@ -107,6 +113,9 @@ public final class HandheldPoses {
             case BASSOON -> BASSOON.getValue();
             case SHINOBUE -> SHINOBUE.getValue();
             case KAGURA_SUZU -> KAGURA_SUZU.getValue();
+            case ELECTRIC_GUITAR -> ELECTRIC_GUITAR.getValue();
+            case ELECTRIC_BASS -> ELECTRIC_BASS.getValue();
+            case ACOUSTIC_GUITAR -> ACOUSTIC_GUITAR.getValue();
             case SHAKUHACHI -> SHAKUHACHI.getValue();
             case CELLO -> CELLO.getValue();
             case DOUBLE_BASS -> DOUBLE_BASS.getValue();
@@ -136,13 +145,14 @@ public final class HandheldPoses {
         };
         event.registerItem(ext, Instruments.VIOLIN.get(), Instruments.FLUTE.get(), Instruments.TRUMPET.get(),
             Instruments.VIOLA.get(), Instruments.OBOE.get(), Instruments.BASSOON.get(), Instruments.SHINOBUE.get(), Instruments.KAGURA_SUZU.get(),
-            Instruments.SHAKUHACHI.get());
+            Instruments.SHAKUHACHI.get(), Instruments.ELECTRIC_GUITAR.get(), Instruments.ELECTRIC_BASS.get(), Instruments.ACOUSTIC_GUITAR.get());
     }
 
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Instruments.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(Instruments.STANDING_POST.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(dev.starbloom.orchestra.music.Benches.PEDAL_POST.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(dev.starbloom.orchestra.music.Benches.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
     }
 
@@ -204,6 +214,9 @@ public final class HandheldPoses {
             case BASSOON -> HeldModel.of(new ItemStack(Instruments.BASSOON.get()), "hexen_bassoon_held");
             case SHINOBUE -> HeldModel.of(new ItemStack(Instruments.SHINOBUE.get()), "shinobue_held");
             case KAGURA_SUZU -> HeldModel.of(new ItemStack(Instruments.KAGURA_SUZU.get()), "kagura_suzu_held");
+            case ELECTRIC_GUITAR -> HeldModel.of(new ItemStack(Instruments.ELECTRIC_GUITAR.get()), "electric_guitar_held");
+            case ELECTRIC_BASS -> HeldModel.of(new ItemStack(Instruments.ELECTRIC_BASS.get()), "electric_bass_held");
+            case ACOUSTIC_GUITAR -> HeldModel.of(new ItemStack(Instruments.ACOUSTIC_GUITAR.get()), "acoustic_guitar_held");
             case SHAKUHACHI -> HeldModel.of(new ItemStack(Instruments.SHAKUHACHI.get()), "shakuhachi_held");
             default -> HeldModel.of(new ItemStack(Instruments.TRUMPET.get()), "hexen_trumpet_held");
         });
@@ -226,7 +239,7 @@ public final class HandheldPoses {
         float move = held == null ? 0f : held.move();
         boolean leftHanded = entity.getMainArm() == HumanoidArm.LEFT;
         boolean crouching = model.crouching;
-        HeldRig.Place place = HeldRig.place(kind, model, crouching, true, leftHanded, t, move);
+        HeldRig.Place place = HeldRig.place(kind, model, crouching, true, leftHanded, t, move, entity);
         // 蹲下时原版在这之后把肩下移 3.2、手臂再往前抬 0.4，这里先扣掉
         float drop = crouching ? 3.2f : 0, lift = crouching ? 0.4f : 0;
         reach(leftHanded ? model.leftArm : model.rightArm, place.mainHand(), drop, lift, leftHanded ? 1 : -1);

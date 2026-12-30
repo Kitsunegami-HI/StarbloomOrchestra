@@ -128,6 +128,8 @@ class SampleMapTest {
             filesExist(RECORDED, kind, map, "pack");
         }
         assertTrue(found >= 20, "the pack records the piano, harp, mallets, harpsichord, strings, winds, brass, percussion, shinobue and kagura suzu (" + found + ")");
+        assertNotNull(load(RECORDED, InstrumentKind.DRUM_KIT), "the kit has toms and the existing percussion");
+        assertEquals(48, load(RECORDED, InstrumentKind.ELECTRONIC_KEYBOARD).zones().size(), "16 notes in three layers");
         assertNotNull(load(RECORDED, InstrumentKind.SHINOBUE), "the pack records the shinobue");
         assertNotNull(load(RECORDED, InstrumentKind.KAGURA_SUZU), "the pack records the kagura suzu");
         assertTrue(load(RECORDED, InstrumentKind.HARPSICHORD).zones().stream().allMatch(z -> z.releaseSound() != null),
