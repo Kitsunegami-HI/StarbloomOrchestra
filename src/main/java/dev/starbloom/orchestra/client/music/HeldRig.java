@@ -73,22 +73,32 @@ public final class HeldRig {
         };
     }
 
+    /** 吉他的工位和音符只在实际演奏时查询，独立的手位计算不需要加载 Forge 世界接口。 */
+    private record GuitarInput(boolean seated, java.util.List<int[]> notes) {
+        static GuitarInput read(LivingEntity entity) {
+            boolean seated = false;
+            BlockPos at = null;
+            if (entity.getVehicle() instanceof InstrumentSeat seat) {
+                at = seat.instrument();
+            } else if (entity.getVehicle() instanceof BenchSeat seat) {
+                seated = seat.shouldRiderSit();
+                at = StarbloomBenchBlock.linked(entity.level(), seat.bench());
+                if (at == null) at = seat.bench();
+            }
+            return new GuitarInput(seated, VoiceBank.notesAt(at, entity.getId()));
+        }
+    }
+
     /** 背带挂在肩上，琴桥在惯用手一侧。坐奏时抬琴避开大腿，贝斯琴颈较长、指拨幅度较小。 */
     private static Place guitar(InstrumentKind kind, Matrix4f body, boolean mirror, float t, float move, @Nullable LivingEntity entity) {
         boolean bass = kind == InstrumentKind.ELECTRIC_BASS;
-        boolean seated = false;
-        BlockPos at = null;
-        if (entity != null && entity.getVehicle() instanceof InstrumentSeat seat) at = seat.instrument();
-        if (entity != null && entity.getVehicle() instanceof BenchSeat seat) {
-            seated = seat.shouldRiderSit();
-            at = StarbloomBenchBlock.linked(entity.level(), seat.bench());
-            if (at == null) at = seat.bench();
-        }
+        GuitarInput input = entity == null ? null : GuitarInput.read(entity);
+        boolean seated = input != null && input.seated();
         float fret = 0.45f;
         float stroke = move * (float) Math.sin(t * 1.2f);
         int newest = Integer.MAX_VALUE;
-        if (entity != null) {
-            for (int[] note : VoiceBank.notesAt(at, entity.getId())) {
+        if (input != null) {
+            for (int[] note : input.notes()) {
                 if (note[1] >= newest) continue;
                 newest = note[1];
                 fret = net.minecraft.util.Mth.clamp((note[0] - kind.low()) / (float) (kind.high() - kind.low()), 0f, 1f);
