@@ -179,6 +179,45 @@ public final class OrchestraScenes {
         scene.markAsFinished();
     }
 
+    public static void jamSession(SceneBuilder scene, SceneBuildingUtil util) {
+        scene.title("jam_session", "Playing without a podium");
+        scene.configureBasePlate(0, 0, JAM.plate());
+        scene.showBasePlate();
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(JAM_KEYS, JAM_KEYS.east()), Direction.DOWN);
+        scene.overlay().showControls(util.vector().topOf(JAM_KEYS), Pointing.DOWN, 35).rightClick()
+            .withItem(new ItemStack(Orchestra.FORK.get()));
+        scene.idle(12);
+        scene.overlay().showText(90)
+            .text("Use the fork to add instruments and equipped mobs. Use it again to remove them.")
+            .pointAt(util.vector().topOf(JAM_KEYS)).placeNearTarget().attachKeyFrame();
+        scene.idle(100);
+        scene.overlay().showControls(util.vector().topOf(JAM_KEYS), Pointing.DOWN, 35).rightClick()
+            .withItem(new ItemStack(Orchestra.FORK.get()));
+        scene.idle(12);
+        scene.overlay().showText(90)
+            .text("Use the fork in air to select a roll. Use the jam key (default J) to invite or join.")
+            .pointAt(util.vector().topOf(JAM_KEYS)).placeNearTarget().attachKeyFrame();
+        scene.idle(100);
+        scene.world().showSection(at(util, JAM_BOX), Direction.DOWN);
+        scene.overlay().showControls(util.vector().topOf(JAM_BOX), Pointing.DOWN, 35).rightClick()
+            .withItem(new ItemStack(Instruments.MUSIC_ROLL_ITEM.get()));
+        scene.idle(12);
+        scene.overlay().showText(90)
+            .text("Insert a punched roll. Touch the box with the fork, then select instruments to save a lineup.")
+            .pointAt(util.vector().topOf(JAM_BOX)).placeNearTarget().attachKeyFrame();
+        scene.idle(100);
+        scene.world().modifyBlock(JAM_BOX, s -> s.setValue(dev.starbloom.orchestra.music.orchestra.MusicBoxBlock.PLAYING, true), false);
+        scene.overlay().showControls(util.vector().topOf(JAM_BOX), Pointing.DOWN, 35).rightClick()
+            .withItem(new ItemStack(Items.REDSTONE));
+        scene.idle(12);
+        scene.overlay().showText(90)
+            .text("Pulse the box to start or stop. Loaded musicians keep playing after you leave.")
+            .pointAt(util.vector().topOf(JAM_BOX)).placeNearTarget().attachKeyFrame();
+        scene.idle(100);
+        scene.markAsFinished();
+    }
+
     public static void modernBand(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("modern_band", "Playing in a band");
         scene.configureBasePlate(0, 0, MODERN_BAND.plate());

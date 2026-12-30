@@ -1,0 +1,107 @@
+{
+  "parent": "starbloom_orchestra:block/jam_music_box",
+  "display": {
+    "gui": {
+      "rotation": [
+        26,
+        216,
+        0
+      ],
+      "translation": [
+        -0.211,
+        0.707,
+        0.0
+      ],
+      "scale": [
+        0.7545,
+        0.7545,
+        0.7545
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -0.211,
+        2.37,
+        0
+      ],
+      "scale": [
+        0.4019,
+        0.4019,
+        0.4019
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0.422,
+        0.739,
+        0.0
+      ],
+      "scale": [
+        0.8038,
+        0.8038,
+        0.8038
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0.144,
+        2.956,
+        0
+      ],
+      "scale": [
+        0.4292,
+        0.4292,
+        0.4292
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0.165,
+        0.452,
+        0.0
+      ],
+      "scale": [
+        0.4909,
+        0.4909,
+        0.4909
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0.165,
+        0.452,
+        0.0
+      ],
+      "scale": [
+        0.4909,
+        0.4909,
+        0.4909
+      ]
+    }
+  }
+}

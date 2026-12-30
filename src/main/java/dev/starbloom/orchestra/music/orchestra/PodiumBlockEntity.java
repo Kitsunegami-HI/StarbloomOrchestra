@@ -362,6 +362,7 @@ public class PodiumBlockEntity extends BlockEntity {
         if (info == null || roll == null) return false;
         validate();
         if (members.isEmpty()) return false;
+        for (BlockPos m : members) if (JamSessions.playing((ServerLevel) level, m)) return false;
         for (BlockPos m : members) {
             InstrumentBlockEntity be = instrument(m);
             if (be == null) continue;

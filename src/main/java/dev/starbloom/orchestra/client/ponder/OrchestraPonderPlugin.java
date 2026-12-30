@@ -64,6 +64,8 @@ public final class OrchestraPonderPlugin implements PonderPlugin {
         helper.forComponents(items(Instruments.ORGAN_CONSOLE_ITEM, Instruments.ORGAN_WIND_CHEST_ITEM, Instruments.ORGAN_TIN_PIPE_ITEM,
                 Instruments.ORGAN_WOOD_PIPE_ITEM, Instruments.ORGAN_TRUMPET_PIPE_ITEM))
             .addStoryBoard("pipe_organ", OrchestraScenes::pipeOrgan, PIPE_ORGAN);
+        helper.forComponents(items(Orchestra.FORK, Orchestra.BOX_ITEM))
+            .addStoryBoard("jam_session", OrchestraScenes::jamSession, MUSICIANS);
         helper.forComponents(items(Orchestra.PODIUM_ITEM, Orchestra.BATON))
             .addStoryBoard("podium", OrchestraScenes::podium, ORCHESTRA);
     }
