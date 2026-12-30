@@ -93,18 +93,25 @@ public final class InstrumentGameTests {
         return stack;
     }
 
-    private static CraftingContainer grid(ItemStack... stacks) {
-        TransientCraftingContainer container = new TransientCraftingContainer(new AbstractContainerMenu(null, -1) {
-            @Override
-            public ItemStack quickMoveStack(Player player, int index) {
-                return ItemStack.EMPTY;
-            }
+    /** 显式声明无参构造，避免 javac 给匿名菜单生成两个同名的混淆参数。 */
+    private static final class GridMenu extends AbstractContainerMenu {
+        GridMenu() {
+            super(null, -1);
+        }
 
-            @Override
-            public boolean stillValid(Player player) {
-                return true;
-            }
-        }, stacks.length, 1);
+        @Override
+        public ItemStack quickMoveStack(Player player, int index) {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            return true;
+        }
+    }
+
+    private static CraftingContainer grid(ItemStack... stacks) {
+        TransientCraftingContainer container = new TransientCraftingContainer(new GridMenu(), stacks.length, 1);
         for (int i = 0; i < stacks.length; i++) container.setItem(i, stacks[i]);
         return container;
     }
