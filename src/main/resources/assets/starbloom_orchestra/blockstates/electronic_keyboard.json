@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "starbloom_orchestra:block/electronic_keyboard"
+    },
+    "facing=north,part=1": {
+      "model": "starbloom_orchestra:block/electronic_keyboard_part"
+    },
+    "facing=east,part=0": {
+      "model": "starbloom_orchestra:block/electronic_keyboard",
+      "y": 90
+    },
+    "facing=east,part=1": {
+      "model": "starbloom_orchestra:block/electronic_keyboard_part"
+    },
+    "facing=south,part=0": {
+      "model": "starbloom_orchestra:block/electronic_keyboard",
+      "y": 180
+    },
+    "facing=south,part=1": {
+      "model": "starbloom_orchestra:block/electronic_keyboard_part"
+    },
+    "facing=west,part=0": {
+      "model": "starbloom_orchestra:block/electronic_keyboard",
+      "y": 270
+    },
+    "facing=west,part=1": {
+      "model": "starbloom_orchestra:block/electronic_keyboard_part"
+    }
+  }
+}

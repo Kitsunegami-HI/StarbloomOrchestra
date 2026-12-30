@@ -38,14 +38,18 @@ public final class OrchestraArranger {
 
     /** GM 音色号（0–127）对应的乐器；没有对应的为 null。 */
     public static @Nullable InstrumentKind ofProgram(int program) {
-        if (program >= 0 && program <= 5) return InstrumentKind.GRAND_PIANO;
+        if (program >= 0 && program <= 3) return InstrumentKind.GRAND_PIANO;
         return switch (program) {
             case 6, 7 -> InstrumentKind.HARPSICHORD;
             case 8, 10 -> InstrumentKind.CELESTA;
             case 9, 11, 12, 13 -> InstrumentKind.GLOCKENSPIEL;
             case 14 -> InstrumentKind.TUBULAR_BELLS;
             case 16, 17, 18, 19, 20 -> InstrumentKind.PIPE_ORGAN;
-            case 24, 25, 46 -> InstrumentKind.CONCERT_HARP;
+            case 4, 5, 80, 81, 82, 83, 84, 85, 86, 87 -> InstrumentKind.ELECTRONIC_KEYBOARD;
+            case 24, 25 -> InstrumentKind.ACOUSTIC_GUITAR;
+            case 26, 27, 28, 29, 30, 31 -> InstrumentKind.ELECTRIC_GUITAR;
+            case 32, 33, 34, 35, 36, 37, 38, 39 -> InstrumentKind.ELECTRIC_BASS;
+            case 46 -> InstrumentKind.CONCERT_HARP;
             case 40 -> InstrumentKind.VIOLIN;
             case 41 -> InstrumentKind.VIOLA;
             case 42 -> InstrumentKind.CELLO;
@@ -97,6 +101,10 @@ public final class OrchestraArranger {
         if (has(n, "harpsichord", "cembalo", "clavecin", "大键琴", "羽管键琴")) return 6;
         if (has(n, "organ", "orgel", "organo", "管风琴")) return 19;
         if (has(n, "harp", "harfe", "arpa", "竖琴")) return 46;
+        if (has(n, "electric bass", "bass guitar", "e.bass", "e-bass", "贝斯", "貝斯")) return 33;
+        if (has(n, "acoustic guitar", "nylon guitar", "steel guitar", "木吉他", "原声吉他", "古典吉他")) return 25;
+        if (has(n, "guitar", "吉他") || word(words, "gtr")) return 27;
+        if (has(n, "electric piano", "e.piano", "keyboard", "rhodes", "电钢琴", "电子琴")) return 4;
         if (has(n, "piano", "klavier", "grand", "钢琴")) return 0;
         if (has(n, "string", "strings", "streicher", "archi", "弦乐")) return 48;
         if (word(words, "bass")) return 43;
@@ -116,6 +124,10 @@ public final class OrchestraArranger {
     /** 这个声部当作哪个音色号看：打击乐声部就是 {@link MusicRoll#DRUMS}；轨道名认得出按名字，否则按纸带里的音色号。 */
     static int program(MusicRoll.Part part) {
         if (part.drums()) return MusicRoll.DRUMS;
+        // 文件只写 Bass、Guitar 时，保留音色号中更精确的电贝斯、木吉他信息。
+        String name = part.name().strip();
+        if ((name.equalsIgnoreCase("bass") && ofProgram(part.program()) == InstrumentKind.ELECTRIC_BASS)
+                || (name.equalsIgnoreCase("guitar") && ofProgram(part.program()) == InstrumentKind.ACOUSTIC_GUITAR)) return part.program();
         Integer named = programOfName(part.name());
         return named != null ? named : part.program();
     }
@@ -132,7 +144,7 @@ public final class OrchestraArranger {
     /** 能同时弹几个声部的乐器（键盘、竖琴、管风琴）：没人演奏的声部可以叠给它。 */
     public static boolean polyphonic(InstrumentKind kind) {
         return kind == InstrumentKind.GRAND_PIANO || kind == InstrumentKind.CONCERT_HARP || kind == InstrumentKind.PIPE_ORGAN
-            || kind == InstrumentKind.HARPSICHORD || kind == InstrumentKind.CELESTA;
+            || kind == InstrumentKind.HARPSICHORD || kind == InstrumentKind.CELESTA || kind == InstrumentKind.ELECTRONIC_KEYBOARD;
     }
 
     /** 没有音高的音色（阿哥哥、木鱼、反向钹、各种音效）：谁都不演奏。 */
@@ -155,6 +167,9 @@ public final class OrchestraArranger {
     static Map<InstrumentKind, Integer> substitutes(int program) {
         Map<InstrumentKind, Integer> m = new EnumMap<>(InstrumentKind.class);
         switch (program) {
+            case 24, 25 -> { m.put(InstrumentKind.ELECTRIC_GUITAR, 65); m.put(InstrumentKind.CONCERT_HARP, 45); }
+            case 26, 27, 28, 29, 30, 31 -> m.put(InstrumentKind.ACOUSTIC_GUITAR, 60);
+            case 32, 33, 34, 35, 36, 37, 38, 39 -> m.put(InstrumentKind.DOUBLE_BASS, 60);
             case 71, 64, 65, 66, 67 -> { m.put(InstrumentKind.OBOE, 70); m.put(InstrumentKind.FLUTE, 60); m.put(InstrumentKind.VIOLA, 30); }
             case 60, 61 -> { m.put(InstrumentKind.TRUMPET, 60); m.put(InstrumentKind.BASSOON, 55); m.put(InstrumentKind.VIOLA, 35); }
             case 57 -> { m.put(InstrumentKind.BASSOON, 60); m.put(InstrumentKind.TRUMPET, 45); m.put(InstrumentKind.CELLO, 40); }
@@ -233,9 +248,14 @@ public final class OrchestraArranger {
         // 打击乐声部：每一件认得其中某些鼓键、没锁定的无音高打击乐都演奏它（各奏自己的键）；两面小军鼓就一起打
         for (PartStats ps : parts) {
             if (!ps.drums()) continue;
+            // 架子鼓接管本轨的鼓和镲。三角铁、铃不重叠，手动锁定的分配始终保留。
+            boolean kit = members.stream().anyMatch(m -> m.kind() == InstrumentKind.DRUM_KIT
+                && (m.lockedMask() & (1 << ps.index())) != 0 && inRange.get(m.kind())[ps.index()] > 0);
             for (int i = 0; i < members.size(); i++) {
                 InstrumentKind kind = members.get(i).kind();
                 if (members.get(i).lockedMask() >= 0 || !kind.unpitched() || inRange.get(kind)[ps.index()] == 0) continue;
+                if (kit && (kind == InstrumentKind.BASS_DRUM || kind == InstrumentKind.SNARE_DRUM
+                    || kind == InstrumentKind.SUSPENDED_CYMBAL)) continue;
                 masks[i] |= 1 << ps.index();
                 busy[i] = true;
                 covered[ps.index()] = true;

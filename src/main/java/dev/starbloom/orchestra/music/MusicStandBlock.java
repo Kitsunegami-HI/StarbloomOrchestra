@@ -16,6 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -37,7 +38,9 @@ public class MusicStandBlock extends InstrumentBlock {
         NONE("none", null), VIOLIN("violin", InstrumentKind.VIOLIN), FLUTE("flute", InstrumentKind.FLUTE),
         TRUMPET("trumpet", InstrumentKind.TRUMPET), VIOLA("viola", InstrumentKind.VIOLA), OBOE("oboe", InstrumentKind.OBOE),
         BASSOON("bassoon", InstrumentKind.BASSOON), SHINOBUE("shinobue", InstrumentKind.SHINOBUE),
-        KAGURA_SUZU("kagura_suzu", InstrumentKind.KAGURA_SUZU), SHAKUHACHI("shakuhachi", InstrumentKind.SHAKUHACHI);
+        KAGURA_SUZU("kagura_suzu", InstrumentKind.KAGURA_SUZU), SHAKUHACHI("shakuhachi", InstrumentKind.SHAKUHACHI),
+        ELECTRIC_GUITAR("electric_guitar", InstrumentKind.ELECTRIC_GUITAR), ELECTRIC_BASS("electric_bass", InstrumentKind.ELECTRIC_BASS),
+        ACOUSTIC_GUITAR("acoustic_guitar", InstrumentKind.ACOUSTIC_GUITAR);
 
         private final String name;
         private final @Nullable InstrumentKind kind;
@@ -62,13 +65,15 @@ public class MusicStandBlock extends InstrumentBlock {
         }
     }
 
+    /** 琴仍存在谱架里，乐手拿起演奏时只画手上的那一把。 */
+    public static final BooleanProperty IN_HAND = BooleanProperty.create("in_hand");
     public static final EnumProperty<Holds> HOLDS = EnumProperty.create("holds", Holds.class);
     private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(
         Shapes.or(Block.box(6.5, 0, 6.5, 9.5, 12, 9.5), Block.box(2, 11, 6, 14, 16, 10), Block.box(3, 0, 3, 13, 1, 13)));
 
     public MusicStandBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(HOLDS, Holds.NONE));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(HOLDS, Holds.NONE).setValue(IN_HAND, false));
     }
 
     /** 空架子时没有乐器：这里只给一个占位值，判断能不能演奏用 {@link #kind(BlockState)}。 */
@@ -133,14 +138,7 @@ public class MusicStandBlock extends InstrumentBlock {
         InstrumentKind kind = Instruments.heldKind(stack);
         BlockPos bench = seatedPlayer(level, pos, state);
         if (kind == null && bench != null && Instruments.isRoll(stack)) {
-            // 谱台前坐着乐手：纸带交给琴凳（乐手照着它演奏）
-            if (level.isClientSide()) return InteractionResult.SUCCESS;
-            if (!(level.getBlockEntity(bench) instanceof InstrumentBlockEntity be)) return InteractionResult.PASS;
-            ItemStack old = be.roll();
-            be.setRoll(stack.copyWithCount(1));
-            if (!player.getAbilities().instabuild) stack.shrink(1);
-            if (!old.isEmpty() && !player.getInventory().add(old)) player.drop(old, false);
-            return InteractionResult.SUCCESS;
+            return insertRoll(stack, level, bench, player);
         }
         if (kind == null) return super.useItemOn(stack, state, level, pos, player, hand, hit);
         if (level.isClientSide()) return InteractionResult.SUCCESS;
@@ -148,7 +146,7 @@ public class MusicStandBlock extends InstrumentBlock {
         // 已经放着一件：换下来还给玩家
         ItemStack old = be.takeInstrument();
         be.setInstrument(stack.copyWithCount(1));
-        level.setBlock(pos, state.setValue(HOLDS, Holds.of(kind)), Block.UPDATE_ALL);
+        level.setBlock(pos, state.setValue(HOLDS, Holds.of(kind)).setValue(IN_HAND, false), Block.UPDATE_ALL);
         // 在乐团里：按换上的乐器重新分声部
         dev.starbloom.orchestra.music.orchestra.PodiumBlockEntity.memberChanged(level, be.orchestra(), pos, false);
         if (!player.getAbilities().instabuild) stack.shrink(1);
@@ -171,10 +169,13 @@ public class MusicStandBlock extends InstrumentBlock {
             }
             return InteractionResult.SUCCESS;
         }
+        if (player.isShiftKeyDown() && InstrumentPosts.occupant(level, pos) instanceof net.minecraft.world.entity.Mob) {
+            return super.useWithoutItem(state, level, pos, player, hit);
+        }
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide() && level.getBlockEntity(pos) instanceof InstrumentBlockEntity be) {
                 ItemStack out = be.takeInstrument();
-                level.setBlock(pos, state.setValue(HOLDS, Holds.NONE), Block.UPDATE_ALL);
+                level.setBlock(pos, state.setValue(HOLDS, Holds.NONE).setValue(IN_HAND, false), Block.UPDATE_ALL);
                 // 乐器拿走了：退出乐团
                 dev.starbloom.orchestra.music.orchestra.PodiumBlockEntity.memberChanged(level, be.orchestra(), pos, false);
                 if (!out.isEmpty() && !player.getInventory().add(out)) player.drop(out, false);
@@ -184,8 +185,18 @@ public class MusicStandBlock extends InstrumentBlock {
         return super.useWithoutItem(state, level, pos, player, hit);
     }
 
+    /** 检查架上乐器是否交给了谱架前的乐手，不移动物品或纸带。 */
+    static void updateDisplay(Level level, BlockPos pos, BlockState state) {
+        InstrumentKind kind = state.getValue(HOLDS).kind();
+        if (kind == null || !kind.guitar()) return;
+        BlockPos front = pos.relative(state.getValue(FACING));
+        boolean held = InstrumentPosts.occupant(level, pos) != null
+            || (pos.equals(StarbloomBenchBlock.linked(level, front)) && StarbloomBenchBlock.occupant(level, front) != null);
+        if (held != state.getValue(IN_HAND)) level.setBlock(pos, state.setValue(IN_HAND, held), Block.UPDATE_CLIENTS);
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, HOLDS);
+        builder.add(FACING, HOLDS, IN_HAND);
     }
 }

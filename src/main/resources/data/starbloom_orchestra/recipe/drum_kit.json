@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSG",
+    "LNL",
+    "IBI"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "S": "minecraft:stick",
+    "L": "minecraft:leather",
+    "N": "minecraft:note_block",
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:black_wool"
+  },
+  "result": {
+    "id": "starbloom_orchestra:drum_kit",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " SI",
+    "PS ",
+    "NDP"
+  ],
+  "key": {
+    "P": "minecraft:dark_oak_planks",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:string",
+    "D": "minecraft:red_dye",
+    "N": "minecraft:note_block"
+  },
+  "result": {
+    "id": "starbloom_orchestra:electric_guitar",
+    "count": 1
+  }
+}

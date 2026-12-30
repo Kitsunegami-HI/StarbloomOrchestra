@@ -188,6 +188,9 @@ public abstract class HandheldViews implements UIScenario {
                     camera = cam.getId();
                 })
                 .waitUntil("the camera arrives", ctx -> Minecraft.getInstance().level.getEntity(camera) != null);
+            b = hold(b, "electric_guitar", Instruments.ELECTRIC_GUITAR.get());
+            b = hold(b, "electric_bass", Instruments.ELECTRIC_BASS.get());
+            b = hold(b, "acoustic_guitar", Instruments.ACOUSTIC_GUITAR.get());
             b = hold(b, "violin", Instruments.VIOLIN.get());
             b = hold(b, "flute", Instruments.FLUTE.get());
             b = hold(b, "trumpet", Instruments.TRUMPET.get());

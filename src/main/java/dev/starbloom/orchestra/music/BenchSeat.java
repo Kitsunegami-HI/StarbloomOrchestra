@@ -43,6 +43,11 @@ public final class BenchSeat extends Entity {
         if (position().distanceToSqr(at) > 1.0e-8 || Mth.wrapDegrees(getYRot() - yaw) != 0) snapTo(at.x, at.y, at.z, yaw, 0);
     }
 
+    @Override
+    public boolean shouldRiderSit() {
+        return !(level().getBlockState(bench()).getBlock() instanceof PedalboardBlock);
+    }
+
     public BlockPos bench() {
         return entityData.get(BENCH);
     }

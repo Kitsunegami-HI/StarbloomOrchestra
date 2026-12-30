@@ -6,6 +6,24 @@
     "facing=north,plays=none,side=true": {
       "model": "starbloom_orchestra:block/tide_duet_bench_part"
     },
+    "facing=north,plays=electric_guitar,side=false": {
+      "model": "starbloom_orchestra:block/tide_duet_bench"
+    },
+    "facing=north,plays=electric_guitar,side=true": {
+      "model": "starbloom_orchestra:block/tide_duet_bench_part"
+    },
+    "facing=north,plays=electric_bass,side=false": {
+      "model": "starbloom_orchestra:block/tide_duet_bench"
+    },
+    "facing=north,plays=electric_bass,side=true": {
+      "model": "starbloom_orchestra:block/tide_duet_bench_part"
+    },
+    "facing=north,plays=acoustic_guitar,side=false": {
+      "model": "starbloom_orchestra:block/tide_duet_bench"
+    },
+    "facing=north,plays=acoustic_guitar,side=true": {
+      "model": "starbloom_orchestra:block/tide_duet_bench_part"
+    },
     "facing=north,plays=violin,side=false": {
       "model": "starbloom_orchestra:block/tide_duet_bench"
     },
@@ -65,6 +83,27 @@
       "y": 90
     },
     "facing=east,plays=none,side=true": {
+      "model": "starbloom_orchestra:block/tide_duet_bench_part"
+    },
+    "facing=east,plays=electric_guitar,side=false": {
+      "model": "starbloom_orchestra:block/tide_duet_bench",
+      "y": 90
+    },
+    "facing=east,plays=electric_guitar,side=true": {
+      "model": "starbloom_orchestra:block/tide_duet_bench_part"
+    },
+    "facing=east,plays=electric_bass,side=false": {
+      "model": "starbloom_orchestra:block/tide_duet_bench",
+      "y": 90
+    },
+    "facing=east,plays=electric_bass,side=true": {
+      "model": "starbloom_orchestra:block/tide_duet_bench_part"
+    },
+    "facing=east,plays=acoustic_guitar,side=false": {
+      "model": "starbloom_orchestra:block/tide_duet_bench",
+      "y": 90
+    },
+    "facing=east,plays=acoustic_guitar,side=true": {
       "model": "starbloom_orchestra:block/tide_duet_bench_part"
     },
     "facing=east,plays=violin,side=false": {
@@ -137,6 +176,27 @@
     "facing=south,plays=none,side=true": {
       "model": "starbloom_orchestra:block/tide_duet_bench_part"
     },
+    "facing=south,plays=electric_guitar,side=false": {
+      "model": "starbloom_orchestra:block/tide_duet_bench",
+      "y": 180
+    },
+    "facing=south,plays=electric_guitar,side=true": {
+      "model": "starbloom_orchestra:block/tide_duet_bench_part"
+    },
+    "facing=south,plays=electric_bass,side=false": {
+      "model": "starbloom_orchestra:block/tide_duet_bench",
+      "y": 180
+    },
+    "facing=south,plays=electric_bass,side=true": {
+      "model": "starbloom_orchestra:block/tide_duet_bench_part"
+    },
+    "facing=south,plays=acoustic_guitar,side=false": {
+      "model": "starbloom_orchestra:block/tide_duet_bench",
+      "y": 180
+    },
+    "facing=south,plays=acoustic_guitar,side=true": {
+      "model": "starbloom_orchestra:block/tide_duet_bench_part"
+    },
     "facing=south,plays=violin,side=false": {
       "model": "starbloom_orchestra:block/tide_duet_bench",
       "y": 180
@@ -205,6 +265,27 @@
       "y": 270
     },
     "facing=west,plays=none,side=true": {
+      "model": "starbloom_orchestra:block/tide_duet_bench_part"
+    },
+    "facing=west,plays=electric_guitar,side=false": {
+      "model": "starbloom_orchestra:block/tide_duet_bench",
+      "y": 270
+    },
+    "facing=west,plays=electric_guitar,side=true": {
+      "model": "starbloom_orchestra:block/tide_duet_bench_part"
+    },
+    "facing=west,plays=electric_bass,side=false": {
+      "model": "starbloom_orchestra:block/tide_duet_bench",
+      "y": 270
+    },
+    "facing=west,plays=electric_bass,side=true": {
+      "model": "starbloom_orchestra:block/tide_duet_bench_part"
+    },
+    "facing=west,plays=acoustic_guitar,side=false": {
+      "model": "starbloom_orchestra:block/tide_duet_bench",
+      "y": 270
+    },
+    "facing=west,plays=acoustic_guitar,side=true": {
       "model": "starbloom_orchestra:block/tide_duet_bench_part"
     },
     "facing=west,plays=violin,side=false": {

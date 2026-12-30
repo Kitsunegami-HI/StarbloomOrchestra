@@ -1,0 +1,3474 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "electric_bass": "starbloom_orchestra:block/instrument/electric_bass",
+    "particle": "starbloom_orchestra:block/instrument/electric_bass"
+  },
+  "elements": [
+    {
+      "from": [
+        9.85,
+        0.4,
+        6.95
+      ],
+      "to": [
+        11.6389,
+        1.2,
+        9.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            6.75,
+            8.0,
+            7.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            6.75,
+            8.0,
+            7.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            7.0,
+            6.25,
+            7.5,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.85,
+          0.4,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": 26.5651
+      }
+    },
+    {
+      "from": [
+        11.45,
+        1.2,
+        7.01
+      ],
+      "to": [
+        13.6208,
+        2.0,
+        8.99
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            7.75,
+            8.0,
+            8.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            7.75,
+            8.0,
+            8.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            8.0,
+            6.25,
+            8.5,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.45,
+          1.2,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": 75.3236
+      }
+    },
+    {
+      "from": [
+        12.0,
+        3.3,
+        6.95
+      ],
+      "to": [
+        13.7464,
+        4.1,
+        9.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            8.75,
+            8.0,
+            9.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            8.75,
+            8.0,
+            9.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            9.0,
+            6.25,
+            9.5,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          12,
+          3.3,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": 103.2405
+      }
+    },
+    {
+      "from": [
+        11.6,
+        5,
+        7.01
+      ],
+      "to": [
+        13.6466,
+        5.8,
+        8.99
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            6.75,
+            8.0,
+            7.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            6.75,
+            8.0,
+            7.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            7.0,
+            6.25,
+            7.5,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.6,
+          5,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": 107.9279
+      }
+    },
+    {
+      "from": [
+        10.7902,
+        6.7,
+        6.95
+      ],
+      "to": [
+        13.4692,
+        7.5,
+        9.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.0,
+            2.5,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.0,
+            2.5,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            6.25,
+            4.0,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.05,
+          6.7,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": 71.9395
+      }
+    },
+    {
+      "from": [
+        11.8,
+        9,
+        7.01
+      ],
+      "to": [
+        14.412,
+        9.8,
+        8.99
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.0,
+            8.0,
+            3.75,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.0,
+            8.0,
+            3.75,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.5,
+            6.25,
+            5.25,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.8,
+          9,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": 174.5077
+      }
+    },
+    {
+      "from": [
+        9.2,
+        9.25,
+        6.95
+      ],
+      "to": [
+        11.6,
+        10.05,
+        9.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            6.75,
+            8.0,
+            7.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            6.75,
+            8.0,
+            7.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            7.0,
+            6.25,
+            7.5,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.2,
+          9.25,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": 180.0
+      }
+    },
+    {
+      "from": [
+        6.8,
+        9.25,
+        7.01
+      ],
+      "to": [
+        9.412,
+        10.05,
+        8.99
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.0,
+            2.5,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.0,
+            2.5,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            6.25,
+            4.0,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.8,
+          9.25,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": -174.5077
+      }
+    },
+    {
+      "from": [
+        4.2,
+        9,
+        6.95
+      ],
+      "to": [
+        6.879,
+        9.8,
+        9.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.0,
+            8.0,
+            3.75,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.0,
+            8.0,
+            3.75,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.5,
+            6.25,
+            5.25,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.2,
+          9,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": -71.9395
+      }
+    },
+    {
+      "from": [
+        4.6902,
+        6.7,
+        7.01
+      ],
+      "to": [
+        6.7368,
+        7.5,
+        8.99
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            6.75,
+            8.0,
+            7.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            6.75,
+            8.0,
+            7.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            7.0,
+            6.25,
+            7.5,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.95,
+          6.7,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": -107.9279
+      }
+    },
+    {
+      "from": [
+        4.4,
+        5,
+        6.95
+      ],
+      "to": [
+        6.1464,
+        5.8,
+        9.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            7.75,
+            8.0,
+            8.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            7.75,
+            8.0,
+            8.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            8.0,
+            6.25,
+            8.5,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.4,
+          5,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": -103.2405
+      }
+    },
+    {
+      "from": [
+        4.0,
+        3.3,
+        7.01
+      ],
+      "to": [
+        6.1708,
+        4.1,
+        8.99
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            8.75,
+            8.0,
+            9.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            8.75,
+            8.0,
+            9.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            9.0,
+            6.25,
+            9.5,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          4,
+          3.3,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": -75.3236
+      }
+    },
+    {
+      "from": [
+        4.55,
+        1.2,
+        6.95
+      ],
+      "to": [
+        6.3389,
+        2.0,
+        9.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            6.75,
+            8.0,
+            7.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            6.75,
+            8.0,
+            7.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            7.0,
+            6.25,
+            7.5,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.55,
+          1.2,
+          8.0
+        ],
+        "x": 0.0,
+        "y": 0.0,
+        "z": -26.5651
+      }
+    },
+    {
+      "from": [
+        6.15,
+        0.4,
+        7.01
+      ],
+      "to": [
+        9.85,
+        1.2,
+        8.99
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            13.75,
+            7.25,
+            14.75,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            13.75,
+            7.25,
+            14.75,
+            7.5
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            6.25,
+            1.25,
+            6.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.38,
+        0.8,
+        7.07
+      ],
+      "to": [
+        10.62,
+        1.5,
+        8.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            10.25,
+            7.25,
+            11.5,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.0,
+            7.25,
+            13.25,
+            7.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.6888,
+        1.5,
+        7.07
+      ],
+      "to": [
+        11.3112,
+        5.8,
+        8.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            6.75,
+            0.25,
+            8.5,
+            1.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            9.0,
+            0.25,
+            10.75,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.952,
+        5.8,
+        7.116
+      ],
+      "to": [
+        11.048,
+        8.85,
+        8.884
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.0,
+            0.25,
+            13.5,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            14.0,
+            0.25,
+            15.5,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.3768,
+        9.315,
+        7.06
+      ],
+      "to": [
+        6.6232,
+        10.935,
+        8.94
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            6.25,
+            2.75,
+            6.75
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            6.25,
+            2.75,
+            6.75
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            10.0,
+            6.25,
+            10.5,
+            6.75
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            10.0,
+            6.25,
+            10.5,
+            6.75
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            6.25,
+            2.75,
+            6.75
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            6.25,
+            2.75,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.5,
+          10.125,
+          8.0
+        ],
+        "x": -180.0,
+        "y": -0.0,
+        "z": 102.2361
+      }
+    },
+    {
+      "from": [
+        3.8586,
+        11.685,
+        7.225
+      ],
+      "to": [
+        4.7214,
+        12.925,
+        8.775
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            14.75,
+            8.0,
+            15.0,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            14.75,
+            8.0,
+            15.0,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            9.75,
+            8.0,
+            10.25,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            9.75,
+            8.0,
+            10.25,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            6.75
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.29,
+          12.305,
+          8.0
+        ],
+        "x": 0.0,
+        "y": -0.0,
+        "z": 57.7835
+      }
+    },
+    {
+      "from": [
+        10.2418,
+        8.415,
+        7.06
+      ],
+      "to": [
+        12.7582,
+        10.035,
+        8.94
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.75,
+            6.25,
+            6.5,
+            6.75
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.75,
+            6.25,
+            6.5,
+            6.75
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            10.0,
+            6.25,
+            10.5,
+            6.75
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            10.0,
+            6.25,
+            10.5,
+            6.75
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.75,
+            6.25,
+            6.5,
+            6.75
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.75,
+            6.25,
+            6.5,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.5,
+          9.225,
+          8.0
+        ],
+        "x": 0.0,
+        "y": -0.0,
+        "z": 69.0442
+      }
+    },
+    {
+      "from": [
+        11.2786,
+        9.885,
+        7.225
+      ],
+      "to": [
+        12.1414,
+        11.125,
+        8.775
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            14.75,
+            8.0,
+            15.0,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            14.75,
+            8.0,
+            15.0,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            9.75,
+            8.0,
+            10.25,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            9.75,
+            8.0,
+            10.25,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            6.75
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.71,
+          10.505,
+          8.0
+        ],
+        "x": -180.0,
+        "y": -0.0,
+        "z": 122.2165
+      }
+    },
+    {
+      "from": [
+        4.7995,
+        8.02,
+        7.172
+      ],
+      "to": [
+        7.2605,
+        9.45,
+        8.828
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            10.75,
+            8.0,
+            11.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            10.75,
+            8.0,
+            11.25,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            9.75,
+            8.0,
+            10.25,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            9.75,
+            8.0,
+            10.25,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            11.0,
+            6.25,
+            11.5,
+            6.75
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            11.0,
+            6.25,
+            11.5,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.03,
+          8.735,
+          8.0
+        ],
+        "x": -180.0,
+        "y": -0.0,
+        "z": 178.3701
+      }
+    },
+    {
+      "from": [
+        8.7395,
+        8.02,
+        7.172
+      ],
+      "to": [
+        11.2005,
+        9.45,
+        8.828
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            10.75,
+            8.0,
+            11.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            10.75,
+            8.0,
+            11.25,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            9.75,
+            8.0,
+            10.25,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            9.75,
+            8.0,
+            10.25,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            11.0,
+            6.25,
+            11.5,
+            6.75
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            11.0,
+            6.25,
+            11.5,
+            6.75
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.97,
+          8.735,
+          8.0
+        ],
+        "x": 0.0,
+        "y": -0.0,
+        "z": 1.6299
+      }
+    },
+    {
+      "from": [
+        7.08,
+        8.6,
+        6.83
+      ],
+      "to": [
+        8.92,
+        26.044,
+        8.6
+      ],
+      "faces": {
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            0.25,
+            1.5,
+            4.75
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            0.25,
+            1.5,
+            4.75
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            0.25,
+            1.5,
+            4.75
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.0,
+            6.25,
+            12.5,
+            6.75
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.0,
+            6.25,
+            12.5,
+            6.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.98,
+        8.55,
+        6.46
+      ],
+      "to": [
+        9.02,
+        26.044,
+        6.83
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            2.0,
+            0.25,
+            2.5,
+            4.75
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.0,
+            0.25,
+            3.5,
+            4.75
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.0,
+            0.25,
+            4.25,
+            4.75
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.0,
+            0.25,
+            4.25,
+            4.75
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            11.75,
+            8.0,
+            12.25,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        10.1,
+        6.37
+      ],
+      "to": [
+        9,
+        10.25,
+        6.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        11.45,
+        6.37
+      ],
+      "to": [
+        9,
+        11.6,
+        6.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        13,
+        6.37
+      ],
+      "to": [
+        9,
+        13.15,
+        6.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        14.8,
+        6.37
+      ],
+      "to": [
+        9,
+        14.95,
+        6.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        16.9,
+        6.37
+      ],
+      "to": [
+        9,
+        17.05,
+        6.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        19.3,
+        6.37
+      ],
+      "to": [
+        9,
+        19.45,
+        6.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        21.9,
+        6.37
+      ],
+      "to": [
+        9,
+        22.05,
+        6.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.75,
+            8.0,
+            13.25,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.91,
+        25.78,
+        6.28
+      ],
+      "to": [
+        9.09,
+        26.1,
+        7.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            13.75,
+            8.0,
+            14.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            13.75,
+            8.0,
+            14.25,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            8.75,
+            0.5,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            8.75,
+            0.5,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            13.75,
+            8.0,
+            14.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            13.75,
+            8.0,
+            14.25,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.85,
+        26.1,
+        6.72
+      ],
+      "to": [
+        9.15,
+        30.7,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.75,
+            0.25,
+            5.25,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.75,
+            0.25,
+            6.25,
+            1.5
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.75,
+            0.25,
+            6.25,
+            1.5
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.75,
+            0.25,
+            6.25,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.0,
+            6.25,
+            12.5,
+            6.75
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            12.0,
+            6.25,
+            12.5,
+            6.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.46,
+        26.49,
+        6.38
+      ],
+      "to": [
+        8.9,
+        26.95,
+        6.74
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            8.75,
+            1.25,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            8.75,
+            1.25,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            8.75,
+            1.25,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.46,
+        27.54,
+        6.38
+      ],
+      "to": [
+        8.9,
+        28.0,
+        6.74
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            8.75,
+            1.25,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            8.75,
+            1.25,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            8.75,
+            1.25,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.46,
+        28.59,
+        6.38
+      ],
+      "to": [
+        8.9,
+        29.05,
+        6.74
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            8.75,
+            1.25,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            8.75,
+            1.25,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            8.75,
+            1.25,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.46,
+        29.64,
+        6.38
+      ],
+      "to": [
+        8.9,
+        30.1,
+        6.74
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            8.75,
+            1.25,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            8.75,
+            1.25,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.0,
+            8.75,
+            1.25,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            15.5,
+            8.0,
+            15.75,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.96,
+        26.45,
+        7.18
+      ],
+      "to": [
+        9.92,
+        26.99,
+        8.03
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            2.5,
+            8.75,
+            2.75,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.96,
+        27.5,
+        7.18
+      ],
+      "to": [
+        9.92,
+        28.04,
+        8.03
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            2.5,
+            8.75,
+            2.75,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.96,
+        28.55,
+        7.18
+      ],
+      "to": [
+        9.92,
+        29.09,
+        8.03
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            2.5,
+            8.75,
+            2.75,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.96,
+        29.6,
+        7.18
+      ],
+      "to": [
+        9.92,
+        30.14,
+        8.03
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            2.5,
+            8.75,
+            2.75,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.38,
+        3.2,
+        6.42
+      ],
+      "to": [
+        9.62,
+        4.04,
+        7.23
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.25,
+            8.0,
+            5.0,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            2.5,
+            8.75,
+            2.75,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            2.5,
+            8.75,
+            2.75,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.25,
+            8.0,
+            5.0,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.25,
+            8.0,
+            5.0,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.66,
+        5.25,
+        6.55
+      ],
+      "to": [
+        9.34,
+        5.83,
+        7.28
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.5,
+            8.0,
+            6.25,
+            8.25
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.5,
+            8.0,
+            6.25,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            8.75,
+            3.5,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            8.75,
+            3.5,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.5,
+            8.0,
+            6.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.5,
+            8.0,
+            6.25,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.66,
+        7.6,
+        6.55
+      ],
+      "to": [
+        9.34,
+        8.18,
+        7.28
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.5,
+            8.0,
+            6.25,
+            8.25
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            8.75,
+            3.5,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            8.75,
+            3.5,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.5,
+            8.0,
+            6.25,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.5,
+            8.0,
+            6.25,
+            8.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.98,
+        3.82,
+        6.41
+      ],
+      "to": [
+        10.62,
+        4.38,
+        7.18
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            2.5,
+            8.75,
+            2.75,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.0,
+            8.75,
+            4.25,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.0,
+            8.75,
+            4.25,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.48,
+        2.76,
+        6.41
+      ],
+      "to": [
+        11.12,
+        3.32,
+        7.18
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            2.5,
+            8.75,
+            2.75,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.0,
+            8.75,
+            4.25,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.0,
+            8.75,
+            4.25,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.79,
+        1.99,
+        6.41
+      ],
+      "to": [
+        10.43,
+        2.55,
+        7.18
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            2.5,
+            8.75,
+            2.75,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            1.75,
+            8.75,
+            2.0,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.0,
+            8.75,
+            4.25,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.0,
+            8.75,
+            4.25,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.226,
+        3.68,
+        6.22
+      ],
+      "to": [
+        7.374,
+        26.0,
+        6.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.75,
+            8.75,
+            5.0,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.75,
+            8.75,
+            5.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.6927,
+        3.68,
+        6.22
+      ],
+      "to": [
+        7.8407,
+        26.0,
+        6.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.75,
+            8.75,
+            5.0,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.75,
+            8.75,
+            5.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.1593,
+        3.68,
+        6.22
+      ],
+      "to": [
+        8.3073,
+        26.0,
+        6.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.75,
+            8.75,
+            5.0,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.75,
+            8.75,
+            5.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.626,
+        3.68,
+        6.22
+      ],
+      "to": [
+        8.774,
+        26.0,
+        6.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            0.25,
+            0.5,
+            5.75
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.75,
+            8.75,
+            5.0,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            4.75,
+            8.75,
+            5.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.5251,
+        2.63,
+        11.29
+      ],
+      "to": [
+        8.5749,
+        3.67,
+        11.71
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            8.0,
+            7.25,
+            9.75,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            8.0,
+            7.25,
+            9.75,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            8.75,
+            3.5,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            8.75,
+            3.5,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            8.0,
+            7.25,
+            9.75,
+            7.5
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            8.0,
+            7.25,
+            9.75,
+            7.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.05,
+          3.15,
+          11.5
+        ],
+        "x": -91.8189,
+        "y": -58.3299,
+        "z": 91.5482
+      }
+    },
+    {
+      "from": [
+        1.367,
+        11.33,
+        14.54
+      ],
+      "to": [
+        17.933,
+        12.37,
+        14.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            7.25,
+            4.5,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            7.25,
+            4.5,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            8.75,
+            3.5,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            8.75,
+            3.5,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            7.25,
+            4.5,
+            7.5
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            7.25,
+            4.5,
+            7.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.65,
+          11.85,
+          14.75
+        ],
+        "x": -2.5458,
+        "y": -1.7296,
+        "z": 55.8301
+      }
+    },
+    {
+      "from": [
+        14.09,
+        18.18,
+        10.6
+      ],
+      "to": [
+        14.51,
+        19.22,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            8.75,
+            3.5,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            8.75,
+            3.5,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            8.0,
+            1.25,
+            8.25
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            0.25,
+            8.0,
+            1.25,
+            8.25
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            11.25,
+            0.25,
+            11.5,
+            1.25
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            11.25,
+            0.25,
+            11.5,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.7497,
+        13.555,
+        9.29
+      ],
+      "to": [
+        17.7503,
+        14.595,
+        9.71
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.0,
+            7.25,
+            7.5,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.0,
+            7.25,
+            7.5,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            8.75,
+            3.5,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#electric_bass",
+          "uv": [
+            3.25,
+            8.75,
+            3.5,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.0,
+            7.25,
+            7.5,
+            7.5
+          ]
+        },
+        "down": {
+          "texture": "#electric_bass",
+          "uv": [
+            5.0,
+            7.25,
+            7.5,
+            7.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          12.75,
+          14.075,
+          9.5
+        ],
+        "x": -146.7187,
+        "y": 12.7082,
+        "z": -108.5278
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        10,
+        205,
+        -38
+      ],
+      "translation": [
+        2.209,
+        -3.137,
+        0.0
+      ],
+      "scale": [
+        0.6279,
+        0.6279,
+        0.6279
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.004,
+        0.256,
+        0
+      ],
+      "scale": [
+        0.231,
+        0.231,
+        0.231
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        -0.008,
+        -3.488,
+        0.0
+      ],
+      "scale": [
+        0.462,
+        0.462,
+        0.462
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0.012,
+        1.116,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0.005,
+        -3.239,
+        0.0
+      ],
+      "scale": [
+        0.429,
+        0.429,
+        0.429
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0.005,
+        -3.239,
+        0.0
+      ],
+      "scale": [
+        0.429,
+        0.429,
+        0.429
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        -45,
+        0
+      ],
+      "translation": [
+        -0.012,
+        1.116,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

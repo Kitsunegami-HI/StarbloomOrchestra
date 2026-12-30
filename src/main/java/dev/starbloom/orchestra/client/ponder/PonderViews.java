@@ -40,7 +40,7 @@ import org.slf4j.Logger;
 
 /**
  * 思索场景的验收（docs/PONDER.md）：Ponder 自己生成的文本键（{@code provideLang}）在 en_us、zh_cn 里都有，英文和场景代码一字不差；
- * 再按英文、中文各把七个场景打开一遍，在每个关键帧截图。带 {@code -PponderLangExport} 时先把场景代码里的英文写进 en_us.json。
+ * 再按英文、中文各把八个场景打开一遍，在每个关键帧截图。带 {@code -PponderLangExport} 时先把场景代码里的英文写进 en_us.json。
  */
 @LDLRegisterClient(name = "ponder_scenes_ui", group = "ponder", registry = UIScenario.REGISTRY, environment = RegistrationEnvironment.DEV_ONLY)
 public class PonderViews implements UIScenario {
@@ -53,6 +53,7 @@ public class PonderViews implements UIScenario {
     private static final List<Shot> SHOTS = List.of(
         new Shot("benches", Instruments.GRAND_PIANO_ITEM, 4),
         new Shot("music_stand", Instruments.MUSIC_STAND_ITEM, 3),
+        new Shot("modern_band", Instruments.ELECTRIC_GUITAR, 6),
         new Shot("posts_strings", Instruments.CELLO_ITEM, 2),
         new Shot("posts_mallets", Instruments.GLOCKENSPIEL_ITEM, 2),
         new Shot("timpani", Instruments.TIMPANI_ITEM, 2),
