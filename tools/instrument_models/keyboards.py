@@ -538,51 +538,51 @@ def piano_legs(s):
     return el
 
 
-def piano_lyre(s):
+def piano_lyre(s, wood="walnut", trim="gilt"):
     """踏板琴架：顶块、两根外弯的琴架臂、两根金色细柱、踏板箱、三个黄铜踏板、两根往后的斜撑。"""
     el = []
-    el.append(cube((13.6, 8.2, 3.7), (18.4, P_CASE_Y0, 5.1), "walnut", s, faces={"up": None}))
+    el.append(cube((13.6, 8.2, 3.7), (18.4, P_CASE_Y0, 5.1), wood, s, faces={"up": None}))
     for side in (-1, 1):
         x_top, x_mid, x_bot = 16 + side * 1.9, 16 + side * 2.35, 16 + side * 1.7
-        el.append(kit.segment((x_top, 8.2, 4.4), (x_mid, 5.2, 4.4), 0.7, 0.7, "walnut", s, seed=side))
-        el.append(kit.segment((x_mid, 5.2, 4.4), (x_bot, 2.2, 4.4), 0.58, 0.7, "walnut", s, seed=side + 3))
-        el.append(cube((16 + side * 0.6 - 0.2, 2.2, 4.2), (16 + side * 0.6 + 0.2, 8.2, 4.6), "gilt", s, faces={"up": None, "down": None}))
-    el.append(cube((13.4, 0.9, 3.6), (18.6, 2.2, 5.2), "walnut", s))
+        el.append(kit.segment((x_top, 8.2, 4.4), (x_mid, 5.2, 4.4), 0.7, 0.7, wood, s, seed=side))
+        el.append(kit.segment((x_mid, 5.2, 4.4), (x_bot, 2.2, 4.4), 0.58, 0.7, wood, s, seed=side + 3))
+        el.append(cube((16 + side * 0.6 - 0.2, 2.2, 4.2), (16 + side * 0.6 + 0.2, 8.2, 4.6), trim, s, faces={"up": None, "down": None}))
+    el.append(cube((13.4, 0.9, 3.6), (18.6, 2.2, 5.2), wood, s))
     for x in (14.3, 15.6, 16.9):
         el.append(cube((x, 1.15, 1.9), (x + 0.8, 1.6, 3.6), "brass", s, grain="z", faces={"south": None}))
     for side in (-1, 1):
-        el.append(kit.segment((16 + side * 1.6, 1.8, 5.2), (16 + side * 1.6, P_CASE_Y0 + 0.3, 10.5), 0.5, 0.5, "walnut", s, seed=side + 7))
+        el.append(kit.segment((16 + side * 1.6, 1.8, 5.2), (16 + side * 1.6, P_CASE_Y0 + 0.3, 10.5), 0.5, 0.5, wood, s, seed=side + 7))
     return el
 
 
-def piano_keyboard(s):
+def piano_keyboard(s, shell="marble", wood="walnut", trim="gilt", paint=PIANO_MARBLE):
     el = []
-    # 两侧键盘端木（琴身的延伸）：大理石，底边一圈金线
+    # 两侧键盘端木沿用琴身的漆面和底边饰线
     for x0, x1 in ((1.0, 2.5), (29.5, 31.0)):
-        e = cube((x0, P_CASE_Y0, 0.0), (x1, 14.4, 6.4), "marble", s, grain="z",
-                 faces={"south": None, "down": "walnut", "north": None, "east": None, "west": None, "up": None})
-        el.append(marble_faces(e, s, ("north", "east", "west", "up")))
-    # 键床：正面上沿一道胡桃木键前挡
-    e = cube((2.5, P_CASE_Y0, 0.3), (29.5, 12.0, 6.4), "marble", s,
-             faces={"west": None, "east": None, "south": None, "down": "walnut", "north": None, "up": None})
+        e = cube((x0, P_CASE_Y0, 0.0), (x1, 14.4, 6.4), shell, s, grain="z",
+                 faces={"south": None, "down": wood, "north": None, "east": None, "west": None, "up": None})
+        el.append(marble_faces(e, s, ("north", "east", "west", "up"), paint=paint))
+    # 键床：正面上沿一道键前挡
+    e = cube((2.5, P_CASE_Y0, 0.3), (29.5, 12.0, 6.4), shell, s,
+             faces={"west": None, "east": None, "south": None, "down": wood, "north": None, "up": None})
     marble_faces(e, s, ("north", "up"), tag="piano_keybed",
-                 paint=lambda p: np.where((p[..., 1] > 11.0)[..., None], tone("walnut", 1.7), PIANO_MARBLE(p)))
+                 paint=lambda p: np.where((p[..., 1] > 11.0)[..., None], tone(wood, 1.7), paint(p)))
     el.append(e)
     el.append(cube((2.5, 12.0, 0.6), (29.5, PIANO_KEY_TOP, 5.4), "ivory", s,
                    faces={"west": None, "east": None, "south": None, "down": None,
                           "up": {"mat": "ivory", "deco": keyboard_deco("piano", offset=1), "bevel": 0},
                           "north": {"mat": "ivory", "deco": key_front_deco("piano", offset=1), "bevel": 0}}))
-    # 键盘后的挡板：胡桃木，贴着琴键一行红毡，正中一块小金铭牌
+    # 键盘后的挡板：贴着琴键一行红毡，正中一块铭牌
     fall = [rows({-2: ("felt_red", 2.1), -1: ("felt_red", 1.5)}, "fallboard"),
-            pattern_deco(["###"], {"#": ("gilt", 3.1)}, "nameplate", at=(12, 1))]
-    el.append(cube((2.5, 12.0, 5.4), (29.5, P_RIM_TOP, 6.4), "walnut", s, grain="x",
+            pattern_deco(["###"], {"#": (trim, 3.1)}, "nameplate", at=(12, 1))]
+    el.append(cube((2.5, 12.0, 5.4), (29.5, P_RIM_TOP, 6.4), wood, s, grain="x",
                    faces={"west": None, "east": None, "south": None, "down": None,
-                          "north": {"mat": "walnut", "deco": fall}}))
-    # 前板（琴身前壁）：外面大理石、里面胡桃木
-    e = cube((1.0, P_CASE_Y0, 6.4), (31.0, P_RIM_TOP, P_FRONT_Z), "marble", s, grain="x",
-             faces={"south": {"mat": "walnut", "deco": edge_light(1.15, 1.0, "rim_in"), "bevel": 0}, "down": "walnut",
+                          "north": {"mat": wood, "deco": fall}}))
+    # 前板（琴身前壁）：外面漆面、里面木衬
+    e = cube((1.0, P_CASE_Y0, 6.4), (31.0, P_RIM_TOP, P_FRONT_Z), shell, s, grain="x",
+             faces={"south": {"mat": wood, "deco": edge_light(1.15, 1.0, "rim_in"), "bevel": 0}, "down": wood,
                     "north": None, "west": None, "east": None, "up": None})
-    el.append(marble_faces(e, s, ("north", "west", "east", "up")))
+    el.append(marble_faces(e, s, ("north", "west", "east", "up"), paint=paint))
     return el
 
 
@@ -623,14 +623,14 @@ def piano_desk(s):
     return kit.rigid(el, kit.euler(x=14), (16, y0, zf))
 
 
-def piano_case(s, line):
+def piano_case(s, line, shell="marble", trim="gilt", paint=PIANO_MARBLE, hinges=(13.5, 20.5, 27.0)):
     el = []
 
     def rim_faces(i, n):
         return {"south": None, "up": None, "north": {"mat": "walnut", "bevel": 0, "deco": edge_light(1.15, 1.0, "rim_in")},
-                "down": "walnut", "west": {"mat": "marble", "bevel": 0, "seed": 0}, "east": {"mat": "marble", "bevel": 0, "seed": 0}}
-    el += band(line, P_CASE_Y0, P_RIM_TOP, P_RIM_T, "marble", s, rim_faces, tag="rim",
-               world={"south": (PIANO_MARBLE, SIDE_SHADE), "up": (PIANO_MARBLE, None)})
+                "down": "walnut", "west": {"mat": shell, "bevel": 0, "seed": 0}, "east": {"mat": shell, "bevel": 0, "seed": 0}}
+    el += band(line, P_CASE_Y0, P_RIM_TOP, P_RIM_T, shell, s, rim_faces, tag="rim",
+               world={"south": (paint, SIDE_SHADE), "up": (paint, None)})
     inner1 = offset_line(line, P_RIM_T)
     sb = piano_soundboard_paint(line)
     el += band(inner1, P_CASE_Y0 + 0.35, P_SB_Y + 0.2, P_LINER_T, "spruce", s, levels=3, tag="liner",
@@ -643,55 +643,63 @@ def piano_case(s, line):
                  faces={"up": None, "north": None, "south": None, "west": None, "east": None, "down": "walnut"})
         world_face(e, "up", s, "piano_sb", sb)
         el.append(e)
-    # 低音直边上的三个金铰链
-    for zc in (13.5, 20.5, 27.0):
-        el.append(cube((31.0, P_RIM_TOP - 0.7, zc - 0.8), (31.25, P_RIM_TOP, zc + 0.8), "gilt", s, faces={"west": None}))
+    # 低音直边上的三个铰链
+    for zc in hinges:
+        el.append(cube((31.0, P_RIM_TOP - 0.7, zc - 0.8), (31.25, P_RIM_TOP, zc + 0.8), trim, s, faces={"west": None}))
     return el
 
 
-def piano_lid(s, line):
+def piano_lid(s, line, shell="marble", trim="gilt", angle=P_LID_ANGLE, finish=None):
     """琴盖：先按合上画（下表面贴着琴身上沿），再绕低音直边上的铰链转开 P_LID_ANGLE。
-    沿弯边一圈宽 3.2 的板（band）+ 中间几条长条（cover）；上面大理石、内侧胡桃木镶星辰花、边缘一圈金。"""
+    沿弯边一圈薄板（band）加中间几条长条（cover）。原款是大理石漆面，内侧胡桃木镶星辰花。"""
     lid_line = [(1.0, P_LID_Z0)] + [p for p in line if p[1] > P_LID_Z0 + 1e-6] + [(31.0, P_LID_Z0)]
     H = P_RIM_TOP
     D = 1.3            # 弯边一圈板只要盖住长条的台阶；越窄，板与板接缝处那 0.06 的小台阶越短
     poly = closed(lid_line)
-    under = lid_under_paint(poly, (18.5, 22.0), STARBLOOM_INLAY)
-    top = marble_paint(7)
+    if finish:
+        top, under = finish(poly)
+    else:
+        under = lid_under_paint(poly, (18.5, 22.0), STARBLOOM_INLAY)
+        top = marble_paint(7)
 
     def lid_faces(i, n):
-        f = {"up": None, "down": None, "south": "gilt", "north": {"mat": "marble", "bevel": 0}, "west": {"mat": "marble", "bevel": 0, "seed": 0}, "east": {"mat": "marble", "bevel": 0, "seed": 0}}
+        f = {"up": None, "down": None, "south": trim, "north": {"mat": shell, "bevel": 0}, "west": {"mat": shell, "bevel": 0, "seed": 0}, "east": {"mat": shell, "bevel": 0, "seed": 0}}
         if i == 0:
-            f["west"] = "gilt"
+            f["west"] = trim
         if i == n - 1:
-            f["east"] = "gilt"
+            f["east"] = trim
         return f
-    el = band(lid_line, H, H + P_LID_T, D, "marble", s, lid_faces, tag="lid", levels=2,
-              world={"up": (top, None), "down": (under, None)})
+    rim_top = (lambda pts: tone(trim, 2.0 + 0.45 * np.cos(pts[..., 2] * 0.4))) if finish else top
+    el = band(lid_line, H, H + P_LID_T, D, shell, s, lid_faces, tag="lid", levels=2,
+              world={"up": (rim_top, None), "down": (under, None)})
     outer = closed(offset_line(lid_line, 0.06))
     inner = closed(offset_line(lid_line, D))
     for x0, x1, za, zb in cover(outer, inner, P_LID_Z0 + 0.07):
         fs = {"up": None, "down": None, "west": None, "east": None, "north": None, "south": None}
         if abs(za - P_LID_Z0 - 0.07) < 1e-6:
-            fs["north"] = "gilt"  # 前沿（比两端弯边板的端面退后 0.07，不共面）
-        e = cube((x0, H + 0.12, za), (x1, H + P_LID_T - 0.12, zb), "marble", s, faces=fs)
+            fs["north"] = trim  # 前沿（比两端弯边板的端面退后 0.07，不共面）
+        e = cube((x0, H + 0.12, za), (x1, H + P_LID_T - 0.12, zb), shell, s, faces=fs)
         world_face(e, "up", s, "piano_lid_top", top)
         world_face(e, "down", s, "piano_lid_under", under)
         el.append(e)
-    return kit.rigid(el, kit.euler(z=-P_LID_ANGLE), (31.0, H, 0.0))
+    return kit.rigid(el, kit.euler(z=-angle), (31.0, H, 0.0))
 
 
-def piano_prop(s):
+def piano_prop(s, angle=P_LID_ANGLE, mat="walnut_light", line=None):
     """琴盖撑杆：立在高音侧弯边的上沿，略往里斜，顶到琴盖内侧。"""
-    th = math.radians(P_LID_ANGLE)
+    th = math.radians(angle)
     zp = 17.5
-    pts = offset_line(piano_outline(), 0.5)
-    xb = min(p[0] for p in pts if abs(p[1] - zp) < 2.0) + 0.3
+    if line is None:
+        # 原款保留原来的支点。
+        pts = offset_line(piano_outline(), 0.5)
+        xb = min(p[0] for p in pts if abs(p[1] - zp) < 2.0) + 0.3
+    else:
+        xb = xsec(offset_line(line, P_RIM_T / 2), zp)[0]
     xt = xb + 2.2
     lo = 0.12  # 长条下表面比铰链高 0.12：转过之后 x' = 31 − t·cos + lo·sin，y' = H + t·sin + lo·cos
     t = (31.0 - xt + lo * math.sin(th)) / math.cos(th)
     yt = P_RIM_TOP + t * math.sin(th) + lo * math.cos(th) + 0.2
-    return [kit.segment((xb, P_RIM_TOP, zp), (xt, yt, zp), 0.55, 0.55, "walnut_light", s)]
+    return [kit.segment((xb, P_RIM_TOP, zp), (xt, yt, zp), 0.55, 0.55, mat, s)]
 
 
 def piano_elements(s):

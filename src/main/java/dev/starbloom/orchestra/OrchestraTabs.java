@@ -25,12 +25,14 @@ public final class OrchestraTabs {
 
     /** 物品栏里的顺序。 */
     static final List<String> ORDER = List.of(
-            "starbloom_grand_piano", "hexen_concert_harp",
+            "starbloom_grand_piano", "nocturne_grand_piano", "autumn_grand_piano", "tide_grand_piano",
+            "hexen_concert_harp",
             "hexen_organ_console", "organ_wind_chest", "organ_tin_pipe", "organ_wood_pipe", "organ_trumpet_pipe",
             "hexen_harpsichord", "hexen_celesta", "hexen_glockenspiel", "hexen_tubular_bells",
             "hexen_cello", "hexen_double_bass", "hexen_timpani",
             "hexen_bass_drum", "hexen_snare_drum", "hexen_suspended_cymbal", "hexen_triangle",
             "hexen_music_stand", "hexen_podium", "starbloom_bench", "starbloom_duet_bench",
+            "nocturne_bench", "nocturne_duet_bench", "autumn_bench", "autumn_duet_bench", "tide_bench", "tide_duet_bench",
             "blank_music_roll", "hexen_violin", "hexen_viola", "hexen_flute", "hexen_oboe", "hexen_bassoon", "hexen_trumpet",
             "shinobue", "shakuhachi", "kagura_suzu", "hexen_baton");
 

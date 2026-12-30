@@ -56,9 +56,17 @@ public final class Instruments {
     /** 演奏者离乐器中心多远以内才能弹、才能操作纸带。 */
     public static final double REACH = 8.0;
 
-    public static final DeferredBlock<GrandPianoBlock> GRAND_PIANO = OrchestraRegistries.BLOCKS.registerBlock(
-        "starbloom_grand_piano", GrandPianoBlock::new,
-        BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(2.5f).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK));
+    /** 所有外观共用钢琴的音色、方块实体、琴凳与乐团逻辑。 */
+    private static DeferredBlock<GrandPianoBlock> piano(String name, MapColor color) {
+        return OrchestraRegistries.BLOCKS.registerBlock(name, GrandPianoBlock::new,
+            BlockBehaviour.Properties.of().mapColor(color).strength(2.5f).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK));
+    }
+
+    public static final DeferredBlock<GrandPianoBlock> GRAND_PIANO = piano("starbloom_grand_piano", MapColor.QUARTZ);
+    public static final DeferredBlock<GrandPianoBlock> NOCTURNE = piano("nocturne_grand_piano", MapColor.COLOR_BLACK);
+    public static final DeferredBlock<GrandPianoBlock> AUTUMN = piano("autumn_grand_piano", MapColor.TERRACOTTA_RED);
+    public static final DeferredBlock<GrandPianoBlock> TIDE = piano("tide_grand_piano", MapColor.COLOR_CYAN);
+
     public static final DeferredBlock<ConcertHarpBlock> CONCERT_HARP = OrchestraRegistries.BLOCKS.registerBlock(
         "hexen_concert_harp", ConcertHarpBlock::new,
         BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(1.5f).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK));
@@ -95,6 +103,9 @@ public final class Instruments {
         BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(2.5f).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK));
 
     public static final DeferredItem<?> GRAND_PIANO_ITEM = OrchestraRegistries.ITEMS.registerSimpleBlockItem("starbloom_grand_piano", GRAND_PIANO);
+    public static final DeferredItem<?> NOCTURNE_ITEM = OrchestraRegistries.ITEMS.registerSimpleBlockItem("nocturne_grand_piano", NOCTURNE);
+    public static final DeferredItem<?> AUTUMN_ITEM = OrchestraRegistries.ITEMS.registerSimpleBlockItem("autumn_grand_piano", AUTUMN);
+    public static final DeferredItem<?> TIDE_ITEM = OrchestraRegistries.ITEMS.registerSimpleBlockItem("tide_grand_piano", TIDE);
     public static final DeferredItem<?> CONCERT_HARP_ITEM = OrchestraRegistries.ITEMS.registerSimpleBlockItem("hexen_concert_harp", CONCERT_HARP);
 
     public static final DeferredItem<?> ORGAN_CONSOLE_ITEM = OrchestraRegistries.ITEMS.registerSimpleBlockItem("hexen_organ_console", ORGAN_CONSOLE);
@@ -188,9 +199,12 @@ public final class Instruments {
     public static final DeferredItem<Item> MUSIC_ROLL_ITEM = OrchestraRegistries.ITEMS.registerItem("music_roll", p -> new MusicRollItem(p.stacksTo(1)));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InstrumentBlockEntity>> INSTRUMENT_ENTITY =
-        BLOCK_ENTITIES.register("instrument", () -> BlockEntityType.Builder.of(InstrumentBlockEntity::new, GRAND_PIANO.get(), CONCERT_HARP.get(), ORGAN_CONSOLE.get(),
+        BLOCK_ENTITIES.register("instrument", () -> BlockEntityType.Builder.of(InstrumentBlockEntity::new,
+            GRAND_PIANO.get(), NOCTURNE.get(), AUTUMN.get(), TIDE.get(), CONCERT_HARP.get(), ORGAN_CONSOLE.get(),
             GLOCKENSPIEL.get(), CELESTA.get(), TUBULAR_BELLS.get(), HARPSICHORD.get(), MUSIC_STAND.get(),
             CELLO.get(), DOUBLE_BASS.get(), TIMPANI.get(), Benches.BENCH.get(), Benches.DUET.get(),
+            Benches.NOCTURNE.get(), Benches.NOCTURNE_DUET.get(), Benches.AUTUMN.get(), Benches.AUTUMN_DUET.get(),
+            Benches.TIDE.get(), Benches.TIDE_DUET.get(),
             BASS_DRUM.get(), SNARE_DRUM.get(), SUSPENDED_CYMBAL.get(), TRIANGLE.get()).build(null));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<RollInfo>> MUSIC_ROLL =

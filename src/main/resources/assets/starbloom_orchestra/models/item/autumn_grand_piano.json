@@ -1,0 +1,107 @@
+{
+  "parent": "starbloom_orchestra:block/autumn_grand_piano",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        3.551,
+        -0.423,
+        0.0
+      ],
+      "scale": [
+        0.3723,
+        0.3723,
+        0.3723
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -1.534,
+        1.073,
+        0
+      ],
+      "scale": [
+        0.1885,
+        0.1885,
+        0.1885
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        3.225,
+        -1.948,
+        0.0
+      ],
+      "scale": [
+        0.3964,
+        0.3964,
+        0.3964
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        -1.894,
+        1.182,
+        0
+      ],
+      "scale": [
+        0.1986,
+        0.1986,
+        0.1986
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        -2.131,
+        -1.098,
+        0.0
+      ],
+      "scale": [
+        0.2234,
+        0.2234,
+        0.2234
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        -2.131,
+        -1.098,
+        0.0
+      ],
+      "scale": [
+        0.2234,
+        0.2234,
+        0.2234
+      ]
+    }
+  }
+}
