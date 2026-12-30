@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "starbloom_orchestra:tide_bench",
+    "starbloom_orchestra:tide_bench"
+  ],
+  "result": {
+    "id": "starbloom_orchestra:tide_duet_bench",
+    "count": 1
+  }
+}

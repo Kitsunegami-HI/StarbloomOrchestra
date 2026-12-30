@@ -1,0 +1,107 @@
+{
+  "parent": "starbloom_orchestra:block/nocturne_grand_piano",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        3.579,
+        -1.276,
+        0.0
+      ],
+      "scale": [
+        0.3697,
+        0.3697,
+        0.3697
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -1.553,
+        0.511,
+        0
+      ],
+      "scale": [
+        0.1885,
+        0.1885,
+        0.1885
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        3.11,
+        -2.981,
+        0.0
+      ],
+      "scale": [
+        0.3774,
+        0.3774,
+        0.3774
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        -1.909,
+        1.191,
+        0
+      ],
+      "scale": [
+        0.1972,
+        0.1972,
+        0.1972
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        -2.147,
+        -1.752,
+        0.0
+      ],
+      "scale": [
+        0.2218,
+        0.2218,
+        0.2218
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        -2.147,
+        -1.752,
+        0.0
+      ],
+      "scale": [
+        0.2218,
+        0.2218,
+        0.2218
+      ]
+    }
+  }
+}

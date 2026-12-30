@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": [
+    "starbloom_orchestra:starbloom_grand_piano",
+    "starbloom_orchestra:autumn_grand_piano",
+    "starbloom_orchestra:tide_grand_piano"
+  ],
+  "result": {
+    "id": "starbloom_orchestra:nocturne_grand_piano",
+    "count": 1
+  }
+}

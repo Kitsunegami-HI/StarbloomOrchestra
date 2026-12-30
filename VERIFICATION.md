@@ -3,6 +3,14 @@
 本仓库从 Logos 附属「炼金釜」拆出来之前的验证记录在附属仓库的
 [VERIFICATION.md](https://github.com/wushuowei1145/Logos-Spellwrought-Expanse/blob/main/VERIFICATION.md)（乐器、乐团各节）。
 
+## 三角钢琴与配套琴凳（26.1.2，2026-12-30）
+
+- 本分支重新生成资源。九个新主模型通过预算、边界和共面检查，原款模型、贴图和配方未变。带本版车万女仆编译并打包。
+- 单元测试通过 81 项，管风琴试听跳过 1 项。
+- 服务端世界测试带车万女仆，38/38 通过。新增 `instrument_piano_finishes`、`instrument_bench_finishes`，检查三类各 12 个换款方向、同款合成、琴凳与钢琴的关联、方块实体和拆除掉落。
+- 实际客户端未加载车万女仆。`instrument_gallery_ui` 场景 1/1 通过，检查 `gallery_piano_finishes` 与 `gallery_piano_benches` 实机截图，三架钢琴、六张琴凳同场显示。该场景仅截图，不含自动图像断言。
+- 未验证新款的实际演奏、按住 W 的界面、女仆演奏姿势、多人和光影包。
+
 ## 和乐器：篠笛、神乐铃、尺八
 
 2026-11-18：分支 `feat/japanese-bells-flute`，基于本仓库 main `6fabbac`。两件手持和乐器，做法见 [docs/JAPANESE_INSTRUMENTS.md](docs/JAPANESE_INSTRUMENTS.md)。
