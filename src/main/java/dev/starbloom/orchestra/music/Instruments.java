@@ -177,6 +177,28 @@ public final class Instruments {
     public static final RegistryObject<Item> SUSPENDED_CYMBAL_ITEM = blockItem("hexen_suspended_cymbal", SUSPENDED_CYMBAL);
     public static final RegistryObject<Item> TRIANGLE_ITEM = blockItem("hexen_triangle", TRIANGLE);
 
+    /** 现代乐队。电子琴和架子鼓的附属块只负责占地和拾取。 */
+    public static final RegistryObject<HandheldInstrumentItem> ELECTRIC_GUITAR = guitar(InstrumentKind.ELECTRIC_GUITAR);
+    public static final RegistryObject<HandheldInstrumentItem> ELECTRIC_BASS = guitar(InstrumentKind.ELECTRIC_BASS);
+    public static final RegistryObject<HandheldInstrumentItem> ACOUSTIC_GUITAR = guitar(InstrumentKind.ACOUSTIC_GUITAR);
+
+    private static RegistryObject<HandheldInstrumentItem> guitar(InstrumentKind kind) {
+        return OrchestraRegistries.ITEMS.register(kind.id(), () -> new HandheldInstrumentItem(kind, new Item.Properties().stacksTo(1)));
+    }
+
+    public static final RegistryObject<BandInstrumentBlock> ELECTRONIC_KEYBOARD = stage(InstrumentKind.ELECTRONIC_KEYBOARD);
+    public static final RegistryObject<BandInstrumentBlock> DRUM_KIT = stage(InstrumentKind.DRUM_KIT);
+
+    private static RegistryObject<BandInstrumentBlock> stage(InstrumentKind kind) {
+        RegistryObject<BandInstrumentBlock> block = OrchestraRegistries.BLOCKS.register(kind.id(), () -> {
+            var p = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2).sound(SoundType.METAL)
+                .noOcclusion().pushReaction(PushReaction.BLOCK);
+            return kind == InstrumentKind.DRUM_KIT ? new BandInstrumentBlock.Drums(p) : new BandInstrumentBlock.Keyboard(p);
+        });
+        blockItem(kind.id(), block);
+        return block;
+    }
+
     /** 第五批：和乐器（手持）——篠笛、神乐铃、尺八（docs/JAPANESE_INSTRUMENTS.md）。 */
     public static final RegistryObject<HandheldInstrumentItem> SHINOBUE = OrchestraRegistries.ITEMS.register("shinobue",
         () -> new HandheldInstrumentItem(InstrumentKind.SHINOBUE, new Item.Properties().stacksTo(1)));
@@ -215,7 +237,8 @@ public final class Instruments {
             CELLO.get(), DOUBLE_BASS.get(), TIMPANI.get(), Benches.BENCH.get(), Benches.DUET.get(),
             Benches.NOCTURNE.get(), Benches.NOCTURNE_DUET.get(), Benches.AUTUMN.get(), Benches.AUTUMN_DUET.get(),
             Benches.TIDE.get(), Benches.TIDE_DUET.get(),
-            BASS_DRUM.get(), SNARE_DRUM.get(), SUSPENDED_CYMBAL.get(), TRIANGLE.get()).build(null));
+            BASS_DRUM.get(), SNARE_DRUM.get(), SUSPENDED_CYMBAL.get(), TRIANGLE.get(),
+            ELECTRONIC_KEYBOARD.get(), DRUM_KIT.get(), Benches.PEDALBOARD.get()).build(null));
 
     public static final RegistryObject<RecipeSerializer<RollCopyRecipe>> ROLL_COPY =
         RECIPES.register("music_roll_copy", () -> RollCopyRecipe.SERIALIZER);

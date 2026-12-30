@@ -31,7 +31,7 @@ public record HeldModel(ItemStack stack, ResourceLocation model) {
     /** 要单独加载的模型（models/item/ 下）：手持乐器拿在手上演奏的样子、琴弓、各种琴槌。 */
     static final List<String> MODELS = List.of(
         "hexen_violin_held", "hexen_viola_held", "hexen_flute_held", "hexen_oboe_held", "hexen_bassoon_held", "hexen_trumpet_held",
-        "shinobue_held", "kagura_suzu_held", "shakuhachi_held", "hexen_violin_bow",
+        "shinobue_held", "kagura_suzu_held", "shakuhachi_held", "electric_guitar_held", "electric_bass_held", "acoustic_guitar_held", "hexen_violin_bow",
         "hexen_glockenspiel_mallet_held", "hexen_chime_hammer_held", "hexen_timpani_mallet_held", "hexen_bass_drum_beater_held",
         "hexen_snare_stick_held", "hexen_cymbal_mallet_held", "hexen_triangle_beater_held");
 

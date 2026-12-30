@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,effect=0": {
+      "model": "starbloom_orchestra:block/pedalboard"
+    },
+    "facing=east,effect=0": {
+      "model": "starbloom_orchestra:block/pedalboard",
+      "y": 90
+    },
+    "facing=south,effect=0": {
+      "model": "starbloom_orchestra:block/pedalboard",
+      "y": 180
+    },
+    "facing=west,effect=0": {
+      "model": "starbloom_orchestra:block/pedalboard",
+      "y": 270
+    },
+    "facing=north,effect=1": {
+      "model": "starbloom_orchestra:block/pedalboard_1"
+    },
+    "facing=east,effect=1": {
+      "model": "starbloom_orchestra:block/pedalboard_1",
+      "y": 90
+    },
+    "facing=south,effect=1": {
+      "model": "starbloom_orchestra:block/pedalboard_1",
+      "y": 180
+    },
+    "facing=west,effect=1": {
+      "model": "starbloom_orchestra:block/pedalboard_1",
+      "y": 270
+    },
+    "facing=north,effect=2": {
+      "model": "starbloom_orchestra:block/pedalboard_2"
+    },
+    "facing=east,effect=2": {
+      "model": "starbloom_orchestra:block/pedalboard_2",
+      "y": 90
+    },
+    "facing=south,effect=2": {
+      "model": "starbloom_orchestra:block/pedalboard_2",
+      "y": 180
+    },
+    "facing=west,effect=2": {
+      "model": "starbloom_orchestra:block/pedalboard_2",
+      "y": 270
+    },
+    "facing=north,effect=3": {
+      "model": "starbloom_orchestra:block/pedalboard_3"
+    },
+    "facing=east,effect=3": {
+      "model": "starbloom_orchestra:block/pedalboard_3",
+      "y": 90
+    },
+    "facing=south,effect=3": {
+      "model": "starbloom_orchestra:block/pedalboard_3",
+      "y": 180
+    },
+    "facing=west,effect=3": {
+      "model": "starbloom_orchestra:block/pedalboard_3",
+      "y": 270
+    }
+  }
+}

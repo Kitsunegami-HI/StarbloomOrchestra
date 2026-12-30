@@ -161,11 +161,12 @@ public final class MusicianPoses {
         BlockState benchState = level.getBlockState(bench);
         if (!(benchState.getBlock() instanceof StarbloomBenchBlock)) return null;
         BlockPos linked = StarbloomBenchBlock.linked(level, bench, benchState);
+        boolean standing = !seat.shouldRiderSit();
         if (linked == null) {
             if (!(entity.getMainHandItem().getItem() instanceof HandheldInstrumentItem item)) return null;
             boolean playing = VoiceBank.recentlyPlayed(bench) || MusicClient.recentlyPlayed(entity.getId())
                 || VoiceBank.holding(MusicClient.heldKey(entity.getId()));
-            return new Musician(Mode.HANDHELD, item.kind(), playing ? 1 : 0, null, null, feet(benchState, false), false, SEAT,
+            return new Musician(Mode.HANDHELD, item.kind(), playing ? 1 : 0, null, null, feet(benchState, false), standing, standing ? 0 : SEAT,
                 (float) (StarbloomBenchBlock.FEET.z - StarbloomBenchBlock.FRONT_EDGE));
         }
         BlockState mainState = level.getBlockState(linked);
@@ -173,6 +174,8 @@ public final class MusicianPoses {
         InstrumentKind kind = block.kind(mainState);
         if (kind == null) return null;
         Vector3f feet = feet(benchState, true);
+        if (kind.guitar()) return new Musician(Mode.HANDHELD, kind, VoiceBank.recentlyPlayed(linked) ? 1 : 0,
+            null, null, feet, standing, standing ? 0 : SEAT, 3);
         if (kind == InstrumentKind.TIMPANI) return StationPoses.timpani(level, bench, feet);
         Hands hands = hands(entity.getId(), kind, VoiceBank.notesAt(linked), SPLIT);
         Direction facing = benchState.getValue(StarbloomBenchBlock.FACING);
@@ -233,6 +236,7 @@ public final class MusicianPoses {
         return switch (kind) {
             case HARPSICHORD -> 12.2f;
             case CELESTA -> 11.2f;
+            case ELECTRONIC_KEYBOARD -> 14.5f;
             case PIPE_ORGAN -> 14.8f;
             default -> 13f;
         };
@@ -256,7 +260,7 @@ public final class MusicianPoses {
     }
 
     /** 键盘：手搭在琴键靠外的一段上（离琴凳前沿 1.2 像素），左右按音高，弹下时往下按。手伸得到的范围以内。 */
-    private static Vector3f[] keys(InstrumentKind kind, Hands h, float[] span, Vector3f feet) {
+    static Vector3f[] keys(InstrumentKind kind, Hands h, float[] span, Vector3f feet) {
         float y = keyTop(kind) + 1.0f;
         float xl = Math.max(feet.x - 12, Math.min(feet.x + 12, span[0] + h.low * (span[1] - span[0])));
         float xr = Math.max(feet.x - 12, Math.min(feet.x + 12, span[0] + h.high * (span[1] - span[0])));
@@ -378,7 +382,7 @@ public final class MusicianPoses {
         if (m == null) return;
         boolean leftHanded = entity.getMainArm() == HumanoidArm.LEFT;
         if (m.mode() == Mode.HANDHELD) {
-            HeldRig.Place place = HeldRig.place(m.kind(), model, false, true, leftHanded, d.ageInTicks, m.move());
+            HeldRig.Place place = HeldRig.place(m.kind(), model, false, true, leftHanded, d.ageInTicks, m.move(), entity);
             HandheldPoses.reach(leftHanded ? model.leftArm : model.rightArm, place.mainHand(), 0, 0, leftHanded ? 1 : -1);
             HandheldPoses.reach(leftHanded ? model.rightArm : model.leftArm, place.offHand(), 0, 0, leftHanded ? -1 : 1);
         } else if (m.mode() == Mode.BOWED) {
@@ -406,6 +410,13 @@ public final class MusicianPoses {
                 model.leftLeg.xRot = -0.8f;
                 model.rightLeg.yRot = 0.12f;
                 model.leftLeg.yRot = -0.12f;
+                if (m.kind() == InstrumentKind.DRUM_KIT && entity.getVehicle() instanceof dev.starbloom.orchestra.music.InstrumentSeat seat) {
+                    for (int[] n : VoiceBank.notesAt(seat.instrument())) {
+                        float push = Math.max(0, 1 - n[1] / 145f);
+                        if (n[0] == 35 || n[0] == 36) model.rightLeg.xRot = -0.8f + 0.18f * push;
+                        if (n[0] == 44) model.leftLeg.xRot = -0.8f + 0.18f * push;
+                    }
+                }
             }
             model.rightLeg.zRot = 0;
             model.leftLeg.zRot = 0;
@@ -414,7 +425,7 @@ public final class MusicianPoses {
             HandheldPoses.reach(model.rightArm, benchToModel(m.right(), m.feet()), 0, 0, -1);
             // 原版的腿没有膝盖：坐在乐器前时往前下方斜伸（原版骑乘那样平伸会插进琴身）；竖琴的底座离琴凳前沿只有 3 像素，
             // 腿再往下垂一些，脚落在底座后面的踏板那里（斜伸 0.8 会从琴身里穿过去）
-            float legs = m.mode() == Mode.HARP ? -0.5f : -0.8f;
+            float legs = m.standing() ? 0 : m.mode() == Mode.HARP ? -0.5f : -0.8f;
             model.rightLeg.xRot = legs;
             model.leftLeg.xRot = legs;
             model.rightLeg.yRot = 0.12f;
@@ -486,7 +497,7 @@ public final class MusicianPoses {
             return;
         }
         HeldRig.Place place = held.kind().seated() ? HeldRig.seated(held.kind(), model, ageInTicks, held.move())
-            : HeldRig.place(held.kind(), model, model.crouching, false, entity.getMainArm() == HumanoidArm.LEFT, ageInTicks, held.move());
+            : HeldRig.place(held.kind(), model, model.crouching, false, entity.getMainArm() == HumanoidArm.LEFT, ageInTicks, held.move(), entity);
         if (held.instrument() != null && place.instrument() != null) HandheldPoses.drawOn(pose, buffers, light, model, place.instrument(), held.instrument());
         if (held.bow() != null && place.bow() != null) HandheldPoses.drawOn(pose, buffers, light, model, place.bow(), held.bow());
     }

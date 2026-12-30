@@ -3,6 +3,11 @@ package dev.starbloom.orchestra.client.music;
 import dev.starbloom.orchestra.ClientConfig;
 import dev.starbloom.orchestra.music.InstrumentBlockEntity;
 import dev.starbloom.orchestra.music.InstrumentKind;
+import dev.starbloom.orchestra.music.BenchSeat;
+import dev.starbloom.orchestra.music.InstrumentBlock;
+import dev.starbloom.orchestra.music.MusicStandBlock;
+import dev.starbloom.orchestra.music.PedalboardBlock;
+import dev.starbloom.orchestra.music.StarbloomBenchBlock;
 import dev.starbloom.orchestra.music.SampleMap;
 import dev.starbloom.orchestra.music.organ.OrganSynth;
 import java.util.ArrayList;
@@ -122,6 +127,8 @@ public final class VoiceBank {
         private float fade = 0.45f;
         private final float target;
         private final int attackTicks;
+        private final float basePitch;
+        int effect;
         private int age;
         boolean finished;
         /** 跟着走的实体（拿在手上的乐器），-1 表示固定在原处。 */
@@ -130,6 +137,7 @@ public final class VoiceBank {
         NoteSound(SoundEvent event, float pitch, float volume, Vec3 at, int attackTicks, boolean loop) {
             super(event, SoundSource.RECORDS, SoundInstance.createUnseededRandom());
             this.pitch = pitch;
+            this.basePitch = pitch;
             this.target = volume;
             this.attackTicks = attackTicks;
             this.volume = attackTicks > 0 ? volume / (attackTicks + 1) : volume;
@@ -162,6 +170,12 @@ public final class VoiceBank {
                     this.y = e.getY() + e.getBbHeight() * 0.8;
                     this.z = e.getZ();
                 }
+            }
+            // 每刻按原音量、原音高求值，避免反复相乘导致衰减或跑调。松键后沿用已有的淡出。
+            if (!releasing && effect != 0) {
+                double phase = age * 2 * Math.PI / 5;
+                if (effect == 1) volume = target * (0.72f + 0.28f * (float) Math.cos(phase));
+                if (effect == 3) pitch = basePitch * (1 + 0.009f * (float) Math.sin(phase));
             }
             if (releasing) {
                 volume *= fade;
@@ -330,8 +344,11 @@ public final class VoiceBank {
             if (zone == null) return;
             // 手持乐器跟着人走，可闻距离按转发范围；方块乐器按采样表
             int range = kind.handheld() ? Math.min(48, kind.broadcastRange() - 8) : map.range();
-            DirectSound note = new DirectSound(SampleMaps.sound(zone.file()), zone.ratio(pitch), Math.min(1f, zone.volume(vel) * gain), at, range, 0, zone.loops())
+            int effect = kind.guitar() ? pedalEffect(pos, s.follow) : 0;
+            DirectSound note = new DirectSound(SampleMaps.sound(zone.file()), zone.ratio(pitch), Math.min(1f, zone.volume(vel) * gain),
+                    at, range, effect == 2 ? 6 : 0, zone.loops())
                 .subtitle("subtitles.starbloom_orchestra.instrument." + kind.id());
+            note.effect = effect;
             note.follow = s.follow;
             sound = note;
         }
@@ -339,6 +356,25 @@ public final class VoiceBank {
         Voice voice = new Voice(sound, input, pitch, part, System.nanoTime(), gen, false, zone, vel);
         voice.gain = gain;
         s.voices.add(voice);
+    }
+
+    /** 手持跟随乐手，纸带跟随踏板或与之关联的谱架。旁观者也从已同步的方块状态读取。 */
+    static int pedalEffect(BlockPos source, int follow) {
+        var level = Minecraft.getInstance().level;
+        if (level == null) return 0;
+        BlockPos pos = source;
+        if (follow >= 0) {
+            var entity = level.getEntity(follow);
+            if (entity == null || !(entity.getVehicle() instanceof BenchSeat seat)) return 0;
+            pos = seat.bench();
+        }
+        var state = level.getBlockState(pos);
+        if (state.getBlock() instanceof MusicStandBlock) {
+            pos = pos.relative(state.getValue(InstrumentBlock.FACING));
+            if (!source.equals(StarbloomBenchBlock.linked(level, pos))) return 0;
+            state = level.getBlockState(pos);
+        }
+        return state.getBlock() instanceof PedalboardBlock ? state.getValue(PedalboardBlock.EFFECT) : 0;
     }
 
     /** 管风琴松键后每刻音量乘的倍数：约 0.2 秒降到 −40 dB（真管子停得快，余下的交给尾音）。 */
@@ -509,10 +545,15 @@ public final class VoiceBank {
      * 坐在琴凳上的键盘手、竖琴手按它摆手（{@link MusicianPoses}）。
      */
     static List<int[]> notesAt(BlockPos pos) {
+        return notesAt(pos, -1);
+    }
+
+    /** 持琴乐手的独奏和工位纸带共用手位。没有工位时只读跟随该实体的音。 */
+    static List<int[]> notesAt(@Nullable BlockPos pos, int entity) {
         List<int[]> out = new ArrayList<>();
         long now = System.nanoTime();
         for (Source s : SOURCES.values()) {
-            if (!s.pos.equals(pos)) continue;
+            if (s.follow >= 0 ? s.follow != entity : !s.pos.equals(pos)) continue;
             for (Voice v : s.voices) {
                 if (v.tail || !v.alive()) continue;
                 long age = (now - v.started) / 1_000_000L;

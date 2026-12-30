@@ -16,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * 大提琴、低音提琴后面的位置：看不见的座位，演奏者骑在上面（大提琴坐在琴后的凳子上，低音提琴站在琴后）。
- * 身体一直朝着乐器，头能左右转 75°；没人坐了、乐器被拆了就消失。不存盘：重进存档时演奏者是站着的。
+ * 身体一直朝着乐器，头能左右转 75°；没人坐了、乐器被拆了就消失。生物与工位一同存盘，玩家退出后重新入位。
  */
 public final class InstrumentSeat extends Entity {
     private static final EntityDataAccessor<BlockPos> INSTRUMENT = SynchedEntityData.defineId(InstrumentSeat.class, EntityDataSerializers.BLOCK_POS);
@@ -33,6 +33,11 @@ public final class InstrumentSeat extends Entity {
         moveTo(at.x, at.y, at.z, yaw, 0);
     }
 
+    @Override
+    public boolean shouldRiderSit() {
+        return getType() != Instruments.STANDING_POST.get();
+    }
+
     public BlockPos instrument() {
         return entityData.get(INSTRUMENT);
     }
@@ -42,7 +47,13 @@ public final class InstrumentSeat extends Entity {
         var state = level().getBlockState(instrument());
         if (!(state.getBlock() instanceof InstrumentBlock block) || !block.isMain(state)) return null;
         InstrumentKind kind = block.kind(state);
-        return InstrumentPosts.has(kind) ? kind : null;
+        if (!InstrumentPosts.has(kind) || block instanceof StarbloomBenchBlock) return null;
+        if (kind.guitar() || kind == InstrumentKind.ELECTRONIC_KEYBOARD) {
+            for (BlockPos cell : block.cells(state, instrument())) {
+                if (instrument().equals(StarbloomBenchBlock.linked(level(), cell.relative(state.getValue(InstrumentBlock.FACING))))) return null;
+            }
+        }
+        return kind;
     }
 
     @Override

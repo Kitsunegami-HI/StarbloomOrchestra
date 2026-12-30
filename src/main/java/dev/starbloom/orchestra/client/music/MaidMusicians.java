@@ -468,7 +468,7 @@ public final class MaidMusicians {
         Matrix4f bodyFrame = new Matrix4f().translate(head.x, head.y, head.z);
         if (body != null) bodyFrame.rotateZYX(body.zRot, body.yRot, body.xRot);
         Matrix4f headFrame = new Matrix4f().translate(head.x, head.y, head.z).rotateZYX(head.zRot, head.yRot, head.xRot);
-        return HeldRig.place(m.kind(), bodyFrame, headFrame, maid.getMainArm() == HumanoidArm.LEFT, d.ageInTicks, m.move());
+        return HeldRig.place(m.kind(), bodyFrame, headFrame, maid.getMainArm() == HumanoidArm.LEFT, d.ageInTicks, m.move(), maid);
     }
 
     /** 大提琴、低音提琴：肩的位置换到方块像素，琴弓和两只手的位置同玩家（{@link HeldRig#seatedBlock}）。 */
@@ -719,6 +719,9 @@ public final class MaidMusicians {
                 new Vector3f(FORWARD).negate(), 0.9f, true);
             // 篠笛：同长笛，短一些
             case SHINOBUE -> body = span(mouth, a.right(), new Vector3f(3.4f, 8, 8), new Vector3f(11.1f, 8, 8), new Vector3f(0, 1, 0), UP, 0.62f, true);
+            // 两手挂点分别对准琴桥与琴颈。
+            case ELECTRIC_GUITAR, ELECTRIC_BASS, ACOUSTIC_GUITAR -> body = span(a.right(), a.left(),
+                new Vector3f(8, 6.6f, 5.4f), new Vector3f(8, 16, 6.7f), new Vector3f(0, 0, -1), FORWARD, 0.79f, true);
             // 尺八：同双簧管竖着吹，歌口在嘴边
             case SHAKUHACHI -> body = span(mouth, a.right(), new Vector3f(8, 15.6f, 8), new Vector3f(8, 4.6f, 8), new Vector3f(0, 0, 1),
                 new Vector3f(FORWARD).negate(), 0.72f, true);
