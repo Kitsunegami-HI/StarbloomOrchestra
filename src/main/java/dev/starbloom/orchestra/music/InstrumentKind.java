@@ -61,7 +61,13 @@ public enum InstrumentKind {
      */
     KAGURA_SUZU("kagura_suzu", "kagura_suzu", new int[]{83, 84}, 40, true),
     /** 尺八（手持，竖吹，一尺八寸管）：D4–E6，竹管、带气声的长音。只有合成的一层（参照的采样不能再分发）。 */
-    SHAKUHACHI("shakuhachi", "shakuhachi", 62, 88, 40, true, true, false);
+    SHAKUHACHI("shakuhachi", "shakuhachi", 62, 88, 40, true, true, false),
+    // 现代乐队。序号通过网络传输，只追加。吉他和贝斯按弦自然衰减。
+    ELECTRIC_GUITAR("electric_guitar", "electric_guitar", 40, 88, 48, true, true, false),
+    ELECTRIC_BASS("electric_bass", "electric_bass", 28, 67, 48, true, true, false),
+    ACOUSTIC_GUITAR("acoustic_guitar", "acoustic_guitar", 40, 84, 40, true, true, false),
+    ELECTRONIC_KEYBOARD("electronic_keyboard", "electronic_keyboard", 36, 96, 48, true, true, true),
+    DRUM_KIT("drum_kit", "drum_kit", new int[]{35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 55, 57, 59}, 64);
 
     /** 神乐铃的两个键：一振、连摇。 */
     public static final int SUZU_SHAKE = 83, SUZU_ROLL = 84;
@@ -118,14 +124,19 @@ public enum InstrumentKind {
     public String blockId() { return blockId; }
     /** 按得重响不响：大键琴和管风琴不分力度。 */
     public boolean velocitySensitive() { return velocitySensitive; }
-    /** 延音踏板对它有没有用：钢琴、钢片琴有；其余乐器收到踏板事件时不理会。 */
+    /** 延音踏板对它有没有用：钢琴、电子琴、钢片琴有；其余乐器收到踏板事件时不理会。 */
     public boolean usesPedal() { return usesPedal; }
     /** 声音由客户端现场合成（只有管风琴），没有采样表。 */
     public boolean synthesized() { return this == PIPE_ORGAN; }
     /** 拿在手上演奏的乐器（物品），也能放在乐谱架上。 */
     public boolean handheld() {
         return this == VIOLIN || this == FLUTE || this == TRUMPET || this == VIOLA || this == OBOE || this == BASSOON
-            || this == SHINOBUE || this == KAGURA_SUZU || this == SHAKUHACHI;
+            || this == SHINOBUE || this == KAGURA_SUZU || this == SHAKUHACHI || guitar();
+    }
+
+    /** 有背带的拨弦乐器共用手位与谱架站位。 */
+    public boolean guitar() {
+        return this == ELECTRIC_GUITAR || this == ELECTRIC_BASS || this == ACOUSTIC_GUITAR;
     }
     /** 坐在乐器后面的凳子上演奏的方块乐器（大提琴、低音提琴）：长音循环，有坐姿和琴弓。 */
     public boolean seated() { return this == CELLO || this == DOUBLE_BASS; }
@@ -135,7 +146,7 @@ public enum InstrumentKind {
     /** 按住这个音（键）会一直响（采样有循环点）：弓弦、管乐的每个音，神乐铃的连摇。 */
     public boolean sustains(int pitch) {
         if (keys != null) return this == KAGURA_SUZU && pitch == SUZU_ROLL;
-        return handheld() || seated();
+        return (handheld() && !guitar()) || seated();
     }
 
     /** 这件乐器的键（无音高打击乐），有音高的乐器返回空数组。 */
@@ -153,7 +164,7 @@ public enum InstrumentKind {
         return part.drums() == unpitched();
     }
 
-    /** GM 鼓键归哪件打击乐；没有对应的乐器（通通鼓、牛铃……）为 null。 */
+    /** GM 鼓键归哪件打击乐；没有对应的乐器（牛铃等）为 null。 */
     public static @org.jetbrains.annotations.Nullable InstrumentKind ofDrumKey(int key) {
         for (InstrumentKind k : values()) if (k.keys != null && k.sounds(key)) return k;
         return null;

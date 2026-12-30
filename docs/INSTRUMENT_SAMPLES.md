@@ -1,17 +1,40 @@
 # 乐器采样
 
 魔女之森的乐器（钢琴、竖琴、钟琴、钢片琴、管钟、大键琴、小提琴、中提琴、大提琴、低音提琴、长笛、双簧管、巴松管、小号、定音鼓、
-大鼓、小军鼓、吊镲、三角铁）和和乐器（篠笛、神乐铃、尺八，[和乐器](JAPANESE_INSTRUMENTS.md)）有两层音源：
+大鼓、小军鼓、吊镲、三角铁）和和乐器（篠笛、神乐铃、尺八，[和乐器](JAPANESE_INSTRUMENTS.md)）以及现代乐队的五件乐器，按两层组织音源。
 
-- **模组本体：合成音源。** `tools/instrument_samples.py` 为每件采样乐器合成一套采样（全部 22 件共 4.1 MB），
+- **模组本体：合成音源。** `tools/instrument_samples.py` 为每件采样乐器合成一套采样（全部 27 件共约 5.6 MB），
   写在 `src/main/resources/assets/starbloom_orchestra/` 的 `sounds/instrument/<乐器>/` 和采样表 `instruments/<乐器>.json`
   （`"quality": "synth"`）。不装资源包也能弹。
 - **「音乐厅音源」资源包：录音。** `tools/instrument_sources.py` 把公开采样库的录音做成同样格式的采样和采样表
   （`"quality": "recorded"`），放在仓库的 `resourcepacks/concert_hall/`，单独发布（`./gradlew concertHallPack`
-  打成 `build/libs/<mod_id>-concert_hall-<版本>.zip`，约 25 MB）。装上并启用后，除钢片琴外的 20 件乐器都换成录音；不装不影响。
+  打成 `build/libs/<mod_id>-concert_hall-<版本>.zip`，约 36 MB）。装上并启用后，有 25 件乐器换成录音；不装不影响。
 
-模组 jar 因此不随乐器变多而变大：录音全在资源包里，本体每件乐器只多 0.1–0.6 MB 的合成音。
-管风琴不在这里，它在客户端按音栓现场合成（[管风琴](PIPE_ORGAN.md)）；钢片琴两个库都没有，只有合成的一层。
+录音全在资源包里，本体每件乐器只多 0.1–0.6 MB 的合成音。
+管风琴不在这里，它在客户端按音栓现场合成（[管风琴](PIPE_ORGAN.md)）；钢片琴和尺八沿用合成音。
+
+## 现代乐队
+
+本体共 90 个新采样区。三种拨弦用带非谐性的分音、两种偏振和拨弦点滤波，电琴另加拾音器位置滤波和软限幅，木琴身用共鸣峰。电子琴用衰减的调频指数，套鼓的底鼓和通鼓按膜振动合成。单音生成过程不读取 MIDI。
+
+| 乐器 | 音域 / 鼓键 | 合成区数 | 音乐厅音源 |
+|---|---|---:|---|
+| 电吉他 | E2–E6 | 17 | Black And Green Guitars 绿色 Gretsch Anniversary，24 个音 × 三层拨弦 |
+| 电贝斯 | E1–G4 | 14 | Black And Blue Basses 的 Darkblack 五弦空心贝斯，19 个音 × 四层指弹 |
+| 木吉他 | E2–C6 | 16 | Shinyguitar 拱面吉他，16 个音 × 四层，仅麦克风轨 |
+| 电子琴 | C2–C7 | 21 | VCSL TX81Z FM Piano，16 个音各三层力度 |
+| 架子鼓 | 22 个 GM 鼓键 | 22 | VCSL Tom 1 / Tom 2 的鼓棒敲击分三档调音，另引用包内已有的底鼓、军鼓和镲片，合计 66 区 |
+
+三件拨弦共 212 个录音区，每个区只放一次独立演奏，按实测音高校准，不做持续循环。电吉他的力度分界为 42、85，电贝斯与木吉他的分界为 32、64、96。
+电贝斯 G♯1 的强奏取第 4 遍，其余取第 1 遍。贝斯和木吉他的最强层在强拨的瞬时峰值附近平滑降低增益，再量响度匹配各层，避免换到强奏时音量下降。
+
+重做这批音源时按本文件的环境准备 FFmpeg，录音转换需带 soxr。指定 `--only drum_kit` 重做音乐厅音源时，需要包里已有 `bass_drum`、`snare_drum`、`suspended_cymbal` 三张表，完整生成时按顺序处理。
+
+```text
+python tools/instrument_samples.py --ffmpeg <ffmpeg> --only electric_guitar electric_bass acoustic_guitar electronic_keyboard drum_kit
+python tools/instrument_sources.py --cache <cache> --ffmpeg <ffmpeg> --only electric_guitar electric_bass acoustic_guitar electronic_keyboard drum_kit
+python tools/instrument_audit.py --ffmpeg <ffmpeg> --only electric_guitar electric_bass acoustic_guitar electronic_keyboard drum_kit
+```
 
 ## 1. 两层怎么叠
 
@@ -32,7 +55,10 @@
 |---|---|---|---|
 | [Salamander Grand Piano V3](https://github.com/sfzinstruments/SalamanderGrandPiano)（Alexander Holm；SFZ / FLAC 版 kinwie；重新调律 Markus Fiedler），提交 `3382bf94` | 钢琴 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | **署名**、附协议链接、说明做了修改。资源包根目录有 `NOTICE.txt`，源码里有 `CREDITS.md`。sfzinstruments 另请求注明「取自这个 SFZ 版本」，也写了 |
 | [VS Chamber Orchestra: Community Edition](https://github.com/sgossner/VSCO-2-CE)（Versilian Studios），提交 `44030090` | 小提琴、中提琴、大提琴、低音提琴、长笛、双簧管、巴松管、小号、定音鼓 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 无（公有领域）；仍在 NOTICE 和 CREDITS 里致谢 |
-| [Versilian Community Sample Library](https://github.com/sgossner/VCSL)（Versilian Studios 及贡献者），提交 `c1ea7bcc` | 竖琴、钟琴、管钟、大键琴 | CC0 1.0 | 同上 |
+| [Versilian Community Sample Library](https://github.com/sgossner/VCSL)（Versilian Studios 及贡献者），提交 `c1ea7bcc` | 竖琴、钟琴、管钟、大键琴、打击乐、电子琴、架子鼓 | CC0 1.0 | 同上 |
+| [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars/tree/b3b3249d37dc977a1a297bd2dc053e6d9b6b805c)（Karoryfer），提交 `b3b3249d` | 电吉他 | CC0 1.0 | 同上 |
+| [Black And Blue Basses](https://github.com/sfzinstruments/karoryfer.black-and-blue-basses/tree/6e7d674cdb41be7a54dbccb15472401ad01099b9)（Karoryfer），提交 `6e7d674c` | 电贝斯 | CC0 1.0 | 同上 |
+| [Shinyguitar](https://github.com/sfzinstruments/karoryfer.shinyguitar/tree/57243cca85277dbcc120ce17c6178032f93c80f3)（Karoryfer），提交 `57243cca` | 木吉他 | CC0 1.0 | 同上 |
 | [Otowabi Shinobue](https://github.com/fumikomidori/OtowabiShinobue)（fumikomidori），提交 `26a14964` | 篠笛 | MIT | 附上版权声明与许可声明（`NOTICE.txt` 里有全文）。采样是 Kontakt 的 NCW 格式，`tools/ncw.py` 解码 |
 | [Otowabi Kagurasuzu](https://github.com/fumikomidori/OtowabiKagurasuzu)（fumikomidori），提交 `db1d22e5` | 神乐铃 | MIT | 同上 |
 
@@ -43,6 +69,9 @@ VCSL 是 VSCO 2 CE 的扩展版，收了 VSCO 2 CE 的大部分采样（有的�
 
 | 乐器 | 采样（库里的文件夹） | 音与力度层 | 说明 |
 |---|---|---|---|
+| 电吉他 | Karoryfer `Samples/green/ord` | E2–D6 每两个半音 × p / mf / f | 文件名高一个八度。最高两键从 D6 移调 |
+| 电贝斯 | Karoryfer `Samples/darkblack/reg` | E1–E4 每两个半音 × p / mp / mf / f | 文件名高一个八度。最高三键从 E4 移调 |
+| 木吉他 | Karoryfer `Samples/acoustic` | E2 和 F♯2–C6 每三个半音 × vl1–vl4 | 不混入磁拾音器信号 |
 | 星辰花三角钢琴 | Salamander `Samples/` | A0–C8 每隔小三度 30 个音 × 16 层力度里的 5 层（第 2、6、10、13、16 层，对应力度 1–36、37–56、57–80、81–104、105–127） | Yamaha C5。音准用 Markus Fiedler 的重新调律值（`Data/tune_ret.txt`）。没有用松键的琴槌声、踏板声、弦共鸣 |
 | 灵猫竖琴 | VCSL `Concert Harp` | E1–F7 每隔三度 23 个音 × mf / f 两层（个别音只有 mp、p，就用它们） | 测出整体偏低约 20 音分，按测量值校正 |
 | 钟琴 | VCSL `Glockenspiel` | G4–C7（文件名）× 弱 / 中 / 强三层 | **文件名比实际发声低一个八度**，实际 G5–C8，正好是钟琴的音域 |
@@ -64,7 +93,7 @@ VCSL 是 VSCO 2 CE 的扩展版，收了 VSCO 2 CE 的大部分采样（有的�
 | 篠笛（手持） | Otowabi Shinobue `OtowabiShinobue Samples/*.ncw` | A4–F7 17 个音（C 大调为主），一层 | 文件名就是 MIDI 音号；最高的 F7 比别的音响十几 dB，音区起伏只留三成（`shape` 0.3）；加了循环点 |
 | 神乐铃（手持） | Otowabi Kagurasuzu `suzu_one_01–05`、`suzu_long_01–03` | 83 一振 5 层；84 连摇 3 层 | 无音高；最轻的 `suzu_one_06` 不用；连摇按响度找循环点（`find_shake_loop`），会止音：一振松手 1.5 秒、连摇 0.3 秒 |
 
-各库文件名的八度写法不一样（有的把中央 C 写成 C3），八度以库自带的 SFZ 为准；每个采样再量一遍音高：按谐波定出它实际在
+各库文件名的八度写法不一样（有的把中央 C 写成 C3），八度参考库自带的 SFZ，并检查乐器是否移调（例如 Darkblack 的 E2 键实音为 E1）；每个采样再量一遍音高：按谐波定出它实际在
 哪个八度、差多少音分，和预期不符时报出来，只取测出的音分。
 
 ## 4. 合成的一层（模组本体）
@@ -176,6 +205,5 @@ uv run --no-project --with numpy --with scipy python tools/instrument_audit.py -
   每个采样的实际音高与表里记的差多少音分（持续音在循环段里量，揉弦不带偏；八度由合成的频率、库的 SFZ 定，不在这里判）。
   2026-11-11：29 项全部干净，最大 20 音分（小提琴揉弦、钢琴伸张调律）。管钟、定音鼓的分音不谐和，只核对取区。
 - 循环接缝：解码写好的 ogg，绕回处那一步不大于两边 2400 个点里第 99 百分位的一步的 1.16 倍（没有咔嗒声）。
-- 实际客户端：`concert_hall_pack_ui` 把仓库里的资源包装进测试客户端、启用：14 件采样乐器都读到录音、钢片琴仍合成，小提琴演奏条
-  写着「音源：音乐厅录音」；卸下后全部回到合成。`handheld_play_ui` 按住长笛的一个音 7 秒，靠循环点一直响。
+- 实际客户端：`concert_hall_pack_ui` 把仓库里的资源包装进测试客户端、启用后检查 25 件录音乐器与其余合成音源，分别用小提琴、电吉他、电贝斯、木吉他按键发声，卸下后全部回到合成。`handheld_play_ui` 按住长笛的一个音 7 秒，靠循环点一直响。
 - 记录见 `VERIFICATION.md` 的「音乐厅音源资源包与第六轮乐器」一节。

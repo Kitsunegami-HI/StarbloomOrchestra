@@ -31,7 +31,7 @@ LAYERS = {
 }
 INHARMONIC = {"tubular_bells", "timpani"}
 # 无音高的打击乐（InstrumentKind.unpitched()）：「音高」是 GM 鼓键号
-UNPITCHED = {"bass_drum", "snare_drum", "suspended_cymbal", "triangle", "kagura_suzu"}
+UNPITCHED = {"drum_kit", "bass_drum", "snare_drum", "suspended_cymbal", "triangle", "kagura_suzu"}
 
 
 def cents_off(seg: np.ndarray, key: float) -> float | None:

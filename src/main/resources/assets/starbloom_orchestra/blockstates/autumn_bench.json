@@ -3,6 +3,15 @@
     "facing=north,plays=none": {
       "model": "starbloom_orchestra:block/autumn_bench"
     },
+    "facing=north,plays=electric_guitar": {
+      "model": "starbloom_orchestra:block/autumn_bench"
+    },
+    "facing=north,plays=electric_bass": {
+      "model": "starbloom_orchestra:block/autumn_bench"
+    },
+    "facing=north,plays=acoustic_guitar": {
+      "model": "starbloom_orchestra:block/autumn_bench"
+    },
     "facing=north,plays=violin": {
       "model": "starbloom_orchestra:block/autumn_bench"
     },
@@ -31,6 +40,18 @@
       "model": "starbloom_orchestra:block/autumn_bench"
     },
     "facing=east,plays=none": {
+      "model": "starbloom_orchestra:block/autumn_bench",
+      "y": 90
+    },
+    "facing=east,plays=electric_guitar": {
+      "model": "starbloom_orchestra:block/autumn_bench",
+      "y": 90
+    },
+    "facing=east,plays=electric_bass": {
+      "model": "starbloom_orchestra:block/autumn_bench",
+      "y": 90
+    },
+    "facing=east,plays=acoustic_guitar": {
       "model": "starbloom_orchestra:block/autumn_bench",
       "y": 90
     },
@@ -74,6 +95,18 @@
       "model": "starbloom_orchestra:block/autumn_bench",
       "y": 180
     },
+    "facing=south,plays=electric_guitar": {
+      "model": "starbloom_orchestra:block/autumn_bench",
+      "y": 180
+    },
+    "facing=south,plays=electric_bass": {
+      "model": "starbloom_orchestra:block/autumn_bench",
+      "y": 180
+    },
+    "facing=south,plays=acoustic_guitar": {
+      "model": "starbloom_orchestra:block/autumn_bench",
+      "y": 180
+    },
     "facing=south,plays=violin": {
       "model": "starbloom_orchestra:block/autumn_bench",
       "y": 180
@@ -111,6 +144,18 @@
       "y": 180
     },
     "facing=west,plays=none": {
+      "model": "starbloom_orchestra:block/autumn_bench",
+      "y": 270
+    },
+    "facing=west,plays=electric_guitar": {
+      "model": "starbloom_orchestra:block/autumn_bench",
+      "y": 270
+    },
+    "facing=west,plays=electric_bass": {
+      "model": "starbloom_orchestra:block/autumn_bench",
+      "y": 270
+    },
+    "facing=west,plays=acoustic_guitar": {
       "model": "starbloom_orchestra:block/autumn_bench",
       "y": 270
     },

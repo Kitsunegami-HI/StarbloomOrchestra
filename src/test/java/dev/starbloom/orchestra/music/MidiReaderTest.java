@@ -54,7 +54,7 @@ class MidiReaderTest {
             0x83, 0x60, 0x80, 67, 0,      // 再 480 tick（1000 ms）关
             0x00, 0xB0, 64, 0,            // 松开踏板
             0x00, 0xFF, 0x2F, 0x00);
-        // 第 10 通道：36 大鼓、45 通通鼓（没有对应的乐器，照样记下、导入时提一句）
+        // 第 10 通道：36 大鼓、45 通鼓（架子鼓能演奏）
         byte[] drums = bytes(0x00, 0x99, 36, 100, 0x60, 0x89, 36, 0, 0x00, 0x99, 45, 90, 0x60, 0x89, 45, 0, 0x00, 0xFF, 0x2F, 0x00);
         MidiReader.Result r = MidiReader.read(midi(1, 480, conductor, piano, drums), "测试");
         MusicRoll roll = r.roll();
@@ -82,7 +82,7 @@ class MidiReaderTest {
         assertEquals(MusicRoll.PEDAL_DOWN, pedals.get(0).type());
         assertEquals(500, pedals.get(0).timeMs());
         assertEquals(2000, pedals.get(1).timeMs());
-        assertTrue(r.notes().stream().anyMatch(s -> s.contains("打击乐") && s.contains("1 个音")), "the tom has no instrument: " + r.notes());
+        assertFalse(r.notes().stream().anyMatch(s -> s.contains("打击乐") && s.contains("1 个音")), "tom plays on the kit: " + r.notes());
         assertFalse(r.truncated());
         // 能编码，且限制之内
         MusicRoll.decode(roll.encode());

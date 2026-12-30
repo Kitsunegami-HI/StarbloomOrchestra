@@ -33,6 +33,7 @@ public final class OrchestraTabs {
             "hexen_bass_drum", "hexen_snare_drum", "hexen_suspended_cymbal", "hexen_triangle",
             "hexen_music_stand", "hexen_podium", "starbloom_bench", "starbloom_duet_bench",
             "nocturne_bench", "nocturne_duet_bench", "autumn_bench", "autumn_duet_bench", "tide_bench", "tide_duet_bench",
+            "electric_guitar", "electric_bass", "acoustic_guitar", "electronic_keyboard", "drum_kit", "pedalboard",
             "blank_music_roll", "hexen_violin", "hexen_viola", "hexen_flute", "hexen_oboe", "hexen_bassoon", "hexen_trumpet",
             "shinobue", "shakuhachi", "kagura_suzu", "hexen_baton");
 

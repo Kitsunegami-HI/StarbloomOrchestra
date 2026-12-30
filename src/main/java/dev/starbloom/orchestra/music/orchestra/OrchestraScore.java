@@ -89,7 +89,7 @@ public final class OrchestraScore {
         Integer named = OrchestraArranger.programOfName(part.name());
         int program = named != null ? named : part.program();
         InstrumentKind kind = OrchestraArranger.ofProgram(program);
-        return kind == InstrumentKind.GRAND_PIANO || kind == InstrumentKind.HARPSICHORD;
+        return kind == InstrumentKind.GRAND_PIANO || kind == InstrumentKind.HARPSICHORD || kind == InstrumentKind.ELECTRONIC_KEYBOARD;
     }
 
     /** 按时间分组，每组分给旋律、和声、低音（notes 已按时间、音高从高到低排好）。 */

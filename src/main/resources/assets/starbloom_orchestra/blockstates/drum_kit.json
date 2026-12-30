@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "starbloom_orchestra:block/drum_kit"
+    },
+    "facing=north,part=1": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=north,part=2": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=north,part=3": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=north,part=4": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=north,part=5": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=east,part=0": {
+      "model": "starbloom_orchestra:block/drum_kit",
+      "y": 90
+    },
+    "facing=east,part=1": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=east,part=2": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=east,part=3": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=east,part=4": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=east,part=5": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=south,part=0": {
+      "model": "starbloom_orchestra:block/drum_kit",
+      "y": 180
+    },
+    "facing=south,part=1": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=south,part=2": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=south,part=3": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=south,part=4": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=south,part=5": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=west,part=0": {
+      "model": "starbloom_orchestra:block/drum_kit",
+      "y": 270
+    },
+    "facing=west,part=1": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=west,part=2": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=west,part=3": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=west,part=4": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    },
+    "facing=west,part=5": {
+      "model": "starbloom_orchestra:block/drum_kit_part"
+    }
+  }
+}

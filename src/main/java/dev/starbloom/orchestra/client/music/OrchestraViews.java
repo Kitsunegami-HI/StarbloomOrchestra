@@ -385,11 +385,13 @@ public abstract class OrchestraViews implements UIScenario {
         reloading = mc.reloadResourcePacks();
     }
 
-    private static boolean allRecorded() {
+    private static boolean packLayersMatch() {
+        Path tables = packSource().resolve("assets/starbloom_orchestra/instruments");
         for (InstrumentKind kind : InstrumentKind.values()) {
-            if (kind.synthesized() || kind == InstrumentKind.CELESTA) continue;
+            if (kind.synthesized()) continue;
             var map = SampleMaps.get(kind);
-            if (map == null || !map.recorded()) return false;
+            // 未收录的乐器应继续使用本体合成音；逐件检查，避免误把新乐器静音。
+            if (map == null || map.recorded() != Files.isRegularFile(tables.resolve(kind.id() + ".json"))) return false;
         }
         return true;
     }
@@ -417,26 +419,18 @@ public abstract class OrchestraViews implements UIScenario {
                     select(true);
                 })
                 .waitUntil("the pack is loaded", ctx -> reloading.isDone() && Minecraft.getInstance().getOverlay() == null)
-                .check("with the pack the sampled instruments play recordings", ctx -> allRecorded())
-                .check("the celesta stays synthesized", ctx -> !SampleMaps.get(InstrumentKind.CELESTA).recorded())
-                .server("hold the violin", ctx -> {
-                    ctx.player().getInventory().setItem(0, new ItemStack(Instruments.VIOLIN.get()));
-                    ctx.player().getInventory().selected = 0;
-                })
-                .ticks(5)
-                .step("raise the violin", ctx -> {
-                    var mc = Minecraft.getInstance();
-                    mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
-                })
-                .waitUntil("violin play bar opens", ctx -> Minecraft.getInstance().screen instanceof HandheldScreen)
-                .keyDown('C')
-                .ticks(6)
-                .check("the recorded violin sounds", ctx -> VoiceBank.sounding(MusicClient.heldKey(Minecraft.getInstance().player.getId())) >= 1)
-                .screenshot("concert_hall_pack_violin")
-                .keyUp('C')
-                .step("put the violin away", ctx -> Minecraft.getInstance().setScreen(null))
-                .ticks(4)
-                .step("take the pack off", ctx -> select(false))
+                .check("the pack replaces exactly the instruments it supplies", ctx -> packLayersMatch())
+                .check("all five band instruments use recordings", ctx ->
+                    SampleMaps.get(InstrumentKind.DRUM_KIT).recorded() && SampleMaps.get(InstrumentKind.ELECTRONIC_KEYBOARD).recorded()
+                        && SampleMaps.get(InstrumentKind.ELECTRIC_BASS).recorded()
+                        && SampleMaps.get(InstrumentKind.ELECTRIC_GUITAR).recorded()
+                        && SampleMaps.get(InstrumentKind.ACOUSTIC_GUITAR).recorded())
+                .check("the celesta stays synthesized", ctx -> !SampleMaps.get(InstrumentKind.CELESTA).recorded());
+            b = play(b, "violin", Instruments.VIOLIN.get());
+            b = play(b, "electric_guitar", Instruments.ELECTRIC_GUITAR.get());
+            b = play(b, "electric_bass", Instruments.ELECTRIC_BASS.get());
+            b = play(b, "acoustic_guitar", Instruments.ACOUSTIC_GUITAR.get());
+            b.step("take the pack off", ctx -> select(false))
                 .waitUntil("the pack is unloaded", ctx -> reloading.isDone() && Minecraft.getInstance().getOverlay() == null)
                 .check("back to the synthesized sounds", ctx -> noneRecorded());
             b.teardown("pack off, own eyes", ctx -> {
@@ -444,6 +438,26 @@ public abstract class OrchestraViews implements UIScenario {
                 mc.setScreen(null);
                 if (mc.getResourcePackRepository().getSelectedIds().contains("file/concert_hall")) select(false);
             });
+        }
+
+        private static ScenarioBuilder play(ScenarioBuilder b, String name, Item item) {
+            return b.server("hold the " + name, ctx -> {
+                    ctx.player().getInventory().setItem(0, new ItemStack(item));
+                    ctx.player().getInventory().selected = 0;
+                })
+                .ticks(5)
+                .step("raise the " + name, ctx -> {
+                    var mc = Minecraft.getInstance();
+                    mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
+                })
+                .waitUntil(name + " play bar opens", ctx -> Minecraft.getInstance().screen instanceof HandheldScreen)
+                .keyDown('C')
+                .ticks(6)
+                .check("the recorded " + name + " sounds", ctx -> VoiceBank.sounding(MusicClient.heldKey(Minecraft.getInstance().player.getId())) >= 1)
+                .screenshot("concert_hall_pack_" + name)
+                .keyUp('C')
+                .step("put the " + name + " away", ctx -> Minecraft.getInstance().setScreen(null))
+                .ticks(6);
         }
     }
 }
