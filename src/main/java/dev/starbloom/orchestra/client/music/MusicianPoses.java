@@ -80,6 +80,9 @@ public final class MusicianPoses {
 
     /** 这位坐在琴凳上的人此刻怎么演奏；没坐在琴凳上、手里没有乐器又没关联乐器时为 null（只是坐着）。 */
     public static @Nullable Musician of(LivingEntity entity) {
+        InstrumentKind jam = JamClient.held(entity);
+        if (jam != null) return new Musician(Mode.HANDHELD, jam,
+            VoiceBank.notesAt(null, entity.getId()).isEmpty() ? 0 : 1, null, null, new Vector3f(), true, 0, 0);
         if (entity.getVehicle() instanceof dev.starbloom.orchestra.music.InstrumentSeat post) return StationPoses.post(entity, post);
         if (!(entity.getVehicle() instanceof BenchSeat seat)) return null;
         Level level = entity.level();

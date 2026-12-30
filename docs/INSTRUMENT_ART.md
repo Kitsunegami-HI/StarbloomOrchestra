@@ -137,3 +137,7 @@
 - 几乎所有模型都有完全重叠的面（定音鼓 50 处，`disc()` 三块同高的长方体叠出圆），远处会闪。
 - 全部用拉伸的原版贴图（金块、深色橡木板、方解石、混凝土），没有木纹方向、没有倒角。
 - 物品模型链的显示变换现在由 `ItemModelDisplayTest.itemModelChainsEndInADisplay` 检查（沿 parent 链找 display）。
+
+## 合奏音叉和音乐盒
+
+`tools/instrument_models/jam.py` 采用 APOC 的逐面材质和共用图集方法，每格 16 像素。音叉 12 元素，银叉齿、调音砝码、黑木手柄和黄铜尾锤。掀盖音乐盒两态各 91 元素，胡桃木箱身、盖内星辰花、背面金线、滚筒与独立簧片共用 64×64 图集。播放时摇柄、滚针、锁扣与星心改变，亮度 7。用 `python tools/instrument_models/run.py jam --preview build/jam-preview` 校核模型，完整生成走 `tools/instrument_art.py`。

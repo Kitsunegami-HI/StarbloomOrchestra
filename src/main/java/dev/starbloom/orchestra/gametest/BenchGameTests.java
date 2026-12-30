@@ -62,6 +62,9 @@ public final class BenchGameTests {
 
     public static void register(IEventBus bus) {
         Map<String, Consumer<GameTestHelper>> tests = new LinkedHashMap<>();
+        tests.put("jam_music_box", dev.starbloom.orchestra.music.orchestra.JamGameTests::musicBox);
+        tests.put("jam_invitations", dev.starbloom.orchestra.music.orchestra.JamGameTests::invitations);
+        tests.put("jam_unattended", dev.starbloom.orchestra.music.orchestra.JamGameTests::unattended);
         tests.put("band_stand_and_board", BenchGameTests::bandStand);
         tests.put("band_stage_instruments", BenchGameTests::stage);
         tests.put("bench_links_to_instruments", BenchGameTests::links);

@@ -1,0 +1,5625 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "jam_music_box": "starbloom_orchestra:block/instrument/jam_music_box",
+    "particle": "starbloom_orchestra:block/instrument/particle_walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        1.63,
+        0,
+        2.23
+      ],
+      "to": [
+        3.27,
+        0.98,
+        3.87
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.75,
+            11.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.75,
+            11.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.0,
+            8.5,
+            4.5,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.86,
+        0.09,
+        2.46
+      ],
+      "to": [
+        3.04,
+        1.24,
+        3.64
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            14.5,
+            11.75,
+            14.75,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            14.5,
+            11.75,
+            14.75,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            15.25,
+            11.75,
+            15.5,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            15.25,
+            11.75,
+            15.5,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.63,
+        0,
+        11.08
+      ],
+      "to": [
+        3.27,
+        0.98,
+        12.72
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.75,
+            11.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.75,
+            11.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.0,
+            8.5,
+            5.5,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.86,
+        0.09,
+        11.31
+      ],
+      "to": [
+        3.04,
+        1.24,
+        12.49
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            14.5,
+            11.75,
+            14.75,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            14.5,
+            11.75,
+            14.75,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            15.25,
+            11.75,
+            15.5,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            15.25,
+            11.75,
+            15.5,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.73,
+        0,
+        2.23
+      ],
+      "to": [
+        14.37,
+        0.98,
+        3.87
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.75,
+            11.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.75,
+            11.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.0,
+            8.5,
+            4.5,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.96,
+        0.09,
+        2.46
+      ],
+      "to": [
+        14.14,
+        1.24,
+        3.64
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            14.5,
+            11.75,
+            14.75,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            14.5,
+            11.75,
+            14.75,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            15.25,
+            11.75,
+            15.5,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            15.25,
+            11.75,
+            15.5,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.73,
+        0,
+        11.08
+      ],
+      "to": [
+        14.37,
+        0.98,
+        12.72
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.75,
+            11.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.75,
+            11.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.0,
+            8.5,
+            4.5,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.96,
+        0.09,
+        11.31
+      ],
+      "to": [
+        14.14,
+        1.24,
+        12.49
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            14.5,
+            11.75,
+            14.75,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            14.5,
+            11.75,
+            14.75,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            15.25,
+            11.75,
+            15.5,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            15.25,
+            11.75,
+            15.5,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.06,
+        0.85,
+        1.5
+      ],
+      "to": [
+        14.94,
+        1.45,
+        13.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.75,
+            8.5,
+            14.25,
+            8.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.75,
+            8.5,
+            14.25,
+            8.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.0,
+            9.5,
+            15.0,
+            9.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.0,
+            9.5,
+            15.0,
+            9.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            0.25,
+            3.75,
+            3.25
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            0.25,
+            3.75,
+            3.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.22,
+        1.42,
+        1.68
+      ],
+      "to": [
+        14.78,
+        1.77,
+        13.39
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            9.5,
+            3.75,
+            9.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            9.5,
+            3.75,
+            9.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            10.25,
+            3.25,
+            10.5
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            10.25,
+            3.25,
+            10.5
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.25,
+            0.25,
+            7.75,
+            3.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.41,
+        1.75,
+        1.85
+      ],
+      "to": [
+        14.59,
+        4.86,
+        13.18
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            6.0,
+            6.25,
+            9.25,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            6.0,
+            6.25,
+            9.25,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.75,
+            6.25,
+            12.5,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.75,
+            6.25,
+            12.5,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.19,
+        4.68,
+        1.65
+      ],
+      "to": [
+        14.81,
+        5.17,
+        13.36
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.75,
+            8.5,
+            14.25,
+            8.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.75,
+            8.5,
+            14.25,
+            8.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.0,
+            9.5,
+            15.0,
+            9.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.0,
+            9.5,
+            15.0,
+            9.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.25,
+            0.25,
+            7.75,
+            3.25
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            0.25,
+            3.75,
+            3.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.04,
+        5.15,
+        2.45
+      ],
+      "to": [
+        13.96,
+        5.31,
+        12.57
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            3.75,
+            10.25,
+            6.75,
+            10.5
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.25,
+            10.25,
+            9.75,
+            10.5
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.25,
+            10.25,
+            9.75,
+            10.5
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.0,
+            0.25,
+            15.0,
+            2.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.32,
+        1.76,
+        1.736
+      ],
+      "to": [
+        2.2,
+        4.73,
+        2.62
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.47,
+        1.67,
+        12.64
+      ],
+      "to": [
+        2.05,
+        4.81,
+        13.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.8,
+        1.76,
+        1.736
+      ],
+      "to": [
+        14.68,
+        4.73,
+        2.62
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.95,
+        1.67,
+        12.64
+      ],
+      "to": [
+        14.53,
+        4.81,
+        13.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.0,
+            6.25,
+            13.25,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.61,
+        2.5,
+        1.38
+      ],
+      "to": [
+        9.39,
+        4.95,
+        1.91
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.75,
+            8.5,
+            3.5,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.75,
+            8.5,
+            3.5,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            8.5,
+            7.25,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            8.5,
+            7.25,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.75,
+            11.75,
+            6.5,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.75,
+            11.75,
+            6.5,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.38,
+        2.97,
+        1.15
+      ],
+      "to": [
+        8.62,
+        4.14,
+        1.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.25,
+            12.5,
+            12.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.25,
+            12.5,
+            12.5,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.25,
+            12.5,
+            12.5,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.45,
+        3.22,
+        1.63
+      ],
+      "to": [
+        5.35,
+        3.48,
+        1.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.75,
+            11.75,
+            6.5,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.75,
+            11.75,
+            6.5,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.75,
+            11.75,
+            6.5,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.65,
+        3.22,
+        1.63
+      ],
+      "to": [
+        13.55,
+        3.48,
+        1.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.75,
+            11.75,
+            6.5,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.75,
+            11.75,
+            6.5,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.75,
+            11.75,
+            6.5,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.276,
+        5.05,
+        12.36
+      ],
+      "to": [
+        14.724,
+        13.53,
+        13.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            3.75,
+            3.75,
+            5.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            3.75,
+            3.75,
+            5.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.25,
+            3.75,
+            4.5,
+            5.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.25,
+            3.75,
+            4.5,
+            5.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.25,
+            9.5,
+            7.75,
+            9.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.59,
+        5.33,
+        13.29
+      ],
+      "to": [
+        2.69,
+        7.27,
+        13.66
+      ],
+      "faces": {
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            8.5,
+            8.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            8.5,
+            8.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            8.5,
+            8.0,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            12.5,
+            0.5,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            12.5,
+            0.5,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.92,
+        6.63,
+        13.6
+      ],
+      "to": [
+        2.36,
+        7.04,
+        13.78
+      ],
+      "faces": {
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.75,
+            12.5,
+            2.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.5,
+            12.5,
+            2.75,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.5,
+            12.5,
+            2.75,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.75,
+            12.5,
+            2.0,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.75,
+            12.5,
+            2.0,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.31,
+        5.33,
+        13.29
+      ],
+      "to": [
+        14.41,
+        7.27,
+        13.66
+      ],
+      "faces": {
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            8.5,
+            8.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            8.5,
+            8.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            8.5,
+            8.0,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            12.5,
+            0.5,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            12.5,
+            0.5,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.64,
+        6.63,
+        13.6
+      ],
+      "to": [
+        14.08,
+        7.04,
+        13.78
+      ],
+      "faces": {
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.75,
+            12.5,
+            2.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.5,
+            12.5,
+            2.75,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.5,
+            12.5,
+            2.75,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.75,
+            12.5,
+            2.0,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.75,
+            12.5,
+            2.0,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.88,
+        8.89,
+        13.38
+      ],
+      "to": [
+        13.12,
+        9.17,
+        13.54
+      ],
+      "faces": {
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.25,
+            10.25,
+            12.75,
+            10.5
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.25,
+            10.25,
+            12.75,
+            10.5
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.25,
+            10.25,
+            12.75,
+            10.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.23,
+        8.32,
+        13.36
+      ],
+      "to": [
+        8.77,
+        9.74,
+        13.61
+      ],
+      "faces": {
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            11.5,
+            11.75,
+            12.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            11.5,
+            11.75,
+            12.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            11.5,
+            11.75,
+            12.0,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.58,
+        8.67,
+        13.55
+      ],
+      "to": [
+        8.42,
+        9.39,
+        13.76
+      ],
+      "faces": {
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            3.25,
+            12.5,
+            3.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.0,
+            12.5,
+            4.25,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.0,
+            12.5,
+            4.25,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            3.25,
+            12.5,
+            3.5,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            3.25,
+            12.5,
+            3.5,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.72,
+        5.65,
+        12.14
+      ],
+      "to": [
+        14.28,
+        13.08,
+        12.44
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.0,
+            3.75,
+            8.25,
+            5.5
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            3.75,
+            6.25,
+            4.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            3.75,
+            6.25,
+            4.0,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            9.5,
+            11.5,
+            9.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            9.5,
+            11.5,
+            9.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.05,
+        6.11,
+        11.96
+      ],
+      "to": [
+        13.95,
+        12.68,
+        12.22
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            6.25,
+            3.25,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.5,
+            6.25,
+            4.75,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.5,
+            6.25,
+            4.75,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            3.75,
+            10.25,
+            6.75,
+            10.5
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            3.75,
+            10.25,
+            6.75,
+            10.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.07,
+        13.28,
+        12.19
+      ],
+      "to": [
+        14.93,
+        13.84,
+        13.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.75,
+            8.5,
+            14.25,
+            8.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.75,
+            8.5,
+            14.25,
+            8.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.75,
+            12.5,
+            5.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.75,
+            12.5,
+            5.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            9.5,
+            3.75,
+            9.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.75,
+            8.5,
+            14.25,
+            8.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.15,
+        13.56,
+        11.93
+      ],
+      "to": [
+        8.85,
+        14.16,
+        13.36
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            12.5,
+            0.5,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            12.5,
+            0.5,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.22,
+        5.18,
+        11.7
+      ],
+      "to": [
+        2.92,
+        5.99,
+        12.81
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            12.5,
+            0.5,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            12.5,
+            0.5,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -0.7659,
+        6.8,
+        9.675
+      ],
+      "to": [
+        4.9059,
+        7.13,
+        9.985
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            11.75,
+            1.75,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            11.75,
+            1.75,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            11.75,
+            1.75,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            11.75,
+            1.75,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          2.07,
+          6.965,
+          9.83
+        ],
+        "x": -90.0,
+        "y": -54.5445,
+        "z": 90.0
+      }
+    },
+    {
+      "from": [
+        1.75,
+        8.28,
+        11.59
+      ],
+      "to": [
+        2.39,
+        8.93,
+        12.07
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.5,
+            12.5,
+            5.75,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.5,
+            12.5,
+            5.75,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.5,
+            12.5,
+            5.75,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.5,
+            12.5,
+            5.75,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.08,
+        5.18,
+        11.7
+      ],
+      "to": [
+        14.78,
+        5.99,
+        12.81
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            12.5,
+            0.5,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            12.5,
+            0.5,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.5,
+            11.75,
+            10.0,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.0941,
+        6.8,
+        9.675
+      ],
+      "to": [
+        16.7659,
+        7.13,
+        9.985
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            11.75,
+            1.75,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            11.75,
+            1.75,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            11.75,
+            1.75,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            11.75,
+            1.75,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          13.93,
+          6.965,
+          9.83
+        ],
+        "x": -90.0,
+        "y": -54.5445,
+        "z": 90.0
+      }
+    },
+    {
+      "from": [
+        13.61,
+        8.28,
+        11.59
+      ],
+      "to": [
+        14.25,
+        8.93,
+        12.07
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.5,
+            12.5,
+            5.75,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.5,
+            12.5,
+            5.75,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.5,
+            12.5,
+            5.75,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.5,
+            12.5,
+            5.75,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.9,
+        6.34,
+        7.46
+      ],
+      "to": [
+        13.31,
+        6.79,
+        7.91
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.25,
+            10.25,
+            15.75,
+            10.5
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.25,
+            10.25,
+            15.75,
+            10.5
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            6.25,
+            12.5,
+            6.5,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.25,
+            10.25,
+            15.75,
+            10.5
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.25,
+            10.25,
+            15.75,
+            10.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.8,
+        5.23,
+        6.54
+      ],
+      "to": [
+        3.66,
+        7.14,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            8.5,
+            8.75,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            8.5,
+            8.75,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.0,
+            8.5,
+            4.5,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.0,
+            8.5,
+            4.5,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            8.5,
+            8.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.97,
+        6.8,
+        7.2
+      ],
+      "to": [
+        3.49,
+        7.58,
+        8.23
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.5,
+            12.5,
+            5.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.34,
+        5.23,
+        6.54
+      ],
+      "to": [
+        13.2,
+        7.14,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            8.5,
+            8.75,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            8.5,
+            8.75,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.0,
+            8.5,
+            4.5,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.0,
+            8.5,
+            4.5,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            8.5,
+            8.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.51,
+        6.8,
+        7.2
+      ],
+      "to": [
+        13.03,
+        7.58,
+        8.23
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.5,
+            12.5,
+            5.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.17,
+        6.2533,
+        6.51
+      ],
+      "to": [
+        11.83,
+        7.0267,
+        8.89
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            3.0,
+            11.0,
+            5.0,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            3.0,
+            11.0,
+            5.0,
+            11.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.23,
+        6.2533,
+        6.51
+      ],
+      "to": [
+        11.77,
+        7.0267,
+        8.89
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            3.0,
+            11.0,
+            5.0,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            3.0,
+            11.0,
+            5.0,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.5,
+            11.75,
+            13.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.5,
+            11.75,
+            13.0,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          6.64,
+          7.7
+        ],
+        "x": 36.0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "from": [
+        4.29,
+        6.2533,
+        6.51
+      ],
+      "to": [
+        11.71,
+        7.0267,
+        8.89
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.0,
+            12.25,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.0,
+            12.25,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.5,
+            11.75,
+            13.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.5,
+            11.75,
+            13.0,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          6.64,
+          7.7
+        ],
+        "x": 72.0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "from": [
+        4.35,
+        6.2533,
+        6.51
+      ],
+      "to": [
+        11.65,
+        7.0267,
+        8.89
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.0,
+            12.25,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.0,
+            12.25,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.5,
+            11.75,
+            13.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.5,
+            11.75,
+            13.0,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          6.64,
+          7.7
+        ],
+        "x": 108.0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "from": [
+        4.41,
+        6.2533,
+        6.51
+      ],
+      "to": [
+        11.59,
+        7.0267,
+        8.89
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.0,
+            12.25,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.5,
+            11.0,
+            12.25,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.5,
+            11.75,
+            13.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.5,
+            11.75,
+            13.0,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          6.64,
+          7.7
+        ],
+        "x": 144.0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "from": [
+        3.96,
+        6.1015,
+        6.4
+      ],
+      "to": [
+        4.56,
+        7.1785,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.02,
+        6.1015,
+        6.4
+      ],
+      "to": [
+        4.5,
+        7.1785,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.26,
+          6.64,
+          7.7
+        ],
+        "x": 45.0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "from": [
+        4.08,
+        6.1015,
+        6.4
+      ],
+      "to": [
+        4.44,
+        7.1785,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.26,
+          6.64,
+          7.7
+        ],
+        "x": 90.0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "from": [
+        4.14,
+        6.1015,
+        6.4
+      ],
+      "to": [
+        4.38,
+        7.1785,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.26,
+          6.64,
+          7.7
+        ],
+        "x": 135.0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "from": [
+        11.44,
+        6.1015,
+        6.4
+      ],
+      "to": [
+        12.04,
+        7.1785,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.5,
+        6.1015,
+        6.4
+      ],
+      "to": [
+        11.98,
+        7.1785,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.74,
+          6.64,
+          7.7
+        ],
+        "x": 45.0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "from": [
+        11.56,
+        6.1015,
+        6.4
+      ],
+      "to": [
+        11.92,
+        7.1785,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.74,
+          6.64,
+          7.7
+        ],
+        "x": 90.0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "from": [
+        11.62,
+        6.1015,
+        6.4
+      ],
+      "to": [
+        11.86,
+        7.1785,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            12.5,
+            7.25,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.0,
+            11.75,
+            7.75,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.74,
+          6.64,
+          7.7
+        ],
+        "x": 135.0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "from": [
+        4.82,
+        7.6,
+        7.24
+      ],
+      "to": [
+        5.04,
+        8.07,
+        7.52
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.71,
+        5.43,
+        3.42
+      ],
+      "to": [
+        5.15,
+        5.79,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.25,
+            11.75,
+            5.25,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.25,
+            11.75,
+            5.25,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.25,
+            6.25,
+            5.5,
+            7.25
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.25,
+            6.25,
+            5.5,
+            7.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.43,
+        7.6,
+        8.08
+      ],
+      "to": [
+        5.65,
+        8.07,
+        8.36
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.32,
+        5.43,
+        3.507
+      ],
+      "to": [
+        5.76,
+        5.79,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.04,
+        7.6,
+        7.52
+      ],
+      "to": [
+        6.26,
+        8.07,
+        7.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.93,
+        5.43,
+        3.594
+      ],
+      "to": [
+        6.37,
+        5.79,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.65,
+        7.6,
+        6.96
+      ],
+      "to": [
+        6.87,
+        8.07,
+        7.24
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.54,
+        5.43,
+        3.681
+      ],
+      "to": [
+        6.98,
+        5.79,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.26,
+        7.6,
+        7.8
+      ],
+      "to": [
+        7.48,
+        8.07,
+        8.08
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.15,
+        5.43,
+        3.796
+      ],
+      "to": [
+        7.59,
+        5.79,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.87,
+        7.6,
+        7.24
+      ],
+      "to": [
+        8.09,
+        8.07,
+        7.52
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.76,
+        5.43,
+        3.855
+      ],
+      "to": [
+        8.2,
+        5.79,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.48,
+        7.6,
+        8.08
+      ],
+      "to": [
+        8.7,
+        8.07,
+        8.36
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.37,
+        5.43,
+        3.942
+      ],
+      "to": [
+        8.81,
+        5.79,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.09,
+        7.6,
+        7.52
+      ],
+      "to": [
+        9.31,
+        8.07,
+        7.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.98,
+        5.43,
+        4.029
+      ],
+      "to": [
+        9.42,
+        5.79,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.7,
+        7.6,
+        6.96
+      ],
+      "to": [
+        9.92,
+        8.07,
+        7.24
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.59,
+        5.43,
+        4.116
+      ],
+      "to": [
+        10.03,
+        5.79,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.31,
+        7.6,
+        7.8
+      ],
+      "to": [
+        10.53,
+        8.07,
+        8.08
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.2,
+        5.43,
+        4.203
+      ],
+      "to": [
+        10.64,
+        5.79,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.92,
+        7.6,
+        7.24
+      ],
+      "to": [
+        11.14,
+        8.07,
+        7.52
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            7.75,
+            12.5,
+            8.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.81,
+        5.43,
+        4.29
+      ],
+      "to": [
+        11.25,
+        5.79,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            12.5,
+            9.5,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.25,
+            11.75,
+            9.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.75,
+            6.25,
+            14.0,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.81,
+        5.27,
+        3.74
+      ],
+      "to": [
+        12.19,
+        5.53,
+        5.26
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.5,
+            11.0,
+            7.5,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            5.5,
+            11.0,
+            7.5,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.5,
+            11.75,
+            14.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            13.5,
+            11.75,
+            14.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            8.5,
+            2.25,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.92,
+        5.76,
+        4.346
+      ],
+      "to": [
+        12.08,
+        6.04,
+        4.94
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.0,
+            11.0,
+            10.0,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.0,
+            11.0,
+            10.0,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.0,
+            11.0,
+            10.0,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.0,
+            11.0,
+            10.0,
+            11.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.05,
+        5.94,
+        4.4
+      ],
+      "to": [
+        4.37,
+        6.2,
+        4.86
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.5,
+            12.5,
+            2.75,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.5,
+            12.5,
+            2.75,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.75,
+            12.5,
+            2.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.75,
+            12.5,
+            2.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.0,
+            12.5,
+            10.25,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.63,
+        5.94,
+        4.4
+      ],
+      "to": [
+        11.95,
+        6.2,
+        4.86
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.5,
+            12.5,
+            2.75,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.5,
+            12.5,
+            2.75,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.75,
+            12.5,
+            2.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.75,
+            12.5,
+            2.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.0,
+            12.5,
+            10.25,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.75,
+        5.77,
+        10.19
+      ],
+      "to": [
+        12.25,
+        6.26,
+        10.68
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            11.0,
+            2.5,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            11.0,
+            2.5,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.75,
+            12.5,
+            5.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.75,
+            12.5,
+            5.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            11.0,
+            2.5,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            11.0,
+            2.5,
+            11.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.55,
+        5.32,
+        9.81
+      ],
+      "to": [
+        11.45,
+        6.71,
+        11.21
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.75,
+            11.0,
+            14.5,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.75,
+            11.0,
+            14.5,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.75,
+            11.0,
+            14.5,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            12.75,
+            11.0,
+            14.5,
+            11.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.82,
+        5.37,
+        8.59
+      ],
+      "to": [
+        11.18,
+        5.59,
+        9.87
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.25,
+            11.75,
+            3.75,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            8.5,
+            12.5,
+            8.75,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.25,
+            11.75,
+            3.75,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            2.25,
+            11.75,
+            3.75,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.01,
+        5.25,
+        9.68
+      ],
+      "to": [
+        4.45,
+        6.86,
+        11.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            8.5,
+            9.5,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            8.5,
+            9.5,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            6.0,
+            8.5,
+            6.5,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            6.0,
+            8.5,
+            6.5,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.0,
+            8.5,
+            10.25,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.55,
+        5.25,
+        9.68
+      ],
+      "to": [
+        11.99,
+        6.86,
+        11.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            8.5,
+            9.5,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            9.25,
+            8.5,
+            9.5,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            6.0,
+            8.5,
+            6.5,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            6.0,
+            8.5,
+            6.5,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.0,
+            8.5,
+            10.25,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14.45,
+        2.82,
+        6.91
+      ],
+      "to": [
+        15.48,
+        3.59,
+        7.68
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.75,
+            12.5,
+            11.0,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.75,
+            12.5,
+            11.0,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            0.25,
+            12.5,
+            0.5,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.75,
+            12.5,
+            11.0,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            10.75,
+            12.5,
+            11.0,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14.1001,
+        3.995,
+        7.705
+      ],
+      "to": [
+        16.3799,
+        4.385,
+        7.999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            11.5,
+            11.75,
+            12.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            11.5,
+            11.75,
+            12.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            1.0,
+            12.5,
+            1.25,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            11.5,
+            11.75,
+            12.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            11.5,
+            11.75,
+            12.0,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          15.24,
+          4.19,
+          7.865
+        ],
+        "x": -90.0,
+        "y": -29.7137,
+        "z": 90.0
+      }
+    },
+    {
+      "from": [
+        15.05,
+        4.83,
+        8.13
+      ],
+      "to": [
+        15.99,
+        5.53,
+        8.81
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jam_music_box",
+          "uv": [
+            11.5,
+            12.5,
+            11.75,
+            12.75
+          ]
+        },
+        "south": {
+          "texture": "#jam_music_box",
+          "uv": [
+            11.5,
+            12.5,
+            11.75,
+            12.75
+          ]
+        },
+        "east": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.75,
+            12.5,
+            5.0,
+            12.75
+          ]
+        },
+        "west": {
+          "texture": "#jam_music_box",
+          "uv": [
+            4.75,
+            12.5,
+            5.0,
+            12.75
+          ]
+        },
+        "up": {
+          "texture": "#jam_music_box",
+          "uv": [
+            11.5,
+            12.5,
+            11.75,
+            12.75
+          ]
+        },
+        "down": {
+          "texture": "#jam_music_box",
+          "uv": [
+            11.5,
+            12.5,
+            11.75,
+            12.75
+          ]
+        }
+      }
+    }
+  ]
+}

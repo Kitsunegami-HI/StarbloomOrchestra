@@ -158,7 +158,7 @@ public final class HandheldPoses {
     private static @Nullable Held held(LivingEntity entity, AvatarRenderState state) {
         // 坐在星辰花琴凳上：手持乐器、键盘、竖琴、定音鼓都按琴凳那一套来（同原版人形生物、附属 NPC）；
         // 站在钟琴、管钟前的工位上也是（拿槌敲，{@link StationPoses}）
-        if (entity.getVehicle() instanceof dev.starbloom.orchestra.music.BenchSeat
+        if (JamClient.held(entity) != null || entity.getVehicle() instanceof dev.starbloom.orchestra.music.BenchSeat
             || entity.getVehicle() instanceof InstrumentSeat post && post.kind() != null && !post.kind().seated()) {
             return MusicianPoses.prepare(entity, state);
         }

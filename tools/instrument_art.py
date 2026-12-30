@@ -498,6 +498,21 @@ def drums():
     shaped("hexen_triangle", [" I ", "I I", "SNS"], {"I": "minecraft:iron_ingot", "S": "minecraft:stick", "N": "minecraft:note_block"})
 
 
+def jam():
+    item_def("jam_music_box")
+    item_def("jam_tuning_fork")
+    variants = {}
+    for playing in (False, True):
+        name = "jam_music_box_on" if playing else "jam_music_box"
+        for facing, model in single(name)["variants"].items():
+            variants[f"{facing},playing={str(playing).lower()}"] = model
+    write(ASSETS / "blockstates/jam_music_box.json", {"variants": variants})
+    write(DATA / "loot_table/blocks/jam_music_box.json", loot("jam_music_box"))
+    shaped("jam_tuning_fork", ["I I", " G ", " S "], {"I": "minecraft:iron_nugget", "G": "minecraft:gold_nugget", "S": "minecraft:stick"})
+    shaped("jam_music_box", ["PGP", "CNC", "PRP"], {"P": "minecraft:dark_oak_planks", "G": "minecraft:gold_ingot",
+        "C": "minecraft:copper_ingot", "N": "minecraft:note_block", "R": "minecraft:redstone"})
+
+
 def modern():
     for name in ("electronic_keyboard", "drum_kit", "pedalboard"):
         item_def(name)
@@ -535,6 +550,7 @@ def main():
     podium()
     benches()
     modern()
+    jam()
     drums()
     png(ROOT / "resourcepacks/concert_hall/pack.png", concert_hall_icon())
     # 全部乐器的模型与模型贴图
