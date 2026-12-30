@@ -46,7 +46,7 @@ public final class StationPoses {
             case TIMPANI -> 10.8f;
             // 大鼓的羊毛槌、小军鼓的鼓棒尖、吊镲的毛线槌、三角铁的钢棒尖（tools/instrument_models/drums.py）
             case BASS_DRUM -> 11.0f;
-            case SNARE_DRUM -> 11.2f;
+            case SNARE_DRUM, DRUM_KIT -> 11.2f;
             case SUSPENDED_CYMBAL -> 10.8f;
             case TRIANGLE -> 9.3f;
             default -> 10.7f;
@@ -59,7 +59,7 @@ public final class StationPoses {
             case TUBULAR_BELLS -> "hexen_chime_hammer_held";
             case TIMPANI -> "hexen_timpani_mallet_held";
             case BASS_DRUM -> "hexen_bass_drum_beater_held";
-            case SNARE_DRUM -> "hexen_snare_stick_held";
+            case SNARE_DRUM, DRUM_KIT -> "hexen_snare_stick_held";
             case SUSPENDED_CYMBAL -> "hexen_cymbal_mallet_held";
             case TRIANGLE -> "hexen_triangle_beater_held";
             default -> "hexen_glockenspiel_mallet_held";
@@ -74,6 +74,17 @@ public final class StationPoses {
         BlockPos main = seat.instrument();
         var f = InstrumentPosts.feet(kind);
         boolean standing = InstrumentPosts.standing(kind);
+        if (kind.guitar()) {
+            return new MusicianPoses.Musician(MusicianPoses.Mode.HANDHELD, kind, VoiceBank.recentlyPlayed(main) ? 1 : 0,
+                null, null, new Vector3f(8, 0, 8), true, 0, 0);
+        }
+        if (kind == InstrumentKind.ELECTRONIC_KEYBOARD) {
+            var h = MusicianPoses.hands(entity.getId(), kind, VoiceBank.notesAt(main), 60);
+            Vector3f feet = new Vector3f(16, 0, 6);
+            var at = MusicianPoses.keys(kind, h, new float[]{2.5f, 29.5f}, feet);
+            return new MusicianPoses.Musician(MusicianPoses.Mode.KEYS, kind, 0, at[0], at[1], feet, true, 0, 0);
+        }
+        if (kind == InstrumentKind.DRUM_KIT) return kit(main, new Vector3f((float) f.x, (float) f.y, (float) f.z));
         if (kind.seated()) {
             // 方块模型里琴正面朝北、演奏者在南面朝北：就是演奏者面朝北的坐标
             Vector3f feet = new Vector3f((float) f.x, (float) f.y, (float) f.z);
@@ -99,6 +110,35 @@ public final class StationPoses {
             left = null;
         }
         return new MusicianPoses.Musician(MusicianPoses.Mode.MALLETS, kind, 0, left, right, feet, true, 0, 0);
+    }
+
+    /** 鼓手朝北，落点采用 modern.py 的鼓面、镲面坐标。底鼓和脚踩镲另由双脚响应。 */
+    private static MusicianPoses.Musician kit(BlockPos main, Vector3f feet) {
+        List<int[]> notes = VoiceBank.notesAt(main);
+        Vector3f left = new Vector3f(3, 15, 17), right = new Vector3f(14, 16, 17);
+        int l = 250, r = 250;
+        for (int[] n : notes) {
+            int key = n[0], age = n[1];
+            if (age >= 250 || key == 35 || key == 36 || key == 44) continue;
+            boolean useLeft = switch (key) {
+                case 37, 38, 39, 40, 42, 46, 48, 49, 50, 55 -> true;
+                default -> false;
+            };
+            Vector3f target = switch (key) {
+                case 37, 38, 39, 40 -> new Vector3f(3, 12, 17);
+                case 42, 46 -> new Vector3f(-4, 15, 19);
+                case 41, 43 -> new Vector3f(19, 12, 18);
+                case 45, 47 -> new Vector3f(13, 18, 11);
+                case 48, 50 -> new Vector3f(4, 18, 11);
+                case 49, 55 -> new Vector3f(-5, 22, 11);
+                default -> new Vector3f(21, 21, 12);
+            };
+            target.y += LIFT * Math.min(1, age / STRIKE_MS);
+            if (useLeft && age < l) { left = target; l = age; }
+            if (!useLeft && age < r) { right = target; r = age; }
+        }
+        return new MusicianPoses.Musician(MusicianPoses.Mode.MALLETS, InstrumentKind.DRUM_KIT, 0,
+            left, right, feet, false, 12, 3);
     }
 
     // —— 大鼓、小军鼓、吊镲、三角铁（站着敲）——

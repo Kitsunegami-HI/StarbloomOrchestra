@@ -487,6 +487,64 @@ def kagura_suzu(key, rng):
 
 
 # 鼓键 → (合成函数, 相对电平 dB)；同 InstrumentKind 里各件打击乐的键
+def kit_drum(key, rng):
+    """短余响的底鼓、通鼓和军鼓。通鼓按 GM 从落地鼓排到高音鼓。"""
+    if key in (37, 38, 39, 40):
+        return finish(snare(key, rng)[:int(0.72 * RATE)], 0.25)
+    if key in (35, 36):
+        out, t = membrane(49 if key == 35 else 55, rng,
+                          [(1, 1, 0.63), (1.97, 0.52, 0.35), (3.3, 0.36, 0.23), (4.5, 0.28, 0.16)], 0.8, 1.1, 0.022)
+    else:
+        f = {41: 80, 43: 94, 45: 112, 47: 128, 48: 148, 50: 168}[key]
+        out, t = membrane(f, rng, [(1, 1, 1.45), (1.56, 0.35, 0.73), (2.13, 0.3, 0.5), (3.21, 0.18, 0.28)],
+                           1.55, 0.16, 0.055)
+    if key in (35, 36):
+        # 在小音箱可重放的频段保留鼓腔共鸣，限制很短的起音峰。
+        out = spectral_shape(out, lambda f: peak(f, 182, 1.35, 4.5))
+        out = np.tanh(1.2 * out)
+    click = noise_burst(rng, int(0.05 * RATE), 650, 5200, 0.006)
+    out[:len(click)] += 0.72 * click
+    return finish(room(out, rng, wet=0.05))
+
+
+def plucked(midi, rng, *, bass=False, acoustic=False):
+    """弦的两种偏振略有拍频；拨弦点和磁拾音器位置分别在泛音谱上留下缺口。"""
+    f0 = freq(midi)
+    length = min(5.6, 4.3 * (110 / f0) ** 0.22)
+    t = np.arange(int(length * RATE)) / RATE
+    out = np.zeros_like(t)
+    pick = (0.205 if bass else 0.148 if acoustic else 0.116) + rng.uniform(-0.009, 0.009)
+    for k in range(1, min(48, int(12500 / f0)) + 1):
+        phase = 2 * np.pi * f0 * k * (1 + 0.000006 * k**2) * t
+        amp = math.sin(k * np.pi * pick) / k**1.24
+        if not acoustic:
+            amp *= math.sin(np.pi * k * (0.178 if bass else 0.093))
+        decay = np.exp(-t * (1.15 + (0.24 if acoustic else 0.12) * k + 0.0011 * f0))
+        out += amp * decay * (np.sin(phase) + 0.27 * np.sin(phase * 1.0007))
+    out /= head_rms(out)
+    if acoustic:
+        out = spectral_shape(out, lambda f: peak(f, 103, 3, 4) * peak(f, 207, 3, 4) * peak(f, 840, 2, 2))
+    else:
+        out = np.tanh(out * (0.26 if bass else 0.37))
+        out = spectral_shape(out, lambda f: peak(f, 450 if bass else 2700, 1.12 if bass else 1.5, 6.5 if bass else 3) / (1 + (f / (1750 if bass else 4700))**3))
+    out /= head_rms(out)
+    nail = noise_burst(rng, int(RATE * 0.045), 450, 4200 if bass else 8600, 0.007)
+    out[:len(nail)] += nail * (0.6 if bass else 1.05)
+    return finish(room(out, rng, wet=0.075 if acoustic else 0.035))
+
+
+def electric_piano(midi, rng):
+    """电子琴的钟音电钢预置：击键初段富含高次泛音，随后只余温和的基音与轻微颤音。"""
+    f0 = freq(midi)
+    t = np.arange(int(RATE * min(5, 4.1 * (220 / f0) ** 0.22))) / RATE
+    phase = 2 * np.pi * f0 * t
+    index = 1.2 * np.exp(-t * 8) + 0.18 * np.exp(-t * 1.6)
+    out = np.sin(phase + index * np.sin(phase * 2.002)) * np.exp(-t * (0.98 + f0 * 0.00075))
+    out += 0.19 * np.sin(phase * 4.01) * np.exp(-t * 6)
+    out *= (1 - np.exp(-t * 550)) * (1 + 0.06 * np.sin(t * 2 * np.pi * 4.6))
+    return finish(room(out, rng, wet=0.08))
+
+
 DRUM_KEYS = {
     "bass_drum": {35: (bass_drum, 0.0), 36: (bass_drum, 0.0)},
     "snare_drum": {37: (snare, -6.0), 38: (snare, 0.0), 39: (snare, 0.0), 40: (snare, 0.0)},
@@ -495,8 +553,11 @@ DRUM_KEYS = {
     "triangle": {80: (triangle, -3.0), 81: (triangle, 0.0)},
     "kagura_suzu": {83: (kagura_suzu, 0.0), 84: (kagura_suzu, -2.0)},
 }
+DRUM_KEYS["drum_kit"] = {**DRUM_KEYS["suspended_cymbal"],
+                         **{key: (kit_drum, 0 if key < 37 else -4 if key == 37 else -2)
+                            for key in (35, 36, 37, 38, 39, 40, 41, 43, 45, 47, 48, 50)}}
 # 乐器之间的平衡、可闻距离（同 InstrumentKind）
-DRUM_SPEC = {"bass_drum": dict(level=1.0, range=64), "snare_drum": dict(level=-2.0, range=48),
+DRUM_SPEC = {"drum_kit": dict(level=-1.0, range=56), "bass_drum": dict(level=1.0, range=64), "snare_drum": dict(level=-2.0, range=48),
              "suspended_cymbal": dict(level=-3.0, range=64), "triangle": dict(level=-6.0, range=40),
              # 神乐铃会止音（连摇松手就停）：一振 1.5 秒的淡出比铃声自己散得慢，连摇 0.3 秒收住
              "kagura_suzu": dict(level=-4.0, range=40, release={83: 1.5, 84: 0.3})}
@@ -633,11 +694,17 @@ def sustained(kind, midi, rng):
 
 # ---------------------------------------------------------------- 乐器表
 
-PERCUSSIVE = {"grand_piano": piano, "concert_harp": harp, "glockenspiel": glockenspiel, "celesta": celesta,
+PERCUSSIVE = {"electric_guitar": plucked, "electric_bass": lambda m, r: plucked(m, r, bass=True),
+              "acoustic_guitar": lambda m, r: plucked(m, r, acoustic=True), "electronic_keyboard": electric_piano,
+              "grand_piano": piano, "concert_harp": harp, "glockenspiel": glockenspiel, "celesta": celesta,
               "tubular_bells": tubular_bells, "harpsichord": harpsichord, "timpani": timpani}
 
 # 音域与 InstrumentKind 一致；range：可闻距离；release：松键淡出秒数（0 = 不止音）；level：乐器间的平衡（dB）；curve：力度曲线（0 = 不分力度）
 INSTRUMENTS = {
+    "electric_guitar": dict(low=40, high=88, range=40, release=lambda m: 0.14, level=-1.0, curve=1.35),
+    "electric_bass": dict(low=28, high=67, range=40, release=lambda m: 0.13, level=0.65, curve=1.35),
+    "acoustic_guitar": dict(low=40, high=84, range=32, release=lambda m: 0.22, level=-1.5, curve=1.35),
+    "electronic_keyboard": dict(low=36, high=96, range=40, release=lambda m: 0.25, level=-1.0, curve=1.4),
     "grand_piano": dict(low=21, high=108, range=32, release=lambda m: 0.65 - 0.4 * (m - 21) / 87, level=0.0, curve=1.4),
     "concert_harp": dict(low=24, high=103, range=24, release=lambda m: 0.0, level=-1.0, curve=1.4),
     "glockenspiel": dict(low=79, high=108, range=24, release=lambda m: 0.0, level=-5.0, curve=1.4),

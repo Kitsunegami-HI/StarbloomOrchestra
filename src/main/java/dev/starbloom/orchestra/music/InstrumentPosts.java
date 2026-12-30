@@ -23,12 +23,13 @@ public final class InstrumentPosts {
     /** 这种乐器有没有工位。 */
     public static boolean has(@Nullable InstrumentKind kind) {
         return kind == InstrumentKind.CELLO || kind == InstrumentKind.DOUBLE_BASS
-            || kind == InstrumentKind.GLOCKENSPIEL || kind == InstrumentKind.TUBULAR_BELLS || kind != null && kind.unpitched();
+            || kind == InstrumentKind.GLOCKENSPIEL || kind == InstrumentKind.TUBULAR_BELLS || kind == InstrumentKind.ELECTRONIC_KEYBOARD
+            || kind != null && (kind.guitar() || kind.unpitched() && !kind.handheld());
     }
 
     /** 站着演奏（腿伸直、不坐）。 */
     public static boolean standing(InstrumentKind kind) {
-        return kind != InstrumentKind.CELLO;
+        return kind != InstrumentKind.CELLO && kind != InstrumentKind.DRUM_KIT;
     }
 
     /**
@@ -37,6 +38,9 @@ public final class InstrumentPosts {
      * 大鼓侧放（方块状态多转 90°，鼓皮朝东西）：人站在东面那面鼓皮外、面朝西，在侧面敲。
      */
     public static Vec3 feet(InstrumentKind kind) {
+        if (kind == InstrumentKind.DRUM_KIT) return new Vec3(8, -2, 25);
+        if (kind == InstrumentKind.ELECTRONIC_KEYBOARD) return new Vec3(16, 0, -6);
+        if (kind.guitar()) return new Vec3(8, 0, -8);
         if (kind == InstrumentKind.BASS_DRUM) return new Vec3(22, 0, 8);
         if (kind.unpitched()) return new Vec3(8, 0, -6);
         return switch (kind) {
@@ -48,6 +52,8 @@ public final class InstrumentPosts {
 
     /** 演奏者面朝的方向：大提琴、低音提琴同乐器的 FACING（琴正面朝北、人在南面）；钟琴、管钟相反（人在北面朝南）；侧放的大鼓朝西。 */
     public static Direction performerFacing(InstrumentKind kind, Direction facing) {
+        if (kind == InstrumentKind.DRUM_KIT) return facing;
+        if (kind.guitar() || kind == InstrumentKind.ELECTRONIC_KEYBOARD) return facing.getOpposite();
         if (kind == InstrumentKind.BASS_DRUM) return facing.getCounterClockWise();
         return kind == InstrumentKind.GLOCKENSPIEL || kind == InstrumentKind.TUBULAR_BELLS || kind.unpitched() ? facing.getOpposite() : facing;
     }
@@ -89,7 +95,20 @@ public final class InstrumentPosts {
         BlockState state = level.getBlockState(main);
         if (!(state.getBlock() instanceof InstrumentBlock block) || !block.isMain(state)) return false;
         InstrumentKind kind = block.kind(state);
-        if (!has(kind) || occupant(level, main) != null) return false;
+        if (!has(kind) || occupant(level, main) != null || block instanceof StarbloomBenchBlock) return false;
+        if (kind.guitar() || kind == InstrumentKind.ELECTRONIC_KEYBOARD) {
+            // 正对的凳子或踏板优先。没有工位家具时，只允许在有支撑且能容下乐手的空地站奏。
+            Direction front = state.getValue(InstrumentBlock.FACING);
+            for (BlockPos cell : block.cells(state, main)) {
+                BlockPos at = cell.relative(front);
+                if (main.equals(StarbloomBenchBlock.linked(level, at))) {
+                    return StarbloomBenchBlock.occupant(level, at) == who || StarbloomBenchBlock.sit(level, at, who);
+                }
+            }
+            Vec3 feet = position(main, front, kind);
+            var bounds = who.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(feet);
+            if (!level.noCollision(who, bounds) || level.noCollision(who, bounds.move(0, -0.1, 0))) return false;
+        }
         if (who.isPassenger()) who.stopRiding();
         InstrumentSeat seat = (standing(kind) ? Instruments.STANDING_POST : Instruments.SEAT).get().create(level);
         if (seat == null) return false;
@@ -120,9 +139,14 @@ public final class InstrumentPosts {
         Mob led = StarbloomBenchBlock.nearestLed(player);
         if (led == null) return false;
         if (!level.isClientSide() && occupant(level, main) == null) {
+            // Mob.startRiding 会自行掉落拴绳。先解绳，站位被挡或琴凳已占时重新拴回，成功只还一条。
             led.dropLeash(true, false);
-            if (!player.getAbilities().instabuild) player.getInventory().add(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEAD));
-            take(level, main, led);
+            if (!take(level, main, led)) {
+                led.setLeashedTo(player, true);
+            } else if (!player.getAbilities().instabuild) {
+                var lead = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEAD);
+                if (!player.getInventory().add(lead)) player.drop(lead, false);
+            }
         }
         return true;
     }

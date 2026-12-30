@@ -86,6 +86,21 @@ public final class PonderLayouts {
         p.place(STAND, facing(Instruments.MUSIC_STAND.get(), Direction.NORTH));
     });
 
+    public static final BlockPos BAND_STAND = new BlockPos(1, 1, 3);
+    public static final BlockPos BAND_SEAT = BAND_STAND.north();
+    public static final BlockPos BAND_BOARD = new BlockPos(3, 1, 2);
+    public static final BlockPos BAND_KEYS = new BlockPos(4, 1, 3);
+    public static final BlockPos BAND_KIT = new BlockPos(3, 1, 5);
+
+    public static final Layout MODERN_BAND = new Layout("modern_band", 7, new Vec3i(7, 3, 7), p -> {
+        floor(p, 7);
+        p.place(BAND_STAND, facing(Instruments.MUSIC_STAND.get(), Direction.NORTH));
+        p.place(BAND_SEAT, facing(Benches.BENCH.get(), Direction.SOUTH));
+        p.place(BAND_BOARD, facing(Benches.PEDALBOARD.get(), Direction.NORTH));
+        p.place(BAND_KEYS, facing(Instruments.ELECTRONIC_KEYBOARD.get(), Direction.NORTH));
+        p.place(BAND_KIT, facing(Instruments.DRUM_KIT.get(), Direction.NORTH));
+    });
+
     // —— 大提琴、低音提琴：琴朝南，人在琴后（这一格里北边那一半，靠镜头这边；大提琴坐琴后的凳子，低音提琴站着） ——
 
     public static final BlockPos STRINGS_CELLO = new BlockPos(1, 1, 3);
@@ -176,7 +191,7 @@ public final class PonderLayouts {
         p.place(PODIUM_STAND_BENCH, facing(Benches.BENCH.get(), Direction.NORTH));
     });
 
-    public static final List<Layout> ALL = List.of(BENCHES, MUSIC_STAND, POSTS_STRINGS, POSTS_MALLETS, TIMPANI, PIPE_ORGAN, PODIUM_LAYOUT);
+    public static final List<Layout> ALL = List.of(BENCHES, MUSIC_STAND, MODERN_BAND, POSTS_STRINGS, POSTS_MALLETS, TIMPANI, PIPE_ORGAN, PODIUM_LAYOUT);
 
     /** 方便测试和脚本用：一格的方块状态按朝向放（不补其余几格）。 */
     public static BlockState state(Block block, Direction facing) {

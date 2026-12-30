@@ -171,11 +171,60 @@ public final class OrchestraScenes {
         scene.world().modifyBlock(STAND, s -> s.setValue(MusicStandBlock.HOLDS, MusicStandBlock.Holds.VIOLIN), false);
         scene.idle(10);
         scene.overlay().showText(80)
-            .text("Right-click it with a handheld instrument and the instrument rests there: the stand itself is then that instrument, and the bench is ignored")
+            .text("Place a handheld instrument on the stand to play rolls directly from it")
             .pointAt(util.vector().topOf(STAND))
             .placeNearTarget()
             .attachKeyFrame();
         scene.idle(90);
+        scene.markAsFinished();
+    }
+
+    public static void modernBand(SceneBuilder scene, SceneBuildingUtil util) {
+        scene.title("modern_band", "Playing in a band");
+        scene.configureBasePlate(0, 0, MODERN_BAND.plate());
+        scene.scaleSceneView(1.18f);
+        scene.showBasePlate();
+        scene.idle(10);
+        scene.world().showSection(at(util, BAND_STAND), Direction.DOWN);
+        scene.overlay().showControls(util.vector().topOf(BAND_STAND), Pointing.DOWN, 35).rightClick()
+            .withItem(new ItemStack(Instruments.ELECTRIC_GUITAR.get()));
+        scene.idle(40);
+        scene.world().modifyBlock(BAND_STAND, s -> s.setValue(MusicStandBlock.HOLDS, MusicStandBlock.Holds.ELECTRIC_GUITAR), false);
+        scene.overlay().showText(90)
+            .text("Place a guitar or bass on the stand. Right-click with an empty hand to stand and play.")
+            .pointAt(util.vector().topOf(BAND_STAND)).placeNearTarget().attachKeyFrame();
+        scene.idle(100);
+        scene.world().showSection(at(util, BAND_SEAT), Direction.DOWN);
+        scene.idle(12);
+        scene.overlay().showText(90)
+            .text("Face a bench toward the stand to sit instead. Lead a mob to the bench to let it play.")
+            .pointAt(util.vector().topOf(BAND_SEAT)).placeNearTarget().attachKeyFrame();
+        scene.idle(100);
+        scene.world().showSection(at(util, BAND_BOARD), Direction.DOWN);
+        scene.idle(12);
+        scene.overlay().showText(90)
+            .text("Stand on a pedalboard and hold an instrument. It works with a conductor even without a stand.")
+            .pointAt(util.vector().topOf(BAND_BOARD)).placeNearTarget().attachKeyFrame();
+        scene.idle(100);
+        scene.overlay().showControls(util.vector().topOf(BAND_BOARD), Pointing.DOWN, 55).rightClick()
+            .withItem(new ItemStack(Items.REDSTONE));
+        scene.world().modifyBlock(BAND_BOARD, s -> s.setValue(dev.starbloom.orchestra.music.PedalboardBlock.EFFECT, 2), false);
+        scene.overlay().showText(95)
+            .text("Use redstone dust on a switch for tremolo, swell or vibrato. Press it again to bypass.")
+            .pointAt(util.vector().topOf(BAND_BOARD)).placeNearTarget().attachKeyFrame();
+        scene.idle(105);
+        scene.world().showSection(util.select().fromTo(BAND_KEYS, BAND_KEYS.east()), Direction.DOWN);
+        scene.idle(12);
+        scene.overlay().showText(90)
+            .text("The keyboard works on its own. Leave the front clear to stand or add a bench to sit.")
+            .pointAt(util.vector().topOf(BAND_KEYS)).placeNearTarget().attachKeyFrame();
+        scene.idle(100);
+        scene.world().showSection(util.select().fromTo(BAND_KIT.west(), BAND_KIT.south().east()), Direction.DOWN);
+        scene.idle(12);
+        scene.overlay().showText(90)
+            .text("The drum kit includes a stool. Right-click the kit to sit and use the drum pads.")
+            .pointAt(util.vector().topOf(BAND_KIT)).placeNearTarget().attachKeyFrame();
+        scene.idle(100);
         scene.markAsFinished();
     }
 

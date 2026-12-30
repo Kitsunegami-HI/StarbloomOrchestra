@@ -1,153 +1,213 @@
 {
   "variants": {
-    "facing=north,holds=none": {
+    "facing=north,holds=none,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_none"
     },
-    "facing=north,holds=violin": {
+    "facing=north,holds=electric_guitar,in_hand=false": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_electric_guitar"
+    },
+    "facing=north,holds=electric_bass,in_hand=false": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_electric_bass"
+    },
+    "facing=north,holds=acoustic_guitar,in_hand=false": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_acoustic_guitar"
+    },
+    "facing=north,holds=violin,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_violin"
     },
-    "facing=north,holds=flute": {
+    "facing=north,holds=flute,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_flute"
     },
-    "facing=north,holds=trumpet": {
+    "facing=north,holds=trumpet,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_trumpet"
     },
-    "facing=north,holds=viola": {
+    "facing=north,holds=viola,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_viola"
     },
-    "facing=north,holds=oboe": {
+    "facing=north,holds=oboe,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_oboe"
     },
-    "facing=north,holds=bassoon": {
+    "facing=north,holds=bassoon,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_bassoon"
     },
-    "facing=north,holds=shinobue": {
+    "facing=north,holds=shinobue,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_shinobue"
     },
-    "facing=north,holds=kagura_suzu": {
+    "facing=north,holds=kagura_suzu,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_kagura_suzu"
     },
-    "facing=north,holds=shakuhachi": {
+    "facing=north,holds=shakuhachi,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_shakuhachi"
     },
-    "facing=east,holds=none": {
+    "facing=north,in_hand=true": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_none"
+    },
+    "facing=east,holds=none,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_none",
       "y": 90
     },
-    "facing=east,holds=violin": {
+    "facing=east,holds=electric_guitar,in_hand=false": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_electric_guitar",
+      "y": 90
+    },
+    "facing=east,holds=electric_bass,in_hand=false": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_electric_bass",
+      "y": 90
+    },
+    "facing=east,holds=acoustic_guitar,in_hand=false": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_acoustic_guitar",
+      "y": 90
+    },
+    "facing=east,holds=violin,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_violin",
       "y": 90
     },
-    "facing=east,holds=flute": {
+    "facing=east,holds=flute,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_flute",
       "y": 90
     },
-    "facing=east,holds=trumpet": {
+    "facing=east,holds=trumpet,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_trumpet",
       "y": 90
     },
-    "facing=east,holds=viola": {
+    "facing=east,holds=viola,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_viola",
       "y": 90
     },
-    "facing=east,holds=oboe": {
+    "facing=east,holds=oboe,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_oboe",
       "y": 90
     },
-    "facing=east,holds=bassoon": {
+    "facing=east,holds=bassoon,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_bassoon",
       "y": 90
     },
-    "facing=east,holds=shinobue": {
+    "facing=east,holds=shinobue,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_shinobue",
       "y": 90
     },
-    "facing=east,holds=kagura_suzu": {
+    "facing=east,holds=kagura_suzu,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_kagura_suzu",
       "y": 90
     },
-    "facing=east,holds=shakuhachi": {
+    "facing=east,holds=shakuhachi,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_shakuhachi",
       "y": 90
     },
-    "facing=south,holds=none": {
+    "facing=east,in_hand=true": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_none",
+      "y": 90
+    },
+    "facing=south,holds=none,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_none",
       "y": 180
     },
-    "facing=south,holds=violin": {
+    "facing=south,holds=electric_guitar,in_hand=false": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_electric_guitar",
+      "y": 180
+    },
+    "facing=south,holds=electric_bass,in_hand=false": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_electric_bass",
+      "y": 180
+    },
+    "facing=south,holds=acoustic_guitar,in_hand=false": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_acoustic_guitar",
+      "y": 180
+    },
+    "facing=south,holds=violin,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_violin",
       "y": 180
     },
-    "facing=south,holds=flute": {
+    "facing=south,holds=flute,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_flute",
       "y": 180
     },
-    "facing=south,holds=trumpet": {
+    "facing=south,holds=trumpet,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_trumpet",
       "y": 180
     },
-    "facing=south,holds=viola": {
+    "facing=south,holds=viola,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_viola",
       "y": 180
     },
-    "facing=south,holds=oboe": {
+    "facing=south,holds=oboe,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_oboe",
       "y": 180
     },
-    "facing=south,holds=bassoon": {
+    "facing=south,holds=bassoon,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_bassoon",
       "y": 180
     },
-    "facing=south,holds=shinobue": {
+    "facing=south,holds=shinobue,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_shinobue",
       "y": 180
     },
-    "facing=south,holds=kagura_suzu": {
+    "facing=south,holds=kagura_suzu,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_kagura_suzu",
       "y": 180
     },
-    "facing=south,holds=shakuhachi": {
+    "facing=south,holds=shakuhachi,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_shakuhachi",
       "y": 180
     },
-    "facing=west,holds=none": {
+    "facing=south,in_hand=true": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_none",
+      "y": 180
+    },
+    "facing=west,holds=none,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_none",
       "y": 270
     },
-    "facing=west,holds=violin": {
+    "facing=west,holds=electric_guitar,in_hand=false": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_electric_guitar",
+      "y": 270
+    },
+    "facing=west,holds=electric_bass,in_hand=false": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_electric_bass",
+      "y": 270
+    },
+    "facing=west,holds=acoustic_guitar,in_hand=false": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_acoustic_guitar",
+      "y": 270
+    },
+    "facing=west,holds=violin,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_violin",
       "y": 270
     },
-    "facing=west,holds=flute": {
+    "facing=west,holds=flute,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_flute",
       "y": 270
     },
-    "facing=west,holds=trumpet": {
+    "facing=west,holds=trumpet,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_trumpet",
       "y": 270
     },
-    "facing=west,holds=viola": {
+    "facing=west,holds=viola,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_viola",
       "y": 270
     },
-    "facing=west,holds=oboe": {
+    "facing=west,holds=oboe,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_oboe",
       "y": 270
     },
-    "facing=west,holds=bassoon": {
+    "facing=west,holds=bassoon,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_bassoon",
       "y": 270
     },
-    "facing=west,holds=shinobue": {
+    "facing=west,holds=shinobue,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_shinobue",
       "y": 270
     },
-    "facing=west,holds=kagura_suzu": {
+    "facing=west,holds=kagura_suzu,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_kagura_suzu",
       "y": 270
     },
-    "facing=west,holds=shakuhachi": {
+    "facing=west,holds=shakuhachi,in_hand=false": {
       "model": "starbloom_orchestra:block/hexen_music_stand_shakuhachi",
+      "y": 270
+    },
+    "facing=west,in_hand=true": {
+      "model": "starbloom_orchestra:block/hexen_music_stand_none",
       "y": 270
     }
   }

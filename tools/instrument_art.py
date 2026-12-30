@@ -33,7 +33,8 @@ ASSETS = RES / "assets/starbloom_orchestra"
 DATA = RES / "data/starbloom_orchestra"
 YROT = {"north": 0, "east": 90, "south": 180, "west": 270}
 # 琴凳 / 双人琴凳记着坐在上面的人拿的手持乐器
-PLAYS = ("none", "violin", "flute", "trumpet", "viola", "oboe", "bassoon", "shinobue", "kagura_suzu", "shakuhachi")
+GUITARS = ("electric_guitar", "electric_bass", "acoustic_guitar")
+PLAYS = ("none", *GUITARS, "violin", "flute", "trumpet", "viola", "oboe", "bassoon", "shinobue", "kagura_suzu", "shakuhachi")
 
 
 def write(path, obj):
@@ -230,14 +231,15 @@ def mallet():
 # 手持乐器：物品模型 models/item/<名字>.json，使用中（演奏）换成 <名字>_playing（第一人称把乐器摆到下巴、嘴边；
 # overrides 由 instrument_kit.Out.flush 写）。只供渲染的模型（models/item/<名字>_held、hexen_violin_bow，不是物品）：
 # 演奏时画在身上的乐器（弓弦乐器不带弓）、弓、工位上手里的琴槌，模型在 instrument_models/ 里。
-HANDHELD = ("hexen_violin", "hexen_flute", "hexen_trumpet", "hexen_viola", "hexen_oboe", "hexen_bassoon", "shinobue", "kagura_suzu", "shakuhachi")
+HANDHELD = (*GUITARS, "hexen_violin", "hexen_flute", "hexen_trumpet", "hexen_viola", "hexen_oboe", "hexen_bassoon", "shinobue", "kagura_suzu", "shakuhachi")
 
 
 def handheld():
     bs = {}
     for f, y in YROT.items():
         for holds in PLAYS:
-            bs[f"facing={f},holds={holds}"] = {"model": f"starbloom_orchestra:block/hexen_music_stand_{holds}"} | ({"y": y} if y else {})
+            bs[f"facing={f},holds={holds},in_hand=false"] = {"model": f"starbloom_orchestra:block/hexen_music_stand_{holds}"} | ({"y": y} if y else {})
+        bs[f"facing={f},in_hand=true"] = {"model": "starbloom_orchestra:block/hexen_music_stand_none"} | ({"y": y} if y else {})
     write(ASSETS / "blockstates/hexen_music_stand.json", {"variants": bs})
     write(DATA / "loot_tables/blocks/hexen_music_stand.json", loot("hexen_music_stand"))
     shaped("hexen_violin", [" PS", "PSP", "SP "], {"P": "minecraft:jungle_planks", "S": "minecraft:string"})
@@ -480,6 +482,30 @@ def drums():
     shaped("hexen_triangle", [" I ", "I I", "SNS"], {"I": "minecraft:iron_ingot", "S": "minecraft:stick", "N": "minecraft:note_block"})
 
 
+def modern():
+    for name, count in (("electronic_keyboard", 2), ("drum_kit", 6)):
+        write(ASSETS / f"blockstates/{name}.json", multi_part(name, "part", 0, range(count)))
+        write(DATA / f"loot_tables/blocks/{name}.json", loot(name, {"part": "0"}))
+    variants = {}
+    for effect in range(4):
+        model = "pedalboard" if effect == 0 else f"pedalboard_{effect}"
+        for key, value in single(model)["variants"].items():
+            variants[f"{key},effect={effect}"] = value
+    write(ASSETS / "blockstates/pedalboard.json", {"variants": variants})
+    write(DATA / "loot_tables/blocks/pedalboard.json", loot("pedalboard"))
+    wood = "minecraft:dark_oak_planks"
+    iron = "minecraft:iron_ingot"
+    note = "minecraft:note_block"
+    wire = "minecraft:string"
+    red = "minecraft:redstone"
+    for name, body in zip(GUITARS, ("minecraft:red_dye", "minecraft:blue_dye", "minecraft:oak_planks")):
+        shaped(name, [" SI", "PS ", "NDP"], {"P": wood, "I": iron, "S": wire, "D": body, "N": note})
+    shaped("electronic_keyboard", ["IRI", "QNQ", "I I"], {"I": iron, "R": red, "Q": "minecraft:quartz", "N": note})
+    shaped("drum_kit", ["GSG", "LNL", "IBI"], {"G": "minecraft:gold_ingot", "S": "minecraft:stick",
+           "L": "minecraft:leather", "N": note, "I": iron, "B": "minecraft:black_wool"})
+    shaped("pedalboard", ["BRB", "III"], {"B": "minecraft:stone_button", "R": red, "I": iron})
+
+
 def main():
     blockstates()
     loot_and_recipes()
@@ -490,6 +516,7 @@ def main():
     orchestra()
     podium()
     benches()
+    modern()
     drums()
     png(ROOT / "resourcepacks/concert_hall/pack.png", concert_hall_icon())
     # 全部乐器的模型与模型贴图

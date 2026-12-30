@@ -93,18 +93,25 @@ public final class InstrumentGameTests {
         return stack;
     }
 
-    private static CraftingContainer grid(ItemStack... stacks) {
-        TransientCraftingContainer container = new TransientCraftingContainer(new AbstractContainerMenu(null, -1) {
-            @Override
-            public ItemStack quickMoveStack(Player player, int index) {
-                return ItemStack.EMPTY;
-            }
+    /** 显式声明无参构造，避免 javac 给匿名菜单生成两个同名的混淆参数。 */
+    private static final class GridMenu extends AbstractContainerMenu {
+        GridMenu() {
+            super(null, -1);
+        }
 
-            @Override
-            public boolean stillValid(Player player) {
-                return true;
-            }
-        }, stacks.length, 1);
+        @Override
+        public ItemStack quickMoveStack(Player player, int index) {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            return true;
+        }
+    }
+
+    private static CraftingContainer grid(ItemStack... stacks) {
+        TransientCraftingContainer container = new TransientCraftingContainer(new GridMenu(), stacks.length, 1);
         for (int i = 0; i < stacks.length; i++) container.setItem(i, stacks[i]);
         return container;
     }
@@ -322,7 +329,8 @@ public final class InstrumentGameTests {
         h.assertTrue(Instruments.heldKind(new ItemStack(Instruments.VIOLIN.get())) == dev.starbloom.orchestra.music.InstrumentKind.VIOLIN, "violin item kind");
         h.assertTrue(Instruments.heldKind(new ItemStack(Instruments.BLANK_ROLL.get())) == null, "a roll is not an instrument");
         for (Item item : List.of(Instruments.VIOLA.get(), Instruments.OBOE.get(), Instruments.BASSOON.get(),
-                Instruments.SHINOBUE.get(), Instruments.KAGURA_SUZU.get(), Instruments.SHAKUHACHI.get())) {
+                Instruments.SHINOBUE.get(), Instruments.KAGURA_SUZU.get(), Instruments.SHAKUHACHI.get(),
+                Instruments.ELECTRIC_GUITAR.get(), Instruments.ELECTRIC_BASS.get(), Instruments.ACOUSTIC_GUITAR.get())) {
             InstrumentKind kind = Instruments.heldKind(new ItemStack(item));
             h.assertTrue(kind != null && MusicStandBlock.Holds.of(kind).kind() == kind, item + " has its own look on the stand");
         }

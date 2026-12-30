@@ -132,7 +132,7 @@ public class StarbloomBenchBlock extends InstrumentBlock {
         Direction facing = mainState.getValue(FACING);
         return switch (kind) {
             // 方块乐器的 FACING 朝着放置它的人（琴键那一面）：弹的人面朝相反方向
-            case GRAND_PIANO, HARPSICHORD, CELESTA, PIPE_ORGAN -> facing.getOpposite();
+            case GRAND_PIANO, HARPSICHORD, CELESTA, PIPE_ORGAN, ELECTRONIC_KEYBOARD, ELECTRIC_GUITAR, ELECTRIC_BASS, ACOUSTIC_GUITAR -> facing.getOpposite();
             // 竖琴同大提琴：人坐在琴后、和琴朝同一个方向；定音鼓的踏板朝着鼓手，鼓手坐在鼓后、和鼓朝同一个方向
             case CONCERT_HARP, TIMPANI -> facing;
             default -> null;
@@ -177,6 +177,8 @@ public class StarbloomBenchBlock extends InstrumentBlock {
         BlockPos main = block.mainPos(frontState, front);
         BlockState mainState = main.equals(front) ? frontState : level.getBlockState(main);
         if (!(mainState.getBlock() instanceof InstrumentBlock)) return null;
+        if (level.getBlockState(cell).getBlock() instanceof PedalboardBlock
+                && !(block instanceof MusicStandBlock)) return null;
         return performerFacing(block.kind(mainState), mainState) == facing ? main.immutable() : null;
     }
 
@@ -220,6 +222,7 @@ public class StarbloomBenchBlock extends InstrumentBlock {
 
     /** 坐的人双脚在琴凳坐标里的位置（像素；琴凳朝北：x 向东、y 向上、z 向南，原点在主块西北下角）。 */
     public static Vec3 feet(BlockState benchState, boolean linked) {
+        if (benchState.getBlock() instanceof PedalboardBlock) return new Vec3(8, 0, 11);
         float x = benchState.getBlock() instanceof StarbloomBenchBlock b ? b.seatX() : (float) FEET.x;
         return new Vec3(x, FEET.y, FEET.z - (linked ? LINKED_FORWARD : 0));
     }
@@ -234,7 +237,7 @@ public class StarbloomBenchBlock extends InstrumentBlock {
         BlockState state = level.getBlockState(bench);
         if (!(state.getBlock() instanceof StarbloomBenchBlock) || occupant(level, bench) != null) return false;
         if (who.isPassenger()) who.stopRiding();
-        BenchSeat seat = Benches.SEAT.get().create(level);
+        BenchSeat seat = (state.getBlock() instanceof PedalboardBlock ? Benches.PEDAL_POST : Benches.SEAT).get().create(level);
         if (seat == null) return false;
         Direction facing = state.getValue(FACING);
         seat.bind(bench, seatPosition(bench, state, linked(level, bench, state) != null), facing.toYRot());
@@ -292,6 +295,7 @@ public class StarbloomBenchBlock extends InstrumentBlock {
     @Override
     protected @Nullable InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                                       InteractionHand hand, BlockHitResult hit) {
+        if (stack.isEmpty()) return null;
         if (stack.is(Orchestra.BATON.get())) {
             // 指挥棒：关联了乐器的凳子就是那件乐器
             BlockPos instrument = linked(level, pos, state);

@@ -47,6 +47,16 @@
 				"RightLeg": {"rotation": [0, 4, 0]}
 			}
 		},
+		"hold_mainhand#starbloom_orchestra:maid_pose/guitar": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"LeftArm": {"rotation": [-33, 6, 12]},
+				"LeftForeArm": {"rotation": [-50, 0, 0]},
+				"RightArm": {"rotation": [-20, 12, -12]},
+				"RightForeArm": {"rotation": ["-26+ysm.is_passenger*math.sin(query.anim_time*720)*8", 0, 0]}
+			}
+		},
 		"hold_mainhand#starbloom_orchestra:maid_pose/violin": {
 			"loop": true,
 			"animation_length": 1.5,

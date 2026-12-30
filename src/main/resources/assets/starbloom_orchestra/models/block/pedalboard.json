@@ -1,0 +1,1709 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "pedalboard": "starbloom_orchestra:block/instrument/pedalboard",
+    "particle": "starbloom_orchestra:block/instrument/particle_iron"
+  },
+  "loader": "starbloom_orchestra:rotated_cuboids",
+  "cuboids": [
+    {
+      "from": [
+        1.05,
+        0.12,
+        0.42
+      ],
+      "to": [
+        14.95,
+        0.66,
+        5.82
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            7.5,
+            7.5,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            7.5,
+            7.5,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            8.5,
+            7.5,
+            11.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            8.5,
+            7.5,
+            11.0,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            0.5,
+            7.5,
+            3.0
+          ]
+        },
+        "down": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            0.5,
+            7.5,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.25,
+        0,
+        0.68
+      ],
+      "to": [
+        2.1,
+        0.8,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            9.5,
+            10.5,
+            10.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            9.5,
+            10.5,
+            10.0,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            12.0,
+            7.5,
+            14.5,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            12.0,
+            7.5,
+            14.5,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            8.0,
+            4.0,
+            8.5,
+            6.5
+          ]
+        },
+        "down": {
+          "texture": "#pedalboard",
+          "uv": [
+            8.0,
+            4.0,
+            8.5,
+            6.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.9,
+        0,
+        0.68
+      ],
+      "to": [
+        14.75,
+        0.8,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            9.5,
+            10.5,
+            10.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            9.5,
+            10.5,
+            10.0,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            12.0,
+            7.5,
+            14.5,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            12.0,
+            7.5,
+            14.5,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            8.0,
+            4.0,
+            8.5,
+            6.5
+          ]
+        },
+        "down": {
+          "texture": "#pedalboard",
+          "uv": [
+            8.0,
+            4.0,
+            8.5,
+            6.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.94,
+        0.66,
+        0.8
+      ],
+      "to": [
+        5.26,
+        1.59,
+        5.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            9.0,
+            12.5,
+            9.5
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            9.0,
+            12.5,
+            9.5
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            9.0,
+            3.0,
+            9.5
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            9.0,
+            3.0,
+            9.5
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            8.5,
+            0.5,
+            10.0,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.27,
+        1.59,
+        3.54
+      ],
+      "to": [
+        4.93,
+        1.83,
+        5.19
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            13.5,
+            9.0,
+            15.0,
+            9.5
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            13.5,
+            9.0,
+            15.0,
+            9.5
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            5.5,
+            10.5,
+            6.5,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            5.5,
+            10.5,
+            6.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            9.5,
+            4.0,
+            11.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.16,
+        1.83,
+        3.92
+      ],
+      "to": [
+        4.04,
+        2.43,
+        4.76
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            12.5,
+            10.5,
+            13.0,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            12.5,
+            10.5,
+            13.0,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.3,
+        1.59,
+        1.17
+      ],
+      "to": [
+        2.96,
+        2.38,
+        1.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            12.0,
+            1.0,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.27,
+        1.59,
+        1.17
+      ],
+      "to": [
+        3.93,
+        2.38,
+        1.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            12.0,
+            1.0,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.24,
+        1.59,
+        1.17
+      ],
+      "to": [
+        4.9,
+        2.38,
+        1.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            12.0,
+            1.0,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.35,
+        1.59,
+        2.21
+      ],
+      "to": [
+        3.85,
+        1.83,
+        2.71
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            3.5,
+            12.0,
+            4.0,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            3.5,
+            12.0,
+            4.0,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            5.0,
+            12.0,
+            5.5,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            5.0,
+            12.0,
+            5.5,
+            12.5
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            3.5,
+            12.0,
+            4.0,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.34,
+        0.66,
+        0.8
+      ],
+      "to": [
+        9.66,
+        1.59,
+        5.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            10.5,
+            2.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            10.5,
+            2.0,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            4.0,
+            9.0,
+            6.5,
+            9.5
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            4.0,
+            9.0,
+            6.5,
+            9.5
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            13.5,
+            0.5,
+            15.0,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.67,
+        1.59,
+        3.54
+      ],
+      "to": [
+        9.33,
+        1.83,
+        5.19
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            13.5,
+            9.0,
+            15.0,
+            9.5
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            13.5,
+            9.0,
+            15.0,
+            9.5
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            5.5,
+            10.5,
+            6.5,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            5.5,
+            10.5,
+            6.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            9.5,
+            4.0,
+            11.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.56,
+        1.83,
+        3.92
+      ],
+      "to": [
+        8.44,
+        2.43,
+        4.76
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            12.5,
+            10.5,
+            13.0,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            12.5,
+            10.5,
+            13.0,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.7,
+        1.59,
+        1.17
+      ],
+      "to": [
+        7.36,
+        2.38,
+        1.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            12.0,
+            1.0,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.67,
+        1.59,
+        1.17
+      ],
+      "to": [
+        8.33,
+        2.38,
+        1.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            12.0,
+            1.0,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.64,
+        1.59,
+        1.17
+      ],
+      "to": [
+        9.3,
+        2.38,
+        1.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            12.0,
+            1.0,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.75,
+        1.59,
+        2.21
+      ],
+      "to": [
+        8.25,
+        1.83,
+        2.71
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            3.5,
+            12.0,
+            4.0,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            3.5,
+            12.0,
+            4.0,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            5.0,
+            12.0,
+            5.5,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            5.0,
+            12.0,
+            5.5,
+            12.5
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            3.5,
+            12.0,
+            4.0,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.24,
+        0.92,
+        2.15
+      ],
+      "to": [
+        6.39,
+        1.34,
+        2.67
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.6672,
+        0.78,
+        3.175
+      ],
+      "to": [
+        6.6228,
+        1.17,
+        3.525
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            7.5,
+            10.5,
+            8.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            7.5,
+            10.5,
+            8.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            9.5,
+            10.5,
+            10.0,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            9.5,
+            10.5,
+            10.0,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            7.5,
+            10.5,
+            8.5,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#pedalboard",
+          "uv": [
+            7.5,
+            10.5,
+            8.5,
+            11.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.645,
+          0.975,
+          3.35
+        ],
+        "x": 31.9139,
+        "y": -76.2977,
+        "z": -32.6609
+      }
+    },
+    {
+      "from": [
+        10.74,
+        0.66,
+        0.8
+      ],
+      "to": [
+        14.06,
+        1.59,
+        5.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            3.0,
+            10.5,
+            4.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            3.0,
+            10.5,
+            4.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            7.5,
+            9.0,
+            10.0,
+            9.5
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            7.5,
+            9.0,
+            10.0,
+            9.5
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            3.0,
+            4.0,
+            4.5,
+            6.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.07,
+        1.59,
+        3.54
+      ],
+      "to": [
+        13.73,
+        1.83,
+        5.19
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            13.5,
+            9.0,
+            15.0,
+            9.5
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            13.5,
+            9.0,
+            15.0,
+            9.5
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            5.5,
+            10.5,
+            6.5,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            5.5,
+            10.5,
+            6.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            9.5,
+            4.0,
+            11.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.96,
+        1.83,
+        3.92
+      ],
+      "to": [
+        12.84,
+        2.43,
+        4.76
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            12.5,
+            10.5,
+            13.0,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            12.5,
+            10.5,
+            13.0,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.1,
+        1.59,
+        1.17
+      ],
+      "to": [
+        11.76,
+        2.38,
+        1.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            12.0,
+            1.0,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.07,
+        1.59,
+        1.17
+      ],
+      "to": [
+        12.73,
+        2.38,
+        1.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            12.0,
+            1.0,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.04,
+        1.59,
+        1.17
+      ],
+      "to": [
+        13.7,
+        2.38,
+        1.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            14.0,
+            10.5,
+            14.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            0.5,
+            12.0,
+            1.0,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.15,
+        1.59,
+        2.21
+      ],
+      "to": [
+        12.65,
+        1.83,
+        2.71
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            3.5,
+            12.0,
+            4.0,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            3.5,
+            12.0,
+            4.0,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            5.0,
+            12.0,
+            5.5,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            5.0,
+            12.0,
+            5.5,
+            12.5
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            3.5,
+            12.0,
+            4.0,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.64,
+        0.92,
+        2.15
+      ],
+      "to": [
+        10.79,
+        1.34,
+        2.67
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#pedalboard",
+          "uv": [
+            11.0,
+            10.5,
+            11.5,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.0672,
+        0.78,
+        3.175
+      ],
+      "to": [
+        11.0228,
+        1.17,
+        3.525
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pedalboard",
+          "uv": [
+            7.5,
+            10.5,
+            8.5,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#pedalboard",
+          "uv": [
+            7.5,
+            10.5,
+            8.5,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#pedalboard",
+          "uv": [
+            9.5,
+            10.5,
+            10.0,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#pedalboard",
+          "uv": [
+            9.5,
+            10.5,
+            10.0,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#pedalboard",
+          "uv": [
+            7.5,
+            10.5,
+            8.5,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#pedalboard",
+          "uv": [
+            7.5,
+            10.5,
+            8.5,
+            11.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.045,
+          0.975,
+          3.35
+        ],
+        "x": 31.9139,
+        "y": -76.2977,
+        "z": -32.6609
+      }
+    }
+  ]
+}

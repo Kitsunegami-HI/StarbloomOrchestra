@@ -72,7 +72,7 @@ class OrchestraArrangerTest {
         assertEquals(InstrumentKind.GRAND_PIANO, OrchestraArranger.ofProgram(0));
         assertEquals(InstrumentKind.CELLO, OrchestraArranger.ofProgram(42));
         assertEquals(InstrumentKind.TIMPANI, OrchestraArranger.ofProgram(47));
-        assertNull(OrchestraArranger.ofProgram(30));
+        assertEquals(InstrumentKind.ELECTRIC_GUITAR, OrchestraArranger.ofProgram(30));
         assertEquals(InstrumentKind.SHAKUHACHI, OrchestraArranger.ofProgram(77));
         assertEquals(InstrumentKind.SHINOBUE, OrchestraArranger.ofProgram(78), "GM has no shinobue; the whistle stands in");
         assertEquals(78, OrchestraArranger.programOfName("Shinobue"));
@@ -229,7 +229,7 @@ class OrchestraArrangerTest {
         assertArrayEquals(new int[]{1, 1 << 1, 1 << 2, 1 << 3, 0, 1}, masks);
     }
 
-    /** 钢琴旋律加一条鼓（第 10 通道）：大鼓、小军鼓、吊镲、三角铁、通通鼓（没人演奏）各有几个音。 */
+    /** 钢琴旋律加一条鼓（第 10 通道）：大鼓、小军鼓、吊镲、三角铁、通鼓各有几个音。 */
     private static MusicRoll pianoWithDrums() {
         List<MusicRoll.Event> events = new ArrayList<>(pianoPiece().events());
         int[] groove = {36, 42, 38, 42, 36, 42, 38, 49, 81, 45};
@@ -269,12 +269,30 @@ class OrchestraArrangerTest {
         assertEquals(InstrumentKind.SUSPENDED_CYMBAL, InstrumentKind.ofDrumKey(42));
         assertEquals(InstrumentKind.SUSPENDED_CYMBAL, InstrumentKind.ofDrumKey(59));
         assertEquals(InstrumentKind.TRIANGLE, InstrumentKind.ofDrumKey(81));
-        assertNull(InstrumentKind.ofDrumKey(45), "toms have no instrument");
+        assertEquals(InstrumentKind.DRUM_KIT, InstrumentKind.ofDrumKey(45));
+        assertNull(InstrumentKind.ofDrumKey(56), "cowbell is outside this kit");
         assertFalse(InstrumentKind.SUSPENDED_CYMBAL.sounds(45), "a tom key inside the cymbal's key span is still silent");
         assertEquals(81, InstrumentKind.TRIANGLE.fold(81), "drum keys are not folded");
         assertTrue(InstrumentKind.TRIANGLE.playsPart(new MusicRoll.Part("", MusicRoll.DRUMS)));
         assertFalse(InstrumentKind.GRAND_PIANO.playsPart(new MusicRoll.Part("", MusicRoll.DRUMS)));
         assertFalse(InstrumentKind.TRIANGLE.playsPart(new MusicRoll.Part("", 0)));
+    }
+
+    @Test void modernBandTracksAndDrumPrecedence() {
+        assertEquals(InstrumentKind.ELECTRONIC_KEYBOARD, OrchestraArranger.ofProgram(4));
+        assertEquals(InstrumentKind.ACOUSTIC_GUITAR, OrchestraArranger.ofProgram(25));
+        assertEquals(InstrumentKind.ELECTRIC_GUITAR, OrchestraArranger.ofProgram(29));
+        assertEquals(InstrumentKind.ELECTRIC_BASS, OrchestraArranger.ofProgram(34));
+        assertEquals(33, OrchestraArranger.programOfName("Electric Bass Guitar"));
+        assertEquals(33, OrchestraArranger.program(new MusicRoll.Part("Bass", 33)));
+        assertEquals(25, OrchestraArranger.program(new MusicRoll.Part("Guitar", 25)));
+        var snare = m(InstrumentKind.SNARE_DRUM, 0);
+        var kit = m(InstrumentKind.DRUM_KIT, 1);
+        int[] masks = OrchestraArranger.assign(pianoWithDrums(), List.of(snare, kit, m(InstrumentKind.SUSPENDED_CYMBAL, 2),
+            m(InstrumentKind.BASS_DRUM, 3), m(InstrumentKind.TRIANGLE, 4)));
+        assertArrayEquals(new int[]{0, 2, 0, 0, 2}, masks);
+        assertArrayEquals(new int[]{2, 0}, OrchestraArranger.assign(pianoWithDrums(),
+            List.of(snare, new OrchestraArranger.Member(InstrumentKind.DRUM_KIT, 1, 0))));
     }
 
     @Test void orchestralScoresAreNotSplit() {

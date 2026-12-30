@@ -67,9 +67,19 @@ public final class Benches {
     public static final RegistryObject<StarbloomBenchBlock> TIDE = single("tide_bench", MapColor.COLOR_CYAN);
     public static final RegistryObject<StarbloomDuetBenchBlock> TIDE_DUET = duet("tide_duet_bench", MapColor.COLOR_CYAN);
 
+    public static final RegistryObject<PedalboardBlock> PEDALBOARD = OrchestraRegistries.BLOCKS.register("pedalboard",
+        () -> new PedalboardBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
+            .strength(1.0f).sound(SoundType.METAL).noOcclusion()));
+    public static final RegistryObject<Item> PEDALBOARD_ITEM = OrchestraRegistries.ITEMS.register("pedalboard",
+        () -> new BlockItem(PEDALBOARD.get(), new Item.Properties()));
+
     public static final RegistryObject<EntityType<BenchSeat>> SEAT = ENTITY_TYPES.register("bench_seat",
         () -> EntityType.Builder.<BenchSeat>of(BenchSeat::new, MobCategory.MISC).sized(0.25f, 0.25f).noSummon().clientTrackingRange(10)
             .updateInterval(20).build(StarbloomOrchestra.id("bench_seat").toString()));
+    /** 沿用琴凳同步和存盘，独立实体类型让 GeckoLib 按站姿标签匹配。 */
+    public static final RegistryObject<EntityType<BenchSeat>> PEDAL_POST = ENTITY_TYPES.register("pedal_post",
+        () -> EntityType.Builder.<BenchSeat>of(BenchSeat::new, MobCategory.MISC).sized(0.25f, 0.25f).noSummon().clientTrackingRange(10)
+            .updateInterval(20).build(StarbloomOrchestra.id("pedal_post").toString()));
 
     private Benches() {}
 

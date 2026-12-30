@@ -1,7 +1,12 @@
 package dev.starbloom.orchestra.client.music;
 
 import dev.starbloom.orchestra.music.InstrumentKind;
+import dev.starbloom.orchestra.music.BenchSeat;
+import dev.starbloom.orchestra.music.InstrumentSeat;
+import dev.starbloom.orchestra.music.StarbloomBenchBlock;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.client.model.geom.ModelPart;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3f;
@@ -33,10 +38,15 @@ public final class HeldRig {
      * @param move 最近在弹为 1（弓来回、乐器轻摆），否则 0
      */
     public static Place place(InstrumentKind kind, HumanoidModel<?> model, boolean crouching, boolean ahead, boolean leftHanded, float t, float move) {
+        return place(kind, model, crouching, ahead, leftHanded, t, move, null);
+    }
+
+    public static Place place(InstrumentKind kind, HumanoidModel<?> model, boolean crouching, boolean ahead,
+                              boolean leftHanded, float t, float move, @Nullable LivingEntity entity) {
         boolean crouch = crouching && ahead;
         Matrix4f body = frame(model.body, crouch ? 3.2f : 0, crouch ? 0.5f : model.body.xRot);
         Matrix4f head = frame(model.head, crouch ? 4.2f : 0, model.head.xRot);
-        return place(kind, body, head, leftHanded, t, move);
+        return place(kind, body, head, leftHanded, t, move, entity);
     }
 
     /**
@@ -44,7 +54,13 @@ public final class HeldRig {
      * 附属 NPC 用自己的骨架换算到同一套坐标（{@link NpcMusician}），所以手位、乐器位置都是同一份。
      */
     public static Place place(InstrumentKind kind, Matrix4f body, Matrix4f head, boolean leftHanded, float t, float move) {
+        return place(kind, body, head, leftHanded, t, move, null);
+    }
+
+    public static Place place(InstrumentKind kind, Matrix4f body, Matrix4f head, boolean leftHanded, float t, float move,
+                              @Nullable LivingEntity entity) {
         return switch (kind) {
+            case ELECTRIC_GUITAR, ELECTRIC_BASS, ACOUSTIC_GUITAR -> guitar(kind, body, leftHanded, t, move, entity);
             case VIOLIN -> bowedUnderChin(body, leftHanded, t, move, 0.65f, new Vector3f(2.5f, 0.5f, -4.2f));
             case VIOLA -> bowedUnderChin(body, leftHanded, t, move, 0.75f, new Vector3f(2.8f, 0.9f, -4.3f));
             case FLUTE -> flute(head, leftHanded, t, move);
@@ -55,6 +71,46 @@ public final class HeldRig {
             case SHAKUHACHI -> shakuhachi(head, leftHanded, t, move);
             default -> trumpet(head, leftHanded, t, move);
         };
+    }
+
+    /** 吉他的工位和音符只在实际演奏时查询，独立的手位计算不需要加载 Forge 世界接口。 */
+    private record GuitarInput(boolean seated, java.util.List<int[]> notes) {
+        static GuitarInput read(LivingEntity entity) {
+            boolean seated = false;
+            BlockPos at = null;
+            if (entity.getVehicle() instanceof InstrumentSeat seat) {
+                at = seat.instrument();
+            } else if (entity.getVehicle() instanceof BenchSeat seat) {
+                seated = seat.shouldRiderSit();
+                at = StarbloomBenchBlock.linked(entity.level(), seat.bench());
+                if (at == null) at = seat.bench();
+            }
+            return new GuitarInput(seated, VoiceBank.notesAt(at, entity.getId()));
+        }
+    }
+
+    /** 背带挂在肩上，琴桥在惯用手一侧。坐奏时抬琴避开大腿，贝斯琴颈较长、指拨幅度较小。 */
+    private static Place guitar(InstrumentKind kind, Matrix4f body, boolean mirror, float t, float move, @Nullable LivingEntity entity) {
+        boolean bass = kind == InstrumentKind.ELECTRIC_BASS;
+        GuitarInput input = entity == null ? null : GuitarInput.read(entity);
+        boolean seated = input != null && input.seated();
+        float fret = 0.45f;
+        float stroke = move * (float) Math.sin(t * 1.2f);
+        int newest = Integer.MAX_VALUE;
+        if (input != null) {
+            for (int[] note : input.notes()) {
+                if (note[1] >= newest) continue;
+                newest = note[1];
+                fret = net.minecraft.util.Mth.clamp((note[0] - kind.low()) / (float) (kind.high() - kind.low()), 0f, 1f);
+                stroke = (float) (Math.sin(newest * 0.031) * Math.exp(-newest / 105.0));
+            }
+        }
+        float angle = (bass ? -114 : -109) + 1.25f * move * (float) Math.sin(t * 0.28);
+        Vector3f bridge = new Vector3f(-3.6f, seated ? 8.4f : bass ? 11.2f : 10.1f, kind == InstrumentKind.ACOUSTIC_GUITAR ? -5.8f : -4.8f);
+        Matrix4f guitar = local(bridge, new Matrix4f().rotateZ(angle * DEG), 0.79f, 8, 5, 8);
+        return new Place(world(body, guitar, mirror, FLIP_X), null,
+            point(body, guitar, mirror, 8 + stroke * (bass ? 0.75f : 2.0f), 6.6f, 5.4f),
+            point(body, guitar, mirror, 7.5f, (bass ? 20 : 19) - 5 * fret, 6.7f));
     }
 
     private static Matrix4f frame(ModelPart part, float drop, float xRot) {
