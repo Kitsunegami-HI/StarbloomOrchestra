@@ -449,6 +449,10 @@ public final class BatonInput {
     @SubscribeEvent
     static void layers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.CHAT, HUD, BatonInput::hud);
+        event.registerAbove(HUD, StarbloomOrchestra.id("jam_hud"), (g, d) -> {
+            var mc = Minecraft.getInstance();
+            if (!mc.options.hideGui && mc.screen == null) JamClient.hud(g);
+        });
     }
 
     private static void hud(GuiGraphicsExtractor g, DeltaTracker delta) {

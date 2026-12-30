@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I I",
+    " G ",
+    " S "
+  ],
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "G": "minecraft:gold_nugget",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "starbloom_orchestra:jam_tuning_fork",
+    "count": 1
+  }
+}

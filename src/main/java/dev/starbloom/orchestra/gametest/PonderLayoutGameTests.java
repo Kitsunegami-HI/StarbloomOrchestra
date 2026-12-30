@@ -162,6 +162,10 @@ public final class PonderLayoutGameTests {
                 BlockState holding = stand.setValue(MusicStandBlock.HOLDS, MusicStandBlock.Holds.VIOLIN);
                 h.assertTrue(MusicStandBlock.seatedPlayer(level, p.abs(STAND), holding) == null, "a stand holding a violin is the violin itself");
             }
+            case "jam_session" -> {
+                h.assertTrue(level.getBlockEntity(p.abs(JAM_BOX)) instanceof dev.starbloom.orchestra.music.orchestra.MusicBoxEntity, "jam box");
+                h.assertTrue(InstrumentBlock.entityAt(level, p.abs(JAM_KEYS.east())).kind() == InstrumentKind.ELECTRONIC_KEYBOARD, "jam keys");
+            }
             case "modern_band" -> {
                 BlockPos stand = p.abs(BAND_STAND);
                 level.setBlockAndUpdate(stand, level.getBlockState(stand)

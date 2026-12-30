@@ -101,15 +101,23 @@ public final class MusicClient {
     // —— 网络 ——
 
     @SubscribeEvent
+    static void jamKey(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
+        event.register(JamClient.KEY);
+    }
+
+    @SubscribeEvent
     static void packets(RegisterClientPayloadHandlersEvent event) {
         event.register(MusicPayloads.LiveNotesOut.TYPE, (p, c) -> c.enqueueWork(() -> heard(p)));
         event.register(MusicPayloads.Playback.TYPE, (p, c) -> c.enqueueWork(() -> playback(p)));
         event.register(MusicPayloads.RollData.TYPE, (p, c) -> c.enqueueWork(() -> rollData(p)));
         event.register(MusicPayloads.HeldNotesOut.TYPE, (p, c) -> c.enqueueWork(() -> heardHeld(p)));
+        event.register(dev.starbloom.orchestra.music.orchestra.JamPackets.State.TYPE,
+            (p, ctx) -> ctx.enqueueWork(() -> JamClient.receive(p.data())));
     }
 
     @SubscribeEvent
     static void loggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        JamClient.clear();
         TRACKS.clear();
         SCHEDULE.clear();
         ROLLS.clear();
@@ -150,6 +158,7 @@ public final class MusicClient {
                 TRACKS.remove(t.pos);
             }
         }
+        JamClient.frame(now);
         if (preview != null) preview.advance(now);
     }
 
@@ -158,6 +167,7 @@ public final class MusicClient {
         flushLive();
         flushHeld();
         VoiceBank.tickOrgans();
+        JamClient.tick();
         prewarmHeld();
     }
 
@@ -405,6 +415,9 @@ public final class MusicClient {
         @Nullable Clock shared;
         /** 乐团成员：演奏 {@link dev.starbloom.orchestra.music.orchestra.OrchestraScore} 那一份总谱（钢琴曲拆出的声部也在里面）。 */
         boolean ensemble;
+        // 随身乐手随实体移动，方块乐器仍按主块和音源中心定位。
+        int follow = -1;
+        @Nullable InstrumentKind carried;
         /** 乐团里各声部的响度（倍数；为空时都是 1）。 */
         float @Nullable [] gains;
 
@@ -456,7 +469,10 @@ public final class MusicClient {
                 if (roll != null && ensemble) roll = dev.starbloom.orchestra.music.orchestra.OrchestraScore.of(roll).roll();
                 if (roll == null) return;
             }
-            InstrumentKind kind = kindAt(this.pos);
+            var level = Minecraft.getInstance().level;
+            var who = follow < 0 || level == null ? null : level.getEntity(follow);
+            if (follow >= 0 && who == null) return;
+            InstrumentKind kind = follow < 0 ? kindAt(this.pos) : carried;
             if (kind == null) return;
             if (shiftsFor != kind) {
                 // 纸带和乐器都知道了：按乐器音域定各声部的移调，把要用到的采样先解码好（合奏开始时不会慢半拍、漏音）
@@ -467,8 +483,9 @@ public final class MusicClient {
             if (!playing) return;
             int pos = positionMs(now);
             if (needSeek) seek(pos);
-            boolean hear = audible(this.pos);
-            Vec3 at = centerAt(this.pos);
+            boolean hear = audible(who == null ? this.pos : who.blockPosition());
+            Vec3 at = who == null ? centerAt(this.pos) : who.position().add(0, 1, 0);
+            if (who != null) VoiceBank.follow(key, kind, this.pos, who.getId(), at);
             var ev = roll.events();
             while (cursor < ev.size() && ev.get(cursor).timeMs() <= pos) {
                 MusicRoll.Event e = ev.get(cursor++);
