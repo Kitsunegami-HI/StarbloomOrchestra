@@ -225,7 +225,7 @@ public class InstrumentBlockEntity extends BlockEntity {
 
     /** 播放纸带槽里的纸带；暂停中则从暂停处继续。跟着乐团演奏时不放自己的纸带。 */
     public boolean play() {
-        if (level == null || !playable() || conductedBy != null) return false;
+        if (level == null || !playable() || conductedBy != null || inJam()) return false;
         if (playing != null && pausedAt >= 0) {
             startOffsetMs = pausedAt;
             startTick = level.getGameTime();
@@ -240,7 +240,15 @@ public class InstrumentBlockEntity extends BlockEntity {
         return true;
     }
 
+    private boolean inJam() {
+        return level instanceof ServerLevel server && dev.starbloom.orchestra.music.orchestra.JamSessions.playing(server, worldPosition);
+    }
+
     public void playTemporary(UUID id, long hash, int durationMs) {
+        if (inJam() || conductedBy != null) {
+            RollStore.dropTemporary(id);
+            return;
+        }
         stopPlayback();
         start(id, hash, durationMs, true);
     }

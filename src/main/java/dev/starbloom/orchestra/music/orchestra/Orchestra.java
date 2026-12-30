@@ -41,12 +41,24 @@ public final class Orchestra {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> BATON_PODIUM =
         COMPONENTS.registerComponentType("baton_podium", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 
+    public static final DeferredItem<TuningForkItem> FORK = OrchestraRegistries.ITEMS.registerItem(
+        "jam_tuning_fork", p -> new TuningForkItem(p.stacksTo(1)));
+    public static final DeferredBlock<MusicBoxBlock> BOX = OrchestraRegistries.BLOCKS.registerBlock("jam_music_box",
+        MusicBoxBlock::new, net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
+            .strength(1.8f).sound(SoundType.WOOD).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+            .lightLevel(s -> s.getValue(MusicBoxBlock.PLAYING) ? 7 : 0));
+    public static final DeferredItem<?> BOX_ITEM = OrchestraRegistries.ITEMS.registerSimpleBlockItem("jam_music_box", BOX);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MusicBoxEntity>> BOX_ENTITY =
+        BLOCK_ENTITIES.register("jam_music_box", () -> BlockEntityType.Builder.of(MusicBoxEntity::new, BOX.get()).build(null));
+
     private Orchestra() {}
 
     public static void register(IEventBus bus) {
         BLOCK_ENTITIES.register(bus);
         COMPONENTS.register(bus);
         bus.addListener(Orchestra::payloads);
+        bus.addListener(JamPackets::register);
+        JamSessions.register();
         // 指挥状态下左键不攻击生物、不挖方块：客户端已经不发，这里防别的客户端或延迟
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.AttackEntityEvent e) -> {
             if (PodiumBlock.conducting(e.getEntity())) e.setCanceled(true);

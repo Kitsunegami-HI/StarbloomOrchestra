@@ -53,6 +53,7 @@ public class PonderViews implements UIScenario {
     private static final List<Shot> SHOTS = List.of(
         new Shot("benches", Instruments.GRAND_PIANO_ITEM, 4),
         new Shot("music_stand", Instruments.MUSIC_STAND_ITEM, 3),
+        new Shot("jam_session", Orchestra.FORK, 4),
         new Shot("modern_band", Instruments.ELECTRIC_GUITAR, 6),
         new Shot("posts_strings", Instruments.CELLO_ITEM, 2),
         new Shot("posts_mallets", Instruments.GLOCKENSPIEL_ITEM, 2),

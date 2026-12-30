@@ -43,6 +43,16 @@ Ponder 库和它要求的 Flywheel 都打包在 jar 里。
 [docs/HEXENWALD_INSTRUMENTS.md](docs/HEXENWALD_INSTRUMENTS.md)（第一批乐器、打孔纸带、MIDI）、[docs/PIPE_ORGAN.md](docs/PIPE_ORGAN.md)（管风琴）、
 [docs/JAPANESE_INSTRUMENTS.md](docs/JAPANESE_INSTRUMENTS.md)（篠笛、尺八、神乐铃）。
 
+## 即兴合奏
+
+不用指挥台也能组队。按 **J** 打开合奏，拿好乐器点「加入」，或从乐器演奏页点「合奏」。每队最多 8 席，活动半径 32 格。
+
+- **合奏音叉**：右键乐器、谱架或持琴生物加入，再点移出。点玩家发送邀请，由对方确认。右键空气选曲，潜行右键空气快捷开停。
+- **合奏音乐盒**：把已写好的纸带放进盒中，用音叉点盒再点乐器。空盒也能接收附近自己的临时编制和总谱。红石每次通电切换开停，潜行空手右键取出纸带。
+- 自动组合无需玩家留守。临时队伍演完当前曲，音乐盒可循环。手动模式可自己接管声部，自由模式不占声部，无纸带时共享节拍。
+
+详见 [即兴合奏和音乐盒](docs/ORCHESTRA.md#jam-session)。对着音叉或音乐盒按住 **W** 可以看思索演示。
+
 ## 现代乐队
 
 | 乐器 | 摆放和演奏 |
