@@ -58,9 +58,17 @@ public final class Instruments {
         return OrchestraRegistries.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
     }
 
-    public static final RegistryObject<GrandPianoBlock> GRAND_PIANO = OrchestraRegistries.BLOCKS.register(
-        "starbloom_grand_piano", () -> new GrandPianoBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(2.5f).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK)));
+    /** 不同外观用同一个方块类和方块实体，音色、琴凳和乐团只认 GRAND_PIANO。 */
+    private static RegistryObject<GrandPianoBlock> piano(String name, MapColor color) {
+        return OrchestraRegistries.BLOCKS.register(name, () -> new GrandPianoBlock(
+            BlockBehaviour.Properties.of().mapColor(color).strength(2.5f).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK)));
+    }
+
+    public static final RegistryObject<GrandPianoBlock> GRAND_PIANO = piano("starbloom_grand_piano", MapColor.QUARTZ);
+    public static final RegistryObject<GrandPianoBlock> NOCTURNE = piano("nocturne_grand_piano", MapColor.COLOR_BLACK);
+    public static final RegistryObject<GrandPianoBlock> AUTUMN = piano("autumn_grand_piano", MapColor.TERRACOTTA_RED);
+    public static final RegistryObject<GrandPianoBlock> TIDE = piano("tide_grand_piano", MapColor.COLOR_CYAN);
+
     public static final RegistryObject<ConcertHarpBlock> CONCERT_HARP = OrchestraRegistries.BLOCKS.register(
         "hexen_concert_harp", () -> new ConcertHarpBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(1.5f).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK)));
@@ -100,6 +108,9 @@ public final class Instruments {
             InstrumentKind.HARPSICHORD, Block.box(1, 0, 0, 15, 15, 16), Block.box(2, 0, 0, 14, 15, 14)));
 
     public static final RegistryObject<Item> GRAND_PIANO_ITEM = blockItem("starbloom_grand_piano", GRAND_PIANO);
+    public static final RegistryObject<Item> NOCTURNE_ITEM = blockItem(NOCTURNE.getId().getPath(), NOCTURNE);
+    public static final RegistryObject<Item> AUTUMN_ITEM = blockItem(AUTUMN.getId().getPath(), AUTUMN);
+    public static final RegistryObject<Item> TIDE_ITEM = blockItem(TIDE.getId().getPath(), TIDE);
     public static final RegistryObject<Item> CONCERT_HARP_ITEM = blockItem("hexen_concert_harp", CONCERT_HARP);
 
     public static final RegistryObject<Item> ORGAN_CONSOLE_ITEM = blockItem("hexen_organ_console", ORGAN_CONSOLE);
@@ -198,9 +209,12 @@ public final class Instruments {
     public static final RegistryObject<Item> MUSIC_ROLL_ITEM = OrchestraRegistries.ITEMS.register("music_roll", () -> new MusicRollItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<BlockEntityType<InstrumentBlockEntity>> INSTRUMENT_ENTITY =
-        BLOCK_ENTITIES.register("instrument", () -> BlockEntityType.Builder.of(InstrumentBlockEntity::new, GRAND_PIANO.get(), CONCERT_HARP.get(), ORGAN_CONSOLE.get(),
+        BLOCK_ENTITIES.register("instrument", () -> BlockEntityType.Builder.of(InstrumentBlockEntity::new,
+            GRAND_PIANO.get(), NOCTURNE.get(), AUTUMN.get(), TIDE.get(), CONCERT_HARP.get(), ORGAN_CONSOLE.get(),
             GLOCKENSPIEL.get(), CELESTA.get(), TUBULAR_BELLS.get(), HARPSICHORD.get(), MUSIC_STAND.get(),
             CELLO.get(), DOUBLE_BASS.get(), TIMPANI.get(), Benches.BENCH.get(), Benches.DUET.get(),
+            Benches.NOCTURNE.get(), Benches.NOCTURNE_DUET.get(), Benches.AUTUMN.get(), Benches.AUTUMN_DUET.get(),
+            Benches.TIDE.get(), Benches.TIDE_DUET.get(),
             BASS_DRUM.get(), SNARE_DRUM.get(), SUSPENDED_CYMBAL.get(), TRIANGLE.get()).build(null));
 
     public static final RegistryObject<RecipeSerializer<RollCopyRecipe>> ROLL_COPY =

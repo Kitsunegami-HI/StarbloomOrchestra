@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": [
+    {
+      "item": "starbloom_orchestra:starbloom_bench"
+    },
+    {
+      "item": "starbloom_orchestra:nocturne_bench"
+    },
+    {
+      "item": "starbloom_orchestra:autumn_bench"
+    }
+  ],
+  "result": "starbloom_orchestra:tide_bench",
+  "count": 1
+}
