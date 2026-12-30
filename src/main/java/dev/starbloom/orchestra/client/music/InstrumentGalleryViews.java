@@ -197,6 +197,21 @@ public class InstrumentGalleryViews implements UIScenario {
         shot(s, "wagakki_stands", 8.0, 2.0, -13.4, 180f, 20f);
         shot(s, "back", 0, 7, -22, 0f, 22f);
         shot(s, "back_keyboards", -9, 2.8, -4.5, 0f, 22f);
+        // 留出一格摆同款单人凳，双人凳的主块在键盘左侧，两格居中对着琴键。
+        s.server("stage piano finishes", ctx -> {
+            var level = ctx.server().overworld();
+            var pianos = List.of(Instruments.NOCTURNE.get(), Instruments.AUTUMN.get(), Instruments.TIDE.get());
+            var singles = List.of(Benches.NOCTURNE.get(), Benches.AUTUMN.get(), Benches.TIDE.get());
+            var duets = List.of(Benches.NOCTURNE_DUET.get(), Benches.AUTUMN_DUET.get(), Benches.TIDE_DUET.get());
+            for (int i = 0; i < pianos.size(); i++) {
+                var pos = ORIGIN.offset(12 + 3 * i, 1, -14);
+                put(level, pos, pianos.get(i));
+                put(level, pos.south().west(), duets.get(i).defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+                put(level, pos.south().east(), singles.get(i).defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+            }
+        });
+        shot(s, "piano_finishes", 15.5, 3.3, -8.8, 180f, 32f);
+        shot(s, "piano_benches", 15.5, 1.9, -10.8, 180f, 31f);
         s.step("show the HUD", ctx -> Minecraft.getInstance().options.hideGui = false)
             .setGameMode(GameType.SURVIVAL)
             .server("fill the inventory", ctx -> {

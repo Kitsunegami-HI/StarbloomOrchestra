@@ -18,6 +18,14 @@ from pathlib import Path
 
 from PIL import Image
 
+import instrument_models
+from instrument_models.pianos import FINISHES
+from instrument_models.piano_benches import bench_name
+
+PIANOS = ("starbloom_grand_piano", *(f.name for f in FINISHES))
+BENCHES = ("starbloom_bench", *(bench_name(f, False) for f in FINISHES))
+DUETS = ("starbloom_duet_bench", *(bench_name(f, True) for f in FINISHES))
+
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "src/main/resources"
 ASSETS = RES / "assets/starbloom_orchestra"
@@ -48,8 +56,8 @@ def single(name, turn=0):
                          for f, y in YROT.items()}}
 
 
-def two_part(name, prop, main_value, values):
-    """两格的乐器：prop=main_value 的那格画主模型（跟着朝向转），另一格是只有粒子的 _part。"""
+def multi_part(name, prop, main_value, values):
+    """多格乐器：prop=main_value 的那格画主模型（跟着朝向转），其余格是只有粒子的 _part。"""
     variants = {}
     for f, y in YROT.items():
         for v in values:
@@ -57,35 +65,27 @@ def two_part(name, prop, main_value, values):
             variants[f"facing={f},{prop}={v}"] = {"model": f"starbloom_orchestra:block/{m}"} | ({"y": y} if y and v == main_value else {})
     return {"variants": variants}
 
+
 def blockstates():
-    yrot = {"north": 0, "east": 90, "south": 180, "west": 270}
-    variants = {}
-    for facing, y in yrot.items():
-        for part in range(4):
-            model = "starbloom_grand_piano" if part == 0 else "starbloom_grand_piano_part"
-            v = {"model": f"starbloom_orchestra:block/{model}"}
-            if y and part == 0:
-                v["y"] = y
-            variants[f"facing={facing},part={part}"] = v
-    write(ASSETS / "blockstates/starbloom_grand_piano.json", {"variants": variants})
-    variants = {}
-    for facing, y in yrot.items():
-        for half in ("lower", "upper"):
-            model = "hexen_concert_harp" if half == "lower" else "hexen_concert_harp_part"
-            v = {"model": f"starbloom_orchestra:block/{model}"}
-            if y and half == "lower":
-                v["y"] = y
-            variants[f"facing={facing},half={half}"] = v
-    write(ASSETS / "blockstates/hexen_concert_harp.json", {"variants": variants})
+    for name in PIANOS:
+        write(ASSETS / f"blockstates/{name}.json", multi_part(name, "part", 0, range(4)))
+    write(ASSETS / "blockstates/hexen_concert_harp.json", multi_part("hexen_concert_harp", "half", "lower", ("lower", "upper")))
+
+
+def restyle(names):
+    """切石机只在同一种乐器或同一宽度的琴凳之间一换一。"""
+    for name in names:
+        write(DATA / f"recipe/restyle_{name}.json", {
+            "type": "minecraft:stonecutting",
+            "ingredient": [ingredient(f"starbloom_orchestra:{other}") for other in names if other != name],
+            "result": {"id": f"starbloom_orchestra:{name}", "count": 1}})
+
 
 def loot_and_recipes():
-    def loot(block, prop, value):
-        return {"type": "minecraft:block", "pools": [{"rolls": 1, "conditions": [
-            {"condition": "minecraft:survives_explosion"},
-            {"condition": "minecraft:block_state_property", "block": f"starbloom_orchestra:{block}", "properties": {prop: value}}],
-            "entries": [{"type": "minecraft:item", "name": f"starbloom_orchestra:{block}"}]}]}
-    write(DATA / "loot_table/blocks/starbloom_grand_piano.json", loot("starbloom_grand_piano", "part", "0"))
-    write(DATA / "loot_table/blocks/hexen_concert_harp.json", loot("hexen_concert_harp", "half", "lower"))
+    restyle(PIANOS)
+    for name in PIANOS:
+        write(DATA / f"loot_table/blocks/{name}.json", loot(name, {"part": "0"}))
+    write(DATA / "loot_table/blocks/hexen_concert_harp.json", loot("hexen_concert_harp", {"half": "lower"}))
     write(DATA / "recipe/starbloom_grand_piano.json", {
         "type": "minecraft:crafting_shaped", "category": "misc",
         "pattern": ["QGQ", "PNP", "S S"],
@@ -211,8 +211,8 @@ def organ():
 def mallet():
     write(ASSETS / "blockstates/hexen_glockenspiel.json", single("hexen_glockenspiel"))
     write(ASSETS / "blockstates/hexen_celesta.json", single("hexen_celesta"))
-    write(ASSETS / "blockstates/hexen_tubular_bells.json", two_part("hexen_tubular_bells", "half", "lower", ("lower", "upper")))
-    write(ASSETS / "blockstates/hexen_harpsichord.json", two_part("hexen_harpsichord", "tail", "false", ("false", "true")))
+    write(ASSETS / "blockstates/hexen_tubular_bells.json", multi_part("hexen_tubular_bells", "half", "lower", ("lower", "upper")))
+    write(ASSETS / "blockstates/hexen_harpsichord.json", multi_part("hexen_harpsichord", "tail", "false", ("false", "true")))
     write(DATA / "loot_table/blocks/hexen_glockenspiel.json", loot("hexen_glockenspiel"))
     write(DATA / "loot_table/blocks/hexen_celesta.json", loot("hexen_celesta"))
     write(DATA / "loot_table/blocks/hexen_tubular_bells.json", loot("hexen_tubular_bells", {"half": "lower"}))
@@ -273,7 +273,7 @@ def orchestra():
     write(ASSETS / "blockstates/hexen_timpani.json", single("hexen_timpani"))
     write(DATA / "loot_table/blocks/hexen_timpani.json", loot("hexen_timpani"))
     for name in ("hexen_cello", "hexen_double_bass"):
-        write(ASSETS / f"blockstates/{name}.json", two_part(name, "half", "lower", ("lower", "upper")))
+        write(ASSETS / f"blockstates/{name}.json", multi_part(name, "half", "lower", ("lower", "upper")))
         write(DATA / f"loot_table/blocks/{name}.json", loot(name, {"half": "lower"}))
     shaped("hexen_cello", [" PS", "PNP", "SP "], {"P": "minecraft:jungle_planks", "S": "minecraft:string", "N": "minecraft:note_block"})
     shaped("hexen_double_bass", [" PS", "PNP", "PPS"], {"P": "minecraft:dark_oak_planks", "S": "minecraft:string", "N": "minecraft:note_block"})
@@ -438,28 +438,26 @@ def podium():
                                              "result": {"id": "starbloom_orchestra:hexen_baton", "count": 1}})
 
 
-def bench():
-    variants = {}
-    for f, y in YROT.items():
-        for plays in PLAYS:
-            variants[f"facing={f},plays={plays}"] = {"model": "starbloom_orchestra:block/starbloom_bench"} | ({"y": y} if y else {})
-    write(ASSETS / "blockstates/starbloom_bench.json", {"variants": variants})
-    write(DATA / "loot_table/blocks/starbloom_bench.json", loot("starbloom_bench"))
+def benches():
+    restyle(BENCHES)
+    restyle(DUETS)
     shaped("starbloom_bench", ["RRR", "PGP", "P P"], {"R": "minecraft:red_wool", "P": "minecraft:dark_oak_planks", "G": "minecraft:gold_nugget"})
-
-
-def duet_bench():
-    variants = {}
-    for f, y in YROT.items():
-        for plays in PLAYS:
-            for side in ("false", "true"):
-                model = "starbloom_duet_bench_part" if side == "true" else "starbloom_duet_bench"
-                variants[f"facing={f},plays={plays},side={side}"] = {"model": f"starbloom_orchestra:block/{model}"} | ({"y": y} if y and side == "false" else {})
-    write(ASSETS / "blockstates/starbloom_duet_bench.json", {"variants": variants})
-    write(DATA / "loot_table/blocks/starbloom_duet_bench.json", loot("starbloom_duet_bench", {"side": "false"}))
-    write(DATA / "recipe/starbloom_duet_bench.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
-        "ingredients": [ingredient("starbloom_orchestra:starbloom_bench"), ingredient("starbloom_orchestra:starbloom_bench")],
-        "result": {"id": "starbloom_orchestra:starbloom_duet_bench", "count": 1}})
+    for single_name, duet in zip(BENCHES, DUETS):
+        variants, wide = {}, {}
+        for f, y in YROT.items():
+            rotation = {"y": y} if y else {}
+            for plays in PLAYS:
+                key = f"facing={f},plays={plays}"
+                variants[key] = {"model": f"starbloom_orchestra:block/{single_name}"} | rotation
+                wide[key + ",side=false"] = {"model": f"starbloom_orchestra:block/{duet}"} | rotation
+                wide[key + ",side=true"] = {"model": f"starbloom_orchestra:block/{duet}_part"}
+        write(ASSETS / f"blockstates/{single_name}.json", {"variants": variants})
+        write(ASSETS / f"blockstates/{duet}.json", {"variants": wide})
+        write(DATA / f"loot_table/blocks/{single_name}.json", loot(single_name))
+        write(DATA / f"loot_table/blocks/{duet}.json", loot(duet, {"side": "false"}))
+        write(DATA / f"recipe/{duet}.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
+            "ingredients": [ingredient(f"starbloom_orchestra:{single_name}")] * 2,
+            "result": {"id": f"starbloom_orchestra:{duet}", "count": 1}})
 
 
 # —— 大鼓、小军鼓、吊镲、三角铁（无音高打击乐，docs/ORCHESTRA.md 第 20 节；模型在 instrument_models/drums.py）——
@@ -490,13 +488,10 @@ def main():
     handheld()
     orchestra()
     podium()
-    bench()
-    duet_bench()
+    benches()
     drums()
     png(ROOT / "resourcepacks/concert_hall/pack.png", concert_hall_icon())
     # 全部乐器的模型与模型贴图
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import instrument_models
     instrument_models.build_all()
     if len(sys.argv) > 1:
         banner_previews(Path(sys.argv[1]))

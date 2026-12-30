@@ -42,6 +42,29 @@ public final class Benches {
     public static final DeferredBlock<StarbloomDuetBenchBlock> DUET = OrchestraRegistries.BLOCKS.registerBlock("starbloom_duet_bench",
         StarbloomDuetBenchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(1.0f).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<?> DUET_ITEM = OrchestraRegistries.ITEMS.registerSimpleBlockItem("starbloom_duet_bench", DUET);
+
+    /** 凳面配色随款式变化，座位和关联逻辑仍由原两种琴凳处理。 */
+    private static DeferredBlock<StarbloomBenchBlock> single(String name, MapColor color) {
+        var block = OrchestraRegistries.BLOCKS.registerBlock(name, StarbloomBenchBlock::new,
+            BlockBehaviour.Properties.of().mapColor(color).strength(1.0f).sound(SoundType.WOOD).noOcclusion());
+        OrchestraRegistries.ITEMS.registerSimpleBlockItem(name, block);
+        return block;
+    }
+
+    private static DeferredBlock<StarbloomDuetBenchBlock> duet(String name, MapColor color) {
+        var block = OrchestraRegistries.BLOCKS.registerBlock(name, StarbloomDuetBenchBlock::new,
+            BlockBehaviour.Properties.of().mapColor(color).strength(1.0f).sound(SoundType.WOOD).noOcclusion());
+        OrchestraRegistries.ITEMS.registerSimpleBlockItem(name, block);
+        return block;
+    }
+
+    public static final DeferredBlock<StarbloomBenchBlock> NOCTURNE = single("nocturne_bench", MapColor.COLOR_BLUE);
+    public static final DeferredBlock<StarbloomDuetBenchBlock> NOCTURNE_DUET = duet("nocturne_duet_bench", MapColor.COLOR_BLUE);
+    public static final DeferredBlock<StarbloomBenchBlock> AUTUMN = single("autumn_bench", MapColor.COLOR_RED);
+    public static final DeferredBlock<StarbloomDuetBenchBlock> AUTUMN_DUET = duet("autumn_duet_bench", MapColor.COLOR_RED);
+    public static final DeferredBlock<StarbloomBenchBlock> TIDE = single("tide_bench", MapColor.COLOR_CYAN);
+    public static final DeferredBlock<StarbloomDuetBenchBlock> TIDE_DUET = duet("tide_duet_bench", MapColor.COLOR_CYAN);
+
     public static final DeferredHolder<EntityType<?>, EntityType<BenchSeat>> SEAT = ENTITY_TYPES.register("bench_seat",
         () -> EntityType.Builder.<BenchSeat>of(BenchSeat::new, MobCategory.MISC).sized(0.25f, 0.25f).noSummon().clientTrackingRange(10)
             .updateInterval(20).build(StarbloomOrchestra.id("bench_seat").toString()));
