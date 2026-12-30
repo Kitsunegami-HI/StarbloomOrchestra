@@ -5,6 +5,14 @@
 
 本分支 `mc/1.20.1` 是 Minecraft 1.20.1 / Forge 47.4.0 那条线；下面「移植到 Minecraft 1.20.1 / Forge 47.4.0」以外的各节分别来自 `mc/1.21.1` 与 `main`（26.1）的历史记录，不代表已在 1.20.1 验证过。
 
+## 三角钢琴与配套琴凳（1.20.1，2026-12-30）
+
+- 本分支重新生成资源。九个新主模型通过预算、边界和共面检查，原款模型、贴图和配方未变。带本版车万女仆编译并打包。
+- 单元测试通过 83 项，管风琴试听跳过 1 项。
+- 服务端世界测试带车万女仆，37/37 通过。新增 `instrument_piano_finishes`、`instrument_bench_finishes`，检查三类各 12 个换款方向、同款合成、琴凳与钢琴的关联、方块实体和拆除掉落。
+- 实际客户端未加载车万女仆。在临时菜单检查中绘制八款琴凳，核对英文名、物品图标和四方向模型加载。首次启动在 `MusicianPoses` 遇到 Forge 强转非生物渲染器的异常，改用渲染器表后启动成功。没有验证世界里的摆放渲染。
+- 未验证新款的实际演奏、按住 W 的界面、女仆演奏姿势、多人和光影包。
+
 ## 移植到 Minecraft 1.20.1 / Forge 47.4.0
 
 基于 `mc/1.21.1` 移植到 Minecraft 1.20.1 / Forge 47.4.0（Java 17、Parchment `2023.09.03`、`net.neoforged.moddev.legacyforge` `2.0.148`）。Ponder 使用官方 `Ponder-Forge-1.20.1:1.0.92`（内含 catnip）并通过 `jarJar` 与 `flywheel-forge-1.20.1:1.0.6` 一同打包；按要求排除 Logos 附属 `LegacyIds` 及 LDLib2 UI 测试套件（`*Views.java`、`gradle/ldlib2-uitest.gradle`、`TestTravel.java`）；使用 `SimpleChannel` 实现 `OrchestraNetwork`，补充 `BatonTurnMixin` 并适配所有 10 个 Mixin、资源格式（`pack_format: 15`、`DataVersion: 3465`）与 Forge 1.20.1 事件/渲染接口。

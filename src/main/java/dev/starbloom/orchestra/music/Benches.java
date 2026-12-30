@@ -44,6 +44,29 @@ public final class Benches {
         () -> new StarbloomDuetBenchBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(1.0f).sound(SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<Item> DUET_ITEM = OrchestraRegistries.ITEMS.register("starbloom_duet_bench",
         () -> new BlockItem(DUET.get(), new Item.Properties()));
+
+    /** 凳面配色随款式变化，座位和关联逻辑仍由原两种琴凳处理。 */
+    private static RegistryObject<StarbloomBenchBlock> single(String name, MapColor color) {
+        var block = OrchestraRegistries.BLOCKS.register(name, () -> new StarbloomBenchBlock(
+            BlockBehaviour.Properties.of().mapColor(color).strength(1.0f).sound(SoundType.WOOD).noOcclusion()));
+        OrchestraRegistries.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        return block;
+    }
+
+    private static RegistryObject<StarbloomDuetBenchBlock> duet(String name, MapColor color) {
+        var block = OrchestraRegistries.BLOCKS.register(name, () -> new StarbloomDuetBenchBlock(
+            BlockBehaviour.Properties.of().mapColor(color).strength(1.0f).sound(SoundType.WOOD).noOcclusion()));
+        OrchestraRegistries.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        return block;
+    }
+
+    public static final RegistryObject<StarbloomBenchBlock> NOCTURNE = single("nocturne_bench", MapColor.COLOR_BLUE);
+    public static final RegistryObject<StarbloomDuetBenchBlock> NOCTURNE_DUET = duet("nocturne_duet_bench", MapColor.COLOR_BLUE);
+    public static final RegistryObject<StarbloomBenchBlock> AUTUMN = single("autumn_bench", MapColor.COLOR_RED);
+    public static final RegistryObject<StarbloomDuetBenchBlock> AUTUMN_DUET = duet("autumn_duet_bench", MapColor.COLOR_RED);
+    public static final RegistryObject<StarbloomBenchBlock> TIDE = single("tide_bench", MapColor.COLOR_CYAN);
+    public static final RegistryObject<StarbloomDuetBenchBlock> TIDE_DUET = duet("tide_duet_bench", MapColor.COLOR_CYAN);
+
     public static final RegistryObject<EntityType<BenchSeat>> SEAT = ENTITY_TYPES.register("bench_seat",
         () -> EntityType.Builder.<BenchSeat>of(BenchSeat::new, MobCategory.MISC).sized(0.25f, 0.25f).noSummon().clientTrackingRange(10)
             .updateInterval(20).build(StarbloomOrchestra.id("bench_seat").toString()));

@@ -1,0 +1,107 @@
+{
+  "parent": "starbloom_orchestra:block/tide_grand_piano",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        3.566,
+        -0.853,
+        0.0
+      ],
+      "scale": [
+        0.3709,
+        0.3709,
+        0.3709
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -1.545,
+        0.752,
+        0
+      ],
+      "scale": [
+        0.1885,
+        0.1885,
+        0.1885
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        3.236,
+        -2.614,
+        0.0
+      ],
+      "scale": [
+        0.3949,
+        0.3949,
+        0.3949
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        -1.902,
+        1.187,
+        0
+      ],
+      "scale": [
+        0.1978,
+        0.1978,
+        0.1978
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        -2.14,
+        -1.473,
+        0.0
+      ],
+      "scale": [
+        0.2225,
+        0.2225,
+        0.2225
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        -2.14,
+        -1.473,
+        0.0
+      ],
+      "scale": [
+        0.2225,
+        0.2225,
+        0.2225
+      ]
+    }
+  }
+}

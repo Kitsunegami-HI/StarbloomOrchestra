@@ -1,5 +1,6 @@
 package dev.starbloom.orchestra.gametest;
 
+import dev.starbloom.orchestra.music.Benches;
 import dev.starbloom.orchestra.music.ConcertHarpBlock;
 import dev.starbloom.orchestra.music.GrandPianoBlock;
 import dev.starbloom.orchestra.music.InstrumentBlock;
@@ -13,6 +14,7 @@ import dev.starbloom.orchestra.music.RollCopyRecipe;
 import dev.starbloom.orchestra.music.RollInfo;
 import dev.starbloom.orchestra.music.RollStore;
 import dev.starbloom.orchestra.music.SeatedInstrumentBlock;
+import dev.starbloom.orchestra.music.StarbloomBenchBlock;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -28,6 +30,7 @@ import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -35,6 +38,7 @@ import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -56,6 +60,8 @@ public final class InstrumentGameTests {
     public static Collection<TestFunction> tests() {
         Map<String, Consumer<GameTestHelper>> tests = new LinkedHashMap<>();
         tests.put("instrument_piano_breaks_whole", InstrumentGameTests::pianoBreaksWhole);
+        tests.put("instrument_piano_finishes", InstrumentGameTests::pianoFinishes);
+        tests.put("instrument_bench_finishes", InstrumentGameTests::benchFinishes);
         tests.put("instrument_harp_breaks_whole", InstrumentGameTests::harpBreaksWhole);
         tests.put("instrument_roll_copy", InstrumentGameTests::rollCopy);
         tests.put("instrument_roll_store", InstrumentGameTests::rollStore);
@@ -130,6 +136,72 @@ public final class InstrumentGameTests {
         for (BlockPos c : cells) h.assertTrue(level.getBlockState(c).isAir(), "cell cleared " + c);
         h.assertTrue(dropped(level, main, Instruments.GRAND_PIANO_ITEM.get().asItem()) == 1, "drops one piano");
         h.assertTrue(dropped(level, main, Instruments.BLANK_ROLL.get()) == 1, "drops the roll in the slot");
+        h.succeed();
+    }
+
+    /** 切石机只能在同一类物品的四种款式之间互换。 */
+    private static void checkFinishes(GameTestHelper h, List<? extends InstrumentBlock> family) {
+        ServerLevel level = h.getLevel();
+        for (var source : family) {
+            var input = new SimpleContainer(new ItemStack(source));
+            var results = level.getRecipeManager().getRecipesFor(RecipeType.STONECUTTING, input, level).stream()
+                .map(r -> r.assemble(input, level.registryAccess())).toList();
+            h.assertTrue(results.size() == family.size() - 1, "three alternative finishes for " + source);
+            for (var target : family) {
+                if (source != target) h.assertTrue(results.stream().anyMatch(s -> s.is(target.asItem()) && s.getCount() == 1),
+                    "one-for-one conversion from " + source + " to " + target);
+            }
+        }
+    }
+
+    private static void pianoFinishes(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        var pianos = List.of(Instruments.GRAND_PIANO.get(), Instruments.NOCTURNE.get(),
+            Instruments.AUTUMN.get(), Instruments.TIDE.get());
+        checkFinishes(h, pianos);
+        BlockPos main = h.absolutePos(new BlockPos(2, 1, 2));
+        BlockPos seat = main.east().north();
+        place(level, seat, Benches.BENCH.get().defaultBlockState().setValue(InstrumentBlock.FACING, Direction.SOUTH));
+        for (GrandPianoBlock piano : pianos) {
+            place(level, main, piano.defaultBlockState().setValue(InstrumentBlock.FACING, Direction.NORTH));
+            var be = InstrumentBlock.entityAt(level, main.east().south());
+            h.assertTrue(be != null && be.getBlockPos().equals(main) && be.getType().isValid(level.getBlockState(main)),
+                "valid shared instrument entity for " + piano);
+            h.assertTrue(StarbloomBenchBlock.linkedKind(level, seat) == InstrumentKind.GRAND_PIANO, "bench plays " + piano);
+            level.destroyBlock(main.east(), true);
+            h.assertTrue(dropped(level, main, piano.asItem()) == 1, "keeps the finish of " + piano);
+            h.assertTrue(StarbloomBenchBlock.linked(level, seat) == null, "bench unlinks after removal");
+        }
+        h.succeed();
+    }
+
+    private static void benchFinishes(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        var singles = List.of(Benches.BENCH.get(), Benches.NOCTURNE.get(), Benches.AUTUMN.get(), Benches.TIDE.get());
+        var duets = List.of(Benches.DUET.get(), Benches.NOCTURNE_DUET.get(), Benches.AUTUMN_DUET.get(), Benches.TIDE_DUET.get());
+        checkFinishes(h, singles);
+        checkFinishes(h, duets);
+        BlockPos piano = h.absolutePos(new BlockPos(2, 1, 3));
+        place(level, piano, Instruments.NOCTURNE.get().defaultBlockState().setValue(InstrumentBlock.FACING, Direction.NORTH));
+        BlockPos seat = piano.north().east();
+        for (int i = 0; i < singles.size(); i++) {
+            var single = singles.get(i);
+            var duet = duets.get(i);
+            var pair = grid(new ItemStack(single), new ItemStack(single));
+            var crafted = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, pair, level)
+                .map(r -> r.assemble(pair, level.registryAccess())).orElse(ItemStack.EMPTY);
+            h.assertTrue(crafted.is(duet.asItem()) && crafted.getCount() == 1, "matching duet for " + single);
+            for (var bench : List.of(single, duet)) {
+                var state = place(level, seat, bench.defaultBlockState().setValue(InstrumentBlock.FACING, Direction.SOUTH));
+                var cell = bench == duet ? seat.west() : seat;
+                var be = InstrumentBlock.entityAt(level, cell);
+                h.assertTrue(be != null && be.getBlockPos().equals(seat) && be.getType().isValid(state), "seat entity " + bench);
+                h.assertTrue(piano.equals(StarbloomBenchBlock.linked(level, cell)), "linked to piano " + bench);
+                level.destroyBlock(cell, true);
+                h.assertTrue(level.getBlockState(seat).isAir() && level.getBlockState(cell).isAir(), "removed whole " + bench);
+                h.assertTrue(dropped(level, seat, bench.asItem()) == 1, "drops one matching " + bench);
+            }
+        }
         h.succeed();
     }
 
