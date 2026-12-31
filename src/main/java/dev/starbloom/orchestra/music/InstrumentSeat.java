@@ -31,7 +31,7 @@ public final class InstrumentSeat extends Entity {
     /** 坐到 main 处的乐器后面：位置与朝向由乐器的方块状态决定。 */
     public void bind(BlockPos main, Vec3 at, float yaw) {
         entityData.set(INSTRUMENT, main.immutable());
-        moveTo(at.x, at.y, at.z, yaw, 0);
+        moveTo(at.x, Math.max(main.getY(),at.y), at.z, yaw, 0);
     }
 
     @Override
@@ -94,10 +94,12 @@ public final class InstrumentSeat extends Entity {
         return getPassengers().isEmpty();
     }
 
-    /** 座位的位置就是演奏者双脚的位置：抵消乘客自己的骑乘挂点（玩家是脚上方 0.6 格）。 */
+    /** 工位实体在地面以上，乘客的脚仍对齐方块模型。 */
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
-        return passenger.getVehicleAttachmentPoint(this);
+        var k=kind();
+        double y=k==null ? getY() : instrument().getY()+InstrumentPosts.feet(k).y/16;
+        return passenger.getVehicleAttachmentPoint(this).add(0,y-getY(),0);
     }
 
     @Override

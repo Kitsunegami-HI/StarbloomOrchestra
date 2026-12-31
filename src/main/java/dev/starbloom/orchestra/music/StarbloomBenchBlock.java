@@ -242,7 +242,7 @@ public class StarbloomBenchBlock extends InstrumentBlock {
         if (seat == null) return false;
         Direction facing = state.getValue(FACING);
         seat.bind(bench, seatPosition(bench, state, linked(level, bench, state) != null), facing.toYRot());
-        level.addFreshEntity(seat);
+        if (!level.addFreshEntity(seat)) return false;
         if (!who.startRiding(seat, true)) {
             seat.discard();
             return false;

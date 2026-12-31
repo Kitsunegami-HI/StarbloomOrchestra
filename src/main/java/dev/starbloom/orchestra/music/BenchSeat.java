@@ -33,11 +33,12 @@ public final class BenchSeat extends Entity {
 
     public void bind(BlockPos bench, Vec3 at, float yaw) {
         entityData.set(BENCH, bench.immutable());
-        moveTo(at.x, at.y, at.z, yaw, 0);
+        moveTo(at.x, Math.max(bench.getY(),at.y), at.z, yaw, 0);
     }
 
     /** 挪到 at、朝 yaw（琴凳前的乐器放上、拆掉时）；没变就不动。 */
     public void align(Vec3 at, float yaw) {
+        if (at.y<bench().getY()) at=new Vec3(at.x,bench().getY(),at.z);
         if (position().distanceToSqr(at) > 1.0e-8 || Mth.wrapDegrees(getYRot() - yaw) != 0) moveTo(at.x, at.y, at.z, yaw, 0);
     }
 
@@ -87,10 +88,11 @@ public final class BenchSeat extends Entity {
         return getPassengers().isEmpty();
     }
 
-    /** 座位的位置就是坐的人双脚的位置：抵消乘客自己的骑乘挂点。 */
+    /** 座位锚点留在地板以上，脚下沉的两像素只作用于乘客。 */
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
-        return passenger.getVehicleAttachmentPoint(this);
+        double y=bench().getY()+(shouldRiderSit()?StarbloomBenchBlock.FEET.y/16:0);
+        return passenger.getVehicleAttachmentPoint(this).add(0,y-getY(),0);
     }
 
     @Override

@@ -58,6 +58,16 @@ public final class JamGameTests {
         level.setBlockAndUpdate(pos.west(), Blocks.REDSTONE_BLOCK.defaultBlockState());
         h.assertTrue(group.playing && level.getBlockState(pos).getValue(MusicBoxBlock.PLAYING), "rising edge starts");
         h.assertTrue(JamSessions.playing(level, main), "station reserved");
+        var station=PerformerAccess.find(level,main.east());
+        h.assertTrue(station!=null && main.equals(station.source()),"external station canonicalization");
+        h.assertTrue(!PerformerAccess.available(level,main),"no independent play during score");
+        long savedStart=group.start;
+        group.start=System.nanoTime()-4_000_000_000L;
+        h.assertTrue(group.id.equals(PerformerAccess.ensemble(mob)),"portable active voice");
+        group.seats.get(1).missing=1;
+        h.assertTrue(PerformerAccess.ensemble(mob)==null,"missing voice");
+        group.seats.get(1).missing=0;
+        group.start=savedStart;
         h.assertTrue(group.seats.get(1).mask == 1, "unison");
         level.destroyBlock(pos.west(), false);
         h.assertTrue(group.playing, "falling edge keeps playing");

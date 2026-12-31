@@ -315,6 +315,7 @@ public final class Instruments {
             clean.add(new MusicPayloads.LiveNote(Math.min(1000, n.offsetMs()), n.pitch(), n.velocity()));
         }
         if (clean.isEmpty()) return;
+        PerformerAccess.played(player,be.getBlockPos(),be.kind(),clean);
         Vec3 at = be.soundCenter();
         PacketDistributor.sendToPlayersNear((ServerLevel) player.level(), player, at.x, at.y, at.z, be.hearingRange(),
             new MusicPayloads.LiveNotesOut(be.getBlockPos(), player.getId(), false, clean));
@@ -342,6 +343,7 @@ public final class Instruments {
         }
         PacketDistributor.sendToPlayersNear((ServerLevel) player.level(), player, player.getX(), player.getY(), player.getZ(),
             kind.broadcastRange(), new MusicPayloads.HeldNotesOut(player.getId(), kind.ordinal(), p.allOff(), clean));
+        PerformerAccess.played(player,null,kind,clean);
     }
 
     /** 演奏者离开：让附近的人那里全部松开。 */

@@ -189,10 +189,13 @@ public class MusicStandBlock extends InstrumentBlock {
     /** 检查架上乐器是否交给了谱架前的乐手，不移动物品或纸带。 */
     static void updateDisplay(Level level, BlockPos pos, BlockState state) {
         InstrumentKind kind = state.getValue(HOLDS).kind();
-        if (kind == null || !kind.guitar()) return;
+        if (kind == null) return;
         BlockPos front = pos.relative(state.getValue(FACING));
-        boolean held = InstrumentPosts.occupant(level, pos) != null
-            || (pos.equals(StarbloomBenchBlock.linked(level, front)) && StarbloomBenchBlock.occupant(level, front) != null);
+        var player = StarbloomBenchBlock.occupant(level, front);
+        boolean held = kind.guitar() && (InstrumentPosts.occupant(level, pos) != null
+            || player != null && pos.equals(StarbloomBenchBlock.linked(level, front)));
+        if (!held && player instanceof net.minecraft.world.entity.Mob mob)
+            held = pos.equals(PerformerAccess.source(mob));
         if (held != state.getValue(IN_HAND)) level.setBlock(pos, state.setValue(IN_HAND, held), Block.UPDATE_CLIENTS);
     }
 

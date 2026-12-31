@@ -90,6 +90,46 @@ public final class JamSessions {
         return false;
     }
 
+    /** 编制准备中也预留座位，外部乐手不能抢先发声。 */
+    public static boolean reserved(ServerLevel level, BlockPos pos) {
+        var manager=LEVELS.get(level);
+        if (manager!=null) for (var g:manager.groups.values())
+            if ((g.playing || g.box==null) && g.contains(new Seat(pos,null))) return true;
+        return false;
+    }
+
+    /** 没有总谱时，可由同一编制中正在手弹的乐手带自动声部。 */
+    public static boolean backing(ServerPlayer p, BlockPos pos) {
+        var manager=LEVELS.get(p.serverLevel());
+        if (manager==null || PerformerAccess.recentKey(p)<0) return false;
+        for (var g:manager.groups.values()) {
+            if (!g.playing || g.hasScore() || g.position()<0 || !g.near(p)) continue;
+            var leader=g.player(p.getUUID());
+            if (leader==null || leader.missing!=0) continue;
+            for (var s:g.seats)
+                if (s.missing==0 && s.mode==JamSession.AUTO && s.player==null && pos.equals(s.pos)) return true;
+        }
+        return false;
+    }
+
+    public static UUID ensemble(ServerLevel level,LivingEntity who,BlockPos pos) {
+        var manager=LEVELS.get(level);
+        if (manager==null) return null;
+        for (var g:manager.groups.values()) {
+            if (!g.playing || !g.near(who) || g.position()<0) continue;
+            for (var s:g.seats) {
+                if (s.missing!=0 || s.kind==null) continue;
+                boolean direct=s.direct && who.getUUID().equals(s.player) && s.pos!=null && level.hasChunkAt(s.pos)
+                        && level.getBlockEntity(s.pos) instanceof InstrumentBlockEntity be && who.getUUID().equals(be.performer());
+                if (!direct && !(pos!=null ? pos.equals(s.pos) : who.getUUID().equals(s.entity))) continue;
+                if (s.player!=null && !s.player.equals(who.getUUID())) continue;
+                if (s.mode==JamSession.AUTO && s.mask!=0 && g.hasScore()) return g.id;
+                if (who instanceof ServerPlayer p && PerformerAccess.recentKey(p)>=0 && s.player!=null) return g.id;
+            }
+        }
+        return null;
+    }
+
     public static boolean playing(ServerLevel level, BlockPos main) {
         var manager = LEVELS.get(level);
         if (manager != null) for (var g : manager.groups.values())
