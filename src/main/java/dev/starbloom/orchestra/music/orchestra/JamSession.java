@@ -107,6 +107,9 @@ public final class JamSession {
         if (block instanceof StarbloomBenchBlock) {
             BlockPos linked = StarbloomBenchBlock.linked(level, main);
             if (linked != null) return linked;
+            var stand = PerformerAccess.stand(level, main);
+            if (stand != null && StarbloomBenchBlock.occupant(level,main) instanceof net.minecraft.world.entity.Mob)
+                return stand;
         }
         return main;
     }
@@ -114,7 +117,10 @@ public final class JamSession {
     static Seat musician(ServerLevel level, LivingEntity who) {
         BlockPos p = who.getVehicle() instanceof InstrumentSeat s ? s.instrument()
             : who.getVehicle() instanceof BenchSeat b ? b.bench() : null;
-        if (p != null) p = canonical(level, p);
+        if (p != null) {
+            BlockPos source = PerformerAccess.source(who);
+            p = canonical(level,source == null ? p : source);
+        }
         Seat seat = new Seat(p, p == null ? who.getUUID() : null);
         if (who instanceof Player) seat.player = who.getUUID();
         return seat;

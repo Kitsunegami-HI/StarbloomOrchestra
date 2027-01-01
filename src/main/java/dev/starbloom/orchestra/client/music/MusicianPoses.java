@@ -166,6 +166,16 @@ public final class MusicianPoses {
         BlockPos linked = StarbloomBenchBlock.linked(level, bench, benchState);
         boolean standing = !seat.shouldRiderSit();
         if (linked == null) {
+            if (entity instanceof Mob) {
+                var stand=dev.starbloom.orchestra.music.PerformerAccess.stand(level,bench);
+                if (stand!=null) {
+                    var state=level.getBlockState(stand);
+                    var kind=((InstrumentBlock)state.getBlock()).kind(state);
+                    return new Musician(Mode.HANDHELD,kind,VoiceBank.recentlyPlayed(stand)?1:0,null,null,
+                            feet(benchState,false),standing,standing?0:SEAT,
+                            (float)(StarbloomBenchBlock.FEET.z-StarbloomBenchBlock.FRONT_EDGE));
+                }
+            }
             if (!(entity.getMainHandItem().getItem() instanceof HandheldInstrumentItem item)) return null;
             boolean playing = VoiceBank.recentlyPlayed(bench) || MusicClient.recentlyPlayed(entity.getId())
                 || VoiceBank.holding(MusicClient.heldKey(entity.getId()));

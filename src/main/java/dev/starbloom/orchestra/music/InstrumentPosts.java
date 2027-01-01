@@ -114,7 +114,7 @@ public final class InstrumentPosts {
         if (seat == null) return false;
         Direction facing = state.getValue(InstrumentBlock.FACING);
         seat.bind(main, position(main, facing, kind), performerFacing(kind, facing).toYRot());
-        level.addFreshEntity(seat);
+        if (!level.addFreshEntity(seat)) return false;
         if (!who.startRiding(seat, true)) {
             seat.discard();
             return false;
